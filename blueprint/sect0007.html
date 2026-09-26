@@ -199,13 +199,19 @@
   </ul>
  </li>
 <li class="">
-  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">Material for lean-operator-ridgelet</span></a>
+  <a href="sec-explicit-geometry.html"><span class="toc_ref">9</span> <span class="toc_entry">Explicit geometry of the limit</span></a>
  </li>
 <li class="">
-  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Material for FoML</span></a>
+  <a href="sec-heavy-tail.html"><span class="toc_ref">10</span> <span class="toc_entry">Heavy-tailed hidden laws and Sobolev-type representability</span></a>
  </li>
 <li class="">
-  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Material for Mathlib</span></a>
+  <a href="sect0009.html"><span class="toc_ref">11</span> <span class="toc_entry">Material for lean-operator-ridgelet</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">12</span> <span class="toc_entry">Material for FoML</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">13</span> <span class="toc_entry">Material for Mathlib</span></a>
  </li>
 <li ><a href="dep_graph_document.html">Dependency graph</a></li>
 </ul>
@@ -2375,7 +2381,7 @@
           
           <li><a href="sect0002.html#def:hidden-density">Definition 154</a></li>
           
-          <li><a href="sect0011.html#def:mass-norm">Definition 621</a></li>
+          <li><a href="sect0011.html#def:mass-norm">Definition 854</a></li>
           
           <li><a href="sect0002.html#def:source-condition">Definition 139</a></li>
           
@@ -2841,7 +2847,7 @@
           
           <li><a href="sect0002.html#def:mean-amplitude-lp">Definition 151</a></li>
           
-          <li><a href="sect0011.html#def:mass-norm">Definition 621</a></li>
+          <li><a href="sect0011.html#def:mass-norm">Definition 854</a></li>
           
           <li><a href="sect0002.html#def:source-condition">Definition 139</a></li>
           
@@ -2960,7 +2966,7 @@
           
           <li><a href="sect0002.html#def:hidden-density">Definition 154</a></li>
           
-          <li><a href="sect0011.html#def:mass-norm">Definition 621</a></li>
+          <li><a href="sect0011.html#def:mass-norm">Definition 854</a></li>
           
           <li><a href="sect0002.html#def:source-condition">Definition 139</a></li>
           
@@ -2986,11 +2992,11 @@
           
           <li><a href="sect0002.html#def:hidden-partition">Definition 152</a></li>
           
-          <li><a href="sect0011.html#lem:kl-le-chi-sq">Theorem 672</a></li>
+          <li><a href="sect0011.html#lem:kl-le-chi-sq">Theorem 905</a></li>
           
           <li><a href="sect0006.html#thm:m4-energy-normalizing">Theorem 401</a></li>
           
-          <li><a href="sect0011.html#lem:total-variation-with-density">Theorem 613</a></li>
+          <li><a href="sect0011.html#lem:total-variation-with-density">Theorem 846</a></li>
           
           <li><a href="sect0007.html#lem:source-condition-representable">Theorem 452</a></li>
           
@@ -3033,7 +3039,7 @@
 <div class="displaymath" id="a0000000417">
   \[  \| \nu ^*-\nu _0\| _{\mathcal M}\le \| w-1\| _{L^1(\nu _0)}\le C_1'\kappa ,\qquad \operatorname {KL}(\nu ^*\| \nu _0)\le \chi ^2(\nu ^*\| \nu _0)=\int (w-1)^2\, \mathrm d\nu _0\le (C_1'\kappa )^2 .  \]
 </div>
-<p> (\(\| \nu ^*-\nu _0\| _{\mathcal M}=\int |w-1|\, \mathrm d\nu _0\), and \(\operatorname {KL}\le \chi ^2\) by Lemma&#160;<a href="sect0011.html#lem:kl-le-chi-sq">672</a>.) </p>
+<p> (\(\| \nu ^*-\nu _0\| _{\mathcal M}=\int |w-1|\, \mathrm d\nu _0\), and \(\operatorname {KL}\le \chi ^2\) by Lemma&#160;<a href="sect0011.html#lem:kl-le-chi-sq">905</a>.) </p>
 
   </div>
 </div>
@@ -3209,7 +3215,7 @@
           
           <li><a href="sect0002.html#def:mean-amplitude-lp">Definition 151</a></li>
           
-          <li><a href="sect0011.html#def:mass-norm">Definition 621</a></li>
+          <li><a href="sect0011.html#def:mass-norm">Definition 854</a></li>
           
           <li><a href="sect0002.html#def:source-condition">Definition 139</a></li>
           
@@ -3562,7 +3568,7 @@
           
           <li><a href="sect0002.html#lem:T0-eigenbasis">Theorem 163</a></li>
           
-          <li><a href="sect0009.html#lem:spectral-power-range">Theorem 561</a></li>
+          <li><a href="sect0009.html#lem:spectral-power-range">Theorem 792</a></li>
           
           <li><a href="sect0002.html#def:T0">Definition 136</a></li>
           
@@ -3595,7 +3601,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   For \(a{\gt}0\), \(\operatorname {ran}T_0^a\subseteq (\ker T_0)^\perp =(\ker S_{\nu _0})^\perp \) (Lemma&#160;<a href="sect0009.html#lem:spectral-power-range">561</a>; \(\ker T_0=\ker S_{\nu _0}\) since \(\langle T_0u,u\rangle =\| S_{\nu _0}u\| ^2\)). </p>
+  <p>   For \(a{\gt}0\), \(\operatorname {ran}T_0^a\subseteq (\ker T_0)^\perp =(\ker S_{\nu _0})^\perp \) (Lemma&#160;<a href="sect0009.html#lem:spectral-power-range">792</a>; \(\ker T_0=\ker S_{\nu _0}\) since \(\langle T_0u,u\rangle =\| S_{\nu _0}u\| ^2\)). </p>
 
   </div>
 </div>
@@ -3826,7 +3832,7 @@
           
           <li><a href="sect0002.html#def:synthesis-fun">Definition 15</a></li>
           
-          <li><a href="sect0009.html#lem:spectral-power-basis">Theorem 559</a></li>
+          <li><a href="sect0009.html#lem:spectral-power-basis">Theorem 790</a></li>
           
           <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
           
@@ -3834,7 +3840,7 @@
           
           <li><a href="sect0002.html#def:source-power">Definition 164</a></li>
           
-          <li><a href="sect0009.html#def:spectral-power">Definition 558</a></li>
+          <li><a href="sect0009.html#def:spectral-power">Definition 789</a></li>
           
           <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
           
@@ -3930,11 +3936,11 @@
           
           <li><a href="sect0002.html#def:source-power">Definition 164</a></li>
           
-          <li><a href="sect0009.html#def:spectral-power">Definition 558</a></li>
+          <li><a href="sect0009.html#def:spectral-power">Definition 789</a></li>
           
           <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
           
-          <li><a href="sect0009.html#lem:spectral-power-half-range">Theorem 564</a></li>
+          <li><a href="sect0009.html#lem:spectral-power-half-range">Theorem 797</a></li>
           
           <li><a href="sect0002.html#def:T0">Definition 136</a></li>
           
@@ -3967,7 +3973,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The source condition of order \(1/2\) of Definition&#160;<a href="sect0002.html#def:source-condition">139</a>, \(f=K_{\nu _0}g\) with \(\| g\| \le G\), implies (SC\(_{1/2}\)) of Definition&#160;<a href="sect0002.html#def:source-condition-pow">165</a> with the same bound: \(\operatorname {ran}S_{\nu _0}^*\subseteq \operatorname {ran}T_0^{1/2}\) with \(S_{\nu _0}^*g=T_0^{1/2}g_0\), \(\| g_0\| \le \| g\| \) (Lemma&#160;<a href="sect0009.html#lem:spectral-power-half-range">564</a>). </p>
+  <p>   The source condition of order \(1/2\) of Definition&#160;<a href="sect0002.html#def:source-condition">139</a>, \(f=K_{\nu _0}g\) with \(\| g\| \le G\), implies (SC\(_{1/2}\)) of Definition&#160;<a href="sect0002.html#def:source-condition-pow">165</a> with the same bound: \(\operatorname {ran}S_{\nu _0}^*\subseteq \operatorname {ran}T_0^{1/2}\) with \(S_{\nu _0}^*g=T_0^{1/2}g_0\), \(\| g_0\| \le \| g\| \) (Lemma&#160;<a href="sect0009.html#lem:spectral-power-half-range">797</a>). </p>
 
   </div>
 </div>
@@ -4038,15 +4044,15 @@
           
           <li><a href="sect0002.html#def:source-power">Definition 164</a></li>
           
-          <li><a href="sect0009.html#lem:resolvent-scalar-bound">Theorem 562</a></li>
+          <li><a href="sect0009.html#lem:resolvent-scalar-bound">Theorem 795</a></li>
           
-          <li><a href="sect0009.html#def:spectral-power">Definition 558</a></li>
+          <li><a href="sect0009.html#def:spectral-power">Definition 789</a></li>
           
           <li><a href="sect0002.html#def:T0">Definition 136</a></li>
           
-          <li><a href="sect0009.html#lem:resolvent-bound">Theorem 563</a></li>
+          <li><a href="sect0009.html#lem:resolvent-bound">Theorem 796</a></li>
           
-          <li><a href="sect0009.html#def:diagonal-operator">Definition 557</a></li>
+          <li><a href="sect0009.html#def:diagonal-operator">Definition 788</a></li>
           
         </ul>
     
@@ -4081,7 +4087,7 @@
 <div class="displaymath" id="a0000000430">
   \[  \| u_\lambda -u^\dagger \| _{L^2(\nu _0)}\le \lambda ^{\min (a,1)}\| g_0\| _{L^2(\nu _0)},\qquad \| S_{\nu _0}(u_\lambda -u^\dagger )\| _{L^2(P_X)}\le \lambda ^{\min (a+1/2,1)}\| g_0\| _{L^2(\nu _0)} .  \]
 </div>
-<p> (\(u_\lambda -u^\dagger =-\lambda (T_0+\lambda )^{-1}T_0^ag_0\) (Lemma&#160;<a href="sect0007.html#lem:tikhonov-rate-identity">453</a>), the eigenvalues of \(T_0\) lie in \([0,1]\), and Lemma&#160;<a href="sect0009.html#lem:resolvent-bound">563</a> applies; \(\| S_{\nu _0}h\| ^2=\langle T_0h,h\rangle \).) </p>
+<p> (\(u_\lambda -u^\dagger =-\lambda (T_0+\lambda )^{-1}T_0^ag_0\) (Lemma&#160;<a href="sect0007.html#lem:tikhonov-rate-identity">453</a>), the eigenvalues of \(T_0\) lie in \([0,1]\), and Lemma&#160;<a href="sect0009.html#lem:resolvent-bound">796</a> applies; \(\| S_{\nu _0}h\| ^2=\langle T_0h,h\rangle \).) </p>
 
   </div>
 </div>
@@ -4254,7 +4260,7 @@
           
           <li><a href="sect0002.html#def:source-condition-pow">Definition 165</a></li>
           
-          <li><a href="sect0011.html#def:mass-norm">Definition 621</a></li>
+          <li><a href="sect0011.html#def:mass-norm">Definition 854</a></li>
           
           <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
           
@@ -4607,7 +4613,7 @@
           
           <li><a href="sect0002.html#def:C1">Definition 145</a></li>
           
-          <li><a href="sect0011.html#def:tv-distance">Definition 608</a></li>
+          <li><a href="sect0011.html#def:tv-distance">Definition 841</a></li>
           
           <li><a href="sect0002.html#eq:Delta-N">Definition 83</a></li>
           
@@ -4625,7 +4631,7 @@
           
           <li><a href="sect0002.html#def:regularized-ridgelet">Definition 20</a></li>
           
-          <li><a href="sect0011.html#def:mass-norm">Definition 621</a></li>
+          <li><a href="sect0011.html#def:mass-norm">Definition 854</a></li>
           
           <li><a href="sect0002.html#eq:Delta-N-prime">Definition 86</a></li>
           
@@ -4778,7 +4784,7 @@
           
           <li><a href="sect0002.html#def:canonical-ridgelet">Definition 149</a></li>
           
-          <li><a href="sect0011.html#def:tv-distance">Definition 608</a></li>
+          <li><a href="sect0011.html#def:tv-distance">Definition 841</a></li>
           
           <li><a href="sect0002.html#eq:Delta-N">Definition 83</a></li>
           
@@ -4796,7 +4802,7 @@
           
           <li><a href="sect0002.html#def:regularized-ridgelet">Definition 20</a></li>
           
-          <li><a href="sect0011.html#def:mass-norm">Definition 621</a></li>
+          <li><a href="sect0011.html#def:mass-norm">Definition 854</a></li>
           
           <li><a href="sect0002.html#eq:Delta-N-prime">Definition 86</a></li>
           
@@ -4950,7 +4956,7 @@
           
           <li><a href="sect0002.html#def:canonical-ridgelet">Definition 149</a></li>
           
-          <li><a href="sect0011.html#def:tv-distance">Definition 608</a></li>
+          <li><a href="sect0011.html#def:tv-distance">Definition 841</a></li>
           
           <li><a href="sect0002.html#def:emp-coeff">Definition 103</a></li>
           
@@ -4970,7 +4976,7 @@
           
           <li><a href="sect0002.html#def:empirical-analysis">Definition 33</a></li>
           
-          <li><a href="sect0011.html#def:mass-norm">Definition 621</a></li>
+          <li><a href="sect0011.html#def:mass-norm">Definition 854</a></li>
           
           <li><a href="sect0002.html#def:lin-difference">Definition 96</a></li>
           
@@ -5131,7 +5137,7 @@
           
           <li><a href="sect0002.html#def:C1">Definition 145</a></li>
           
-          <li><a href="sect0011.html#def:tv-distance">Definition 608</a></li>
+          <li><a href="sect0011.html#def:tv-distance">Definition 841</a></li>
           
           <li><a href="sect0002.html#def:emp-coeff">Definition 103</a></li>
           
@@ -5151,7 +5157,7 @@
           
           <li><a href="sect0002.html#def:empirical-analysis">Definition 33</a></li>
           
-          <li><a href="sect0011.html#def:mass-norm">Definition 621</a></li>
+          <li><a href="sect0011.html#def:mass-norm">Definition 854</a></li>
           
           <li><a href="sect0002.html#def:lin-difference">Definition 96</a></li>
           
@@ -5311,7 +5317,7 @@
           
           <li><a href="sect0002.html#def:C1">Definition 145</a></li>
           
-          <li><a href="sect0011.html#def:tv-distance">Definition 608</a></li>
+          <li><a href="sect0011.html#def:tv-distance">Definition 841</a></li>
           
           <li><a href="sect0002.html#def:emp-coeff">Definition 103</a></li>
           
@@ -5329,7 +5335,7 @@
           
           <li><a href="sect0002.html#def:empirical-analysis">Definition 33</a></li>
           
-          <li><a href="sect0011.html#def:mass-norm">Definition 621</a></li>
+          <li><a href="sect0011.html#def:mass-norm">Definition 854</a></li>
           
           <li><a href="sect0002.html#def:lin-difference">Definition 96</a></li>
           
@@ -5489,7 +5495,7 @@
           
           <li><a href="sect0002.html#def:canonical-ridgelet">Definition 149</a></li>
           
-          <li><a href="sect0011.html#def:tv-distance">Definition 608</a></li>
+          <li><a href="sect0011.html#def:tv-distance">Definition 841</a></li>
           
           <li><a href="sect0002.html#def:emp-coeff">Definition 103</a></li>
           
@@ -5509,7 +5515,7 @@
           
           <li><a href="sect0002.html#def:empirical-analysis">Definition 33</a></li>
           
-          <li><a href="sect0011.html#def:mass-norm">Definition 621</a></li>
+          <li><a href="sect0011.html#def:mass-norm">Definition 854</a></li>
           
           <li><a href="sect0002.html#def:lin-difference">Definition 96</a></li>
           

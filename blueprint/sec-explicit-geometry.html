@@ -1,0 +1,3889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Explicit geometry of the limit</title>
+<link rel="next" href="sec-heavy-tail.html" title="Heavy-tailed hidden laws and Sobolev-type representability" />
+<link rel="prev" href="sect0008.html" title="Dynamics: mean-field Langevin, log-Sobolev inequalities" />
+<link rel="up" href="index.html" title="Shallow Learning Tends to Ridgelet Transform" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Shallow Learning Tends to Ridgelet Transform</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Setting</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0002.html#a0000000013"><span class="toc_ref">2.1</span> <span class="toc_entry">Feature maps</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000014"><span class="toc_ref">2.2</span> <span class="toc_entry">Particle measures</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000015"><span class="toc_ref">2.3</span> <span class="toc_entry">Synthesis, analysis, kernel operator and regularized ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000016"><span class="toc_ref">2.4</span> <span class="toc_entry">Risks, Gibbs reference measure and free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000017"><span class="toc_ref">2.5</span> <span class="toc_entry">Finite width and finite sample</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000018"><span class="toc_ref">2.6</span> <span class="toc_entry">Samples, empirical features and the risk with labels</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000019"><span class="toc_ref">2.7</span> <span class="toc_entry">Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000020"><span class="toc_ref">2.8</span> <span class="toc_entry">Synthesis of a signed measure</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000021"><span class="toc_ref">2.9</span> <span class="toc_entry">Dynamics: log-Sobolev inequality, proximal Gibbs measure, mean-field Langevin flow</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000022"><span class="toc_ref">2.10</span> <span class="toc_entry">The finite particle system: Gibbs measure and free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000023"><span class="toc_ref">2.11</span> <span class="toc_entry">Convergence rates: the weighted Tikhonov problem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Basic lemmas of the setting</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0003.html#a0000000024"><span class="toc_ref">3.1</span> <span class="toc_entry">Second moments on the domain</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000025"><span class="toc_ref">3.2</span> <span class="toc_entry">Gibbs variational principle</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000026"><span class="toc_ref">3.3</span> <span class="toc_entry">Synthesis operator, adjoint, kernel and regularized ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000027"><span class="toc_ref">3.4</span> <span class="toc_entry">Characterization of the minimizer of the free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000028"><span class="toc_ref">3.5</span> <span class="toc_entry">Existence of the minimizer</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Structure of the minimizers: the null-space effect</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0004.html#a0000000029"><span class="toc_ref">4.1</span> <span class="toc_entry">Gibbs minimizer of the free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000030"><span class="toc_ref">4.2</span> <span class="toc_entry">Stationary points of the gradient flow with weight decay</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000031"><span class="toc_ref">4.3</span> <span class="toc_entry">Without amplitude regularization the null-space component survives</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">Sample-size threshold: from the empirical to the population Gibbs minimizer</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0005.html#a0000000032"><span class="toc_ref">5.1</span> <span class="toc_entry">Empirical Gibbs structure, moment bounds and tails</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000033"><span class="toc_ref">5.2</span> <span class="toc_entry">Uniform deviation over the class of bounded first amplitude moment</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000034"><span class="toc_ref">5.3</span> <span class="toc_entry">Complexity of the class of tanh ridge functions</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000035"><span class="toc_ref">5.4</span> <span class="toc_entry">The main estimate, the sample-size threshold and the convergence of the learned quantities</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000036"><span class="toc_ref">5.5</span> <span class="toc_entry">Improved rate via linearization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">Regularization limits and the geometry of the limit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0006.html#a0000000037"><span class="toc_ref">6.1</span> <span class="toc_entry">Reference measure and representability</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000038"><span class="toc_ref">6.2</span> <span class="toc_entry">Energy comparison</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000039"><span class="toc_ref">6.3</span> <span class="toc_entry">Convergence to the canonical ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000040"><span class="toc_ref">6.4</span> <span class="toc_entry">Order of the limits</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000041"><span class="toc_ref">6.5</span> <span class="toc_entry">The zero-temperature limit: total-variation regularization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">Convergence rates for the regularization limit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0007.html#a0000000042"><span class="toc_ref">7.1</span> <span class="toc_entry">Rewriting as a weighted Tikhonov problem</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000043"><span class="toc_ref">7.2</span> <span class="toc_entry">The rate theorem and its corollaries</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000044"><span class="toc_ref">7.3</span> <span class="toc_entry">Spectral powers of \(T_0\) and the source condition of general order</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000045"><span class="toc_ref">7.4</span> <span class="toc_entry">Joint schedule of the sample size and the regularization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Dynamics: mean-field Langevin, log-Sobolev inequalities</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0008.html#a0000000046"><span class="toc_ref">8.1</span> <span class="toc_entry">Entropy sandwich</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000047"><span class="toc_ref">8.2</span> <span class="toc_entry">Log-Sobolev inequality of the proximal Gibbs measures</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000048"><span class="toc_ref">8.3</span> <span class="toc_entry">Exponential convergence of the mean-field Langevin dynamics</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000049"><span class="toc_ref">8.4</span> <span class="toc_entry">Static chaos of the finite-particle Gibbs measure</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000050"><span class="toc_ref">8.5</span> <span class="toc_entry">The third stage of the order of the limits: \(t\to \infty \) at fixed \(M\) first</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sec-explicit-geometry.html"><span class="toc_ref">9</span> <span class="toc_entry">Explicit geometry of the limit</span></a>
+ </li>
+<li class="">
+  <a href="sec-heavy-tail.html"><span class="toc_ref">10</span> <span class="toc_entry">Heavy-tailed hidden laws and Sobolev-type representability</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">11</span> <span class="toc_entry">Material for lean-operator-ridgelet</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">12</span> <span class="toc_entry">Material for FoML</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">13</span> <span class="toc_entry">Material for Mathlib</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="sec:explicit-geometry">9 Explicit geometry of the limit</h1>
+
+<p>Section 11 of the paper: for inputs uniform on the circle and a Gaussian hidden law the kernel \(K_{\nu _0}\) is zonal and is diagonalized by the trigonometric system; representability, the canonical ridgelet transform and the source condition are read off from the Fourier coefficients. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:circle-measure">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">557</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#def:circle-measure">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.circleMeasure" class="lean_decl">LeanTends2Ridgelet.circleMeasure</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  Let \(P_X=\tau \) be the normalized arc-length measure on \(S^1={\mathbb R}/2\pi \mathbb Z\), i.e. the Haar probability measure of the additive circle. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:circle-point">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">558</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#def:circle-point">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.circlePoint" class="lean_decl">LeanTends2Ridgelet.circlePoint</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For \(\theta \in {\mathbb R}/2\pi \mathbb Z\) let \(x(\theta ):=(\cos \theta ,\sin \theta )\in {\mathbb R}^2\), identified with \(e^{i\theta }\in \mathbb C={\mathbb R}^2\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:circle-feature">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">559</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#def:circle-feature">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-point">Definition 558</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.circleFeature" class="lean_decl">LeanTends2Ridgelet.circleFeature</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \(\sigma \colon {\mathbb R}\to {\mathbb R}\) be measurable with \(|\sigma |\le 1\) (\(\tanh \) or \(\operatorname {erf}\)). The feature on \(S^1\) with hidden parameter \(z=(w,b)\in {\mathbb R}^2\times {\mathbb R}\) is \(\varphi _z(x(\theta )):=\sigma (w\cdot x(\theta )-b)=\sigma (w_1\cos \theta +w_2\sin \theta -b)\), a feature map in the sense of Definition&#160;<a href="sect0002.html#def:feature">1</a>. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:weight-law">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">560</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#def:weight-law">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.weightLaw" class="lean_decl">LeanTends2Ridgelet.weightLaw</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  \({\mathcal N}(0,\sigma _w^2I_2)\) on \({\mathbb R}^2\), the law of \(\sigma _wG\) for a standard Gaussian vector \(G\) of \({\mathbb R}^2\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:hidden-law">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">561</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#def:hidden-law">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:weight-law">Definition 560</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.hiddenLaw" class="lean_decl">LeanTends2Ridgelet.hiddenLaw</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The hidden law is \(\nu _0={\mathcal N}(0,\sigma _w^2I_2)\otimes {\mathcal N}(0,\sigma _b^2)\) on \(Z={\mathbb R}^2\times {\mathbb R}\), \(\sigma _w{\gt}0\), \(\sigma _b\ge 0\) (for \(\sigma _b=0\) the bias law is \(\delta _0\)). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:kernel-function">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">562</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#def:kernel-function">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.kernelFun" class="lean_decl">LeanTends2Ridgelet.kernelFun</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   For a feature map \(\varphi \) and \(\nu \in {\mathcal P}(Z)\) the <em>kernel function</em> is \(k_\nu (x,x'):=\int _Z\varphi _z(x)\varphi _z(x')\, \nu (\, \mathrm dz)\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:zonal-kernel">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">563</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#def:zonal-kernel">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.zonalKernel" class="lean_decl">LeanTends2Ridgelet.zonalKernel</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The <em>zonal function</em> of the kernel is \(\kappa (\phi ):=k_{\nu _0}(x(\phi ),x(0))\), \(\phi \in {\mathbb R}/2\pi \mathbb Z\); by rotation invariance of \(\nu _0\), \(k_{\nu _0}(x(\theta ),x(\theta '))=\kappa (\theta -\theta ')\), and \(\kappa (\phi )=\tilde\kappa (\cos \phi )\) in the notation of Theorem&#160;??. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:fourier-modes">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">564</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#def:fourier-modes">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.cosModeLp" class="lean_decl">LeanTends2Ridgelet.cosModeLp</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The real Fourier modes \(\cos (\ell \theta )\), \(\sin (\ell \theta )\) (\(\ell \in \mathbb Z\)) as elements of \(L^2(\tau )\); \({\mathcal{H}}_0=\operatorname {span}\{ 1\} \) and \({\mathcal{H}}_\ell =\operatorname {span}\{ \cos \ell \theta ,\sin \ell \theta \} \) for \(\ell \ge 1\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:trig-system">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">565</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#def:trig-system">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:fourier-modes">Definition 564</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.trigMode" class="lean_decl">LeanTends2Ridgelet.trigMode</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The real trigonometric system \((e_\ell )_{\ell \in \mathbb Z}\) of \(L^2(\tau )\): \(e_0:=1\), \(e_\ell :=\sqrt2\cos (\ell \theta )\) for \(\ell {\gt}0\) and \(e_\ell :=\sqrt2\sin (\ell \theta )\) for \(\ell {\lt}0\). It is an orthonormal basis of \(L^2(\tau )\), \(\{ e_\ell ,e_{-\ell }\} \) is an orthonormal basis of \({\mathcal{H}}_\ell \) (\(\ell \ge 1\)), and \(\| P_\ell f\| ^2=\langle f,e_\ell \rangle ^2+\langle f,e_{-\ell }\rangle ^2\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:mercer-eigenvalue">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">566</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#def:mercer-eigenvalue">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:zonal-kernel">Definition 563</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.mercerEigenvalue" class="lean_decl">LeanTends2Ridgelet.mercerEigenvalue</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   \(\mu _\ell :=\frac1{2\pi }\int _0^{2\pi }\tilde\kappa (\cos \phi )\cos (\ell \phi )\, \mathrm d\phi =\int \kappa (\phi )\cos (\ell \phi )\, \tau (\, \mathrm d\phi )\), \(\ell \in \mathbb Z\) (even in \(\ell \)). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:hermite-coefficients">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">567</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#def:hermite-coefficients">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.hermiteCoeff" class="lean_decl">LeanTends2Ridgelet.hermiteCoeff</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  \(a_k(s):={\mathbb E}_{G\sim \gamma }[\sigma (sG)h_k(G)]\) for \(k\ge 0\), \(s\ge 0\), where \(\gamma ={\mathcal N}(0,1)\) and \(h_k=He_k/\sqrt{k!}\) are the normalized probabilists’ Hermite polynomials. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:dual-activation">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">568</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#def:dual-activation">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:hermite-coefficients">Definition 567</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.dualActivation" class="lean_decl">LeanTends2Ridgelet.dualActivation</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   \(\kappa _s(\rho ):=\sum _{k\ge 0}a_k(s)^2\rho ^k\), \(\rho \in [-1,1]\) (the dual activation of Daniely et al.); the series converges absolutely since \(\sum _ka_k(s)^2=\| \sigma (s\cdot )\| ^2_{L^2(\gamma )}\le \| \sigma \| _\infty ^2\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:erf">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">569</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#def:erf">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.erf" class="lean_decl">LeanTends2Ridgelet.erf</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  \(\operatorname {erf}(u):=\frac2{\sqrt\pi }\int _0^ue^{-t^2}\, \mathrm dt\); it is odd, continuous, real analytic and \(|\operatorname {erf}|\le 1\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:preactivation-corr-gaussian">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">570</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#lem:preactivation-corr-gaussian">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000526"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:corr-gaussian">Definition 911</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:weight-law">Definition 560</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.hiddenLaw_map_preactivationPair" class="lean_decl">LeanTends2Ridgelet.hiddenLaw_map_preactivationPair</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\| x\| =\| x'\| =1\) and \(s^2=\sigma _w^2+\sigma _b^2{\gt}0\), the pair \(U=(w\cdot x-b)/s\), \(U'=(w\cdot x'-b)/s\) is, under \(\nu _0={\mathcal N}(0,\sigma _w^2I_2)\otimes {\mathcal N}(0,\sigma _b^2)\), a standard Gaussian pair with correlation \(\rho =(\sigma _w^2\, x\cdot x'+\sigma _b^2)/s^2\). (Both are centered Gaussian vectors with unit variances and covariance \(\rho \); compare the characteristic functions.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000526">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> ‘|ρ| ≤ 1‘ by Cauchy–Schwarz. </p>
+<p>The left-hand side: ‘exp(−(σ_w² ‖(αx + βx’)/s‖² + σ_b² ((α + β)/s)²)/2)‘. </p>
+<p>The right-hand side: ‘exp(−((α + βρ)² + β²(1 − ρ²))/2)‘. </p>
+<p>The covariances agree: ‘σ_w² ‖αx + βx’‖²/s² + σ_b² (α + β)²/s² = α² + 2αβρ + β²‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:hermite-kernel-circle">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">571</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#lem:hermite-kernel-circle">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000527"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:dual-activation">Definition 568</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-point">Definition 558</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:preactivation-corr-gaussian">Theorem 570</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hermite-coefficients">Definition 567</a></li>
+          
+          <li><a href="sect0011.html#def:corr-gaussian">Definition 911</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0011.html#def:gaussian-hermite-coeff">Definition 915</a></li>
+          
+          <li><a href="sect0011.html#lem:hermite-kernel-general">Theorem 919</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.kernelFun_circleFeature_eq_dualActivation" class="lean_decl">LeanTends2Ridgelet.kernelFun_circleFeature_eq_dualActivation</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(s^2=\sigma _w^2+\sigma _b^2{\gt}0\) and \(\theta ,\theta '\in S^1\), \(k_{\nu _0}(x(\theta ),x(\theta '))=\sum _{k\ge 0}a_k(s)^2\rho ^k=\kappa _s(\rho )\) with \(\rho =(\sigma _w^2\, x(\theta )\cdot x(\theta ')+\sigma _b^2)/s^2\): the pre-activations \(U=(w\cdot x(\theta )-b)/s\), \(U'=(w\cdot x(\theta ')-b)/s\) form a standard Gaussian pair with correlation \(\rho \) (Lemma&#160;<a href="sec-explicit-geometry.html#lem:preactivation-corr-gaussian">570</a>) and \({\mathbb E}[\phi (U)\phi (U')]=\sum _ka_k(\phi )^2\rho ^k\) for \(\phi =\sigma (s\cdot )\in L^2(\gamma )\) (Lemma&#160;<a href="sect0011.html#lem:hermite-kernel-general">919</a>). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000527">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gaussian-ibp-hermite">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">572</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#lem:gaussian-ibp-hermite">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000528"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integral_mul_hermiteR_succ_eq_integral_deriv" class="lean_decl">LeanTends2Ridgelet.integral_mul_hermiteR_succ_eq_integral_deriv</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(f\in C^1({\mathbb R})\) with \(f\) and \(f'\) bounded and every \(n\ge 0\), \(\int f\, He_{n+1}\, \, \mathrm d\gamma =\int f'\, He_n\, \, \mathrm d\gamma \): since \(He_{n+1}=XHe_n-He_n'\) and \((He_n\gamma )'=(He_n'-XHe_n)\gamma \), this is the integration by parts \(\int f\, (XHe_n-He_n')\gamma =\int f'He_n\gamma \) (the boundary terms vanish by the Gaussian decay). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000528">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Integrability of ‘f P φ‘ and ‘f’ P φ‘ for polynomials ‘P‘. </p>
+<p>The integration by parts on the line: ‘∫ u v’ = −∫ u’ v‘. </p>
+<p>Translate back to Gaussian integrals: ‘∫ f X He_n dγ = ∫ f’ He_n dγ + ∫ f He_n’ dγ‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:hermite-exp-neg-sq">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">573</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#lem:hermite-exp-neg-sq">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000529"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integral_hermiteR_mul_exp_neg_mul_sq" class="lean_decl">LeanTends2Ridgelet.integral_hermiteR_mul_exp_neg_mul_sq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(b\ge 0\) and \(v=(1+2b)^{-1}\), \(\int He_n(y)e^{-by^2}\, \gamma (\, \mathrm dy)=\sqrt v\, (1-v)^{n/2}He_n(0)\): the density \(\gamma (y)e^{-by^2}\) is \(\sqrt v\) times the density of \({\mathcal N}(0,v)\), and \({\mathbb E}[He_n(\sqrt vG)]=(1-v)^{n/2}He_n(0)\) by the Gaussian smoothing identity. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000529">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:cos-pow-fourier">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">574</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#lem:cos-pow-fourier">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000530"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integral_cosMode_one_pow_mul_cosMode" class="lean_decl">LeanTends2Ridgelet.integral_cosMode_one_pow_mul_cosMode</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(\frac1{2\pi }\int _0^{2\pi }\cos ^n\phi \cos (\ell \phi )\, \mathrm d\phi =2^{-n}\binom n{(n-|\ell |)/2}\) for \(|\ell |\le n\), \(n\equiv \ell \pmod2\), and \(0\) otherwise (binomial expansion of \(\cos ^n\phi =2^{-n}(e^{i\phi }+e^{-i\phi })^n\) and orthogonality). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000530">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:mercer-eigenvalue-series">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">575</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#lem:mercer-eigenvalue-series">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000531"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:mercer-eigenvalue">Definition 566</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hermite-coefficients">Definition 567</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:dual-activation">Definition 568</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-point">Definition 558</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:hermite-kernel-circle">Theorem 571</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:zonal-kernel">Definition 563</a></li>
+          
+          <li><a href="sect0011.html#lem:hermite-parseval">Theorem 917</a></li>
+          
+          <li><a href="sect0011.html#def:gaussian-hermite-coeff">Definition 915</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.hasSum_mercerEigenvalue" class="lean_decl">LeanTends2Ridgelet.hasSum_mercerEigenvalue</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(s^2=\sigma _w^2+\sigma _b^2{\gt}0\), \(\mu _\ell =\sum _{k\ge 0}a_k(s)^2c_{k,\ell }\) with \(c_{k,\ell }:=\int \rho (\phi )^k\cos (\ell \phi )\, \tau (\, \mathrm d\phi )\), \(\rho (\phi )=(\sigma _w^2\cos \phi +\sigma _b^2)/s^2\) (dominated convergence in \(\mu _\ell =\int \kappa (\phi )\cos (\ell \phi )\, \tau (\, \mathrm d\phi )\) with \(\kappa (\phi )=\sum _ka_k(s)^2\rho (\phi )^k\), the terms being bounded by the summable \(a_k(s)^2\)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000531">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:nonpolynomial-hermite">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">576</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#lem:nonpolynomial-hermite">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000532"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:gaussian-hermite-coeff">Definition 915</a></li>
+          
+          <li><a href="sect0011.html#lem:hermite-complete">Theorem 914</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.exists_gaussianHermiteCoeff_ne_zero" class="lean_decl">LeanTends2Ridgelet.exists_gaussianHermiteCoeff_ne_zero</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(f\in L^2(\gamma )\) is not \(\gamma \)-a.e. equal to a polynomial, then \(a_k(f)\ne 0\) for infinitely many \(k\): a finite Hermite expansion is a polynomial, by the completeness of the Hermite polynomials. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000532">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:kernel-operator-integral">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">577</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#lem:kernel-operator-integral">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000533"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-kernel-formula">Theorem 194</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.coeFn_kernelOp_eq_integral_kernelFun" class="lean_decl">LeanTends2Ridgelet.coeFn_kernelOp_eq_integral_kernelFun</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(r\in L^2(P_X)\), \(P_X\)-a.e. in \(x\), \((K_\nu r)(x)=\int _{{\mathcal X}}k_\nu (x,x')r(x')\, P_X(\, \mathrm dx')\) with \(k_\nu (x,x')=\int \varphi _z(x)\varphi _z(x')\, \nu (\, \mathrm dz)\) (Fubini in Lemma&#160;<a href="sect0003.html#lem:operators-kernel-formula">194</a>; the integrand is bounded by \(|r(x')|\)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000533">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The integrand ‘(z, x’) ↦ φ_z(x) φ_z(x’) r(x’)‘ is integrable on ‘ν ⊗ P‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:hidden-law-rotation">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">578</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#lem:hidden-law-rotation">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000534"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:weight-law">Definition 560</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.hiddenLaw_map_rotate" class="lean_decl">LeanTends2Ridgelet.hiddenLaw_map_rotate</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   The hidden law \(\nu _0={\mathcal N}(0,\sigma _w^2I_2)\otimes {\mathcal N}(0,\sigma _b^2)\) is invariant under the rotations \((w,b)\mapsto (Rw,b)\) of the weight, \(R\in SO(2)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000534">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:sphere-i-zonal">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">579</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#thm:sphere-i-zonal">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000535"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:zonal-kernel">Definition 563</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-point">Definition 558</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:hidden-law-rotation">Theorem 578</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.kernelFun_eq_zonalKernel" class="lean_decl">LeanTends2Ridgelet.kernelFun_eq_zonalKernel</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(k_{\nu _0}(x(\theta ),x(\theta '))=\kappa (\theta -\theta ')\) with the zonal function \(\kappa \) of Definition&#160;<a href="sec-explicit-geometry.html#def:zonal-kernel">563</a>: rotating the weight \(w\) by the angle \(\theta '\) leaves \(\nu _0\) invariant and moves \(x(\theta ),x(\theta ')\) to \(x(\theta -\theta '),x(0)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000535">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:sphere-i">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">580</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#thm:sphere-i">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000536"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:mercer-eigenvalue">Definition 566</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:weight-law">Definition 560</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:fourier-modes">Definition 564</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i-zonal">Theorem 579</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:kernel-operator-integral">Theorem 577</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:zonal-kernel">Definition 563</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.kernelOp_cosModeLp" class="lean_decl">LeanTends2Ridgelet.kernelOp_cosModeLp</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(K_{\nu _0}\) is the convolution operator \(g\mapsto \int \kappa (\theta -\theta ')g(\theta ')\, \tau (\, \mathrm d\theta ')\) on \(L^2(\tau )\), so \(\cos (\ell \theta )\) and \(\sin (\ell \theta )\) are eigenfunctions with eigenvalue \(\mu _\ell =\frac1{2\pi }\int _0^{2\pi }\tilde\kappa (\cos \phi )\cos (\ell \phi )\, \mathrm d\phi \), the \(\ell \)th Fourier (cosine, by evenness) coefficient of \(\kappa \): \(K_{\nu _0}=\sum _\ell \mu _\ell P_\ell \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000536">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:trig-orthonormal">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">581</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#lem:trig-orthonormal">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000537"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:trig-system">Definition 565</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:fourier-modes">Definition 564</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.orthonormal_trigMode" class="lean_decl">LeanTends2Ridgelet.orthonormal_trigMode</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   The real trigonometric system \((e_\ell )_{\ell \in \mathbb Z}\) of Definition&#160;<a href="sec-explicit-geometry.html#def:trig-system">565</a> is orthonormal in \(L^2(\tau )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000537">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="lem:trig-basis">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">582</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#lem:trig-basis">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-orthonormal">Theorem 581</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:fourier-modes">Definition 564</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:trig-system">Definition 565</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.trigBasis" class="lean_decl">LeanTends2Ridgelet.trigBasis</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The real trigonometric system \((e_\ell )_{\ell \in \mathbb Z}\) is an orthonormal basis of \(L^2(\tau )\): a function orthogonal to all \(\cos (\ell \theta )\), \(\sin (\ell \theta )\) has vanishing complex Fourier coefficients, hence vanishes. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:singular-system">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">583</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#def:singular-system">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.singularVec" class="lean_decl">LeanTends2Ridgelet.singularVec</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \((e_i)_{i\in I}\) be an orthonormal basis of \(L^2(P_X)\) with \(K_\nu e_i=\mu _ie_i\). The <em>singular vectors</em> of \(S_\nu \) are \(v_i:=\mu _i^{-1/2}S_\nu ^*e_i\) for \(\mu _i\ne 0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:singular-system">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">584</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#lem:singular-system">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000538"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:representability">Definition 148</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:singular-system">Definition 583</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.representable_iff_of_eigenbasis" class="lean_decl">LeanTends2Ridgelet.representable_iff_of_eigenbasis</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \((e_i)_{i\in I}\) be an orthonormal basis of \(L^2(P_X)\) with \(K_\nu e_i=\mu _ie_i\) (so \(\mu _i=\| S_\nu ^*e_i\| ^2\in [0,1]\)). Then \(f\in \operatorname {ran}S_\nu \iff \sum _i\mu _i^{-1}\langle f,e_i\rangle ^2{\lt}\infty \) and \(\langle f,e_i\rangle =0\) whenever \(\mu _i=0\). In that case \(u_0^\dagger =S_\nu ^\dagger f=\sum _i\mu _i^{-1}\langle f,e_i\rangle S_\nu ^*e_i\), the series converging in \(L^2(\nu )\) with mutually orthogonal terms, and \(\| u_0^\dagger \| ^2_{L^2(\nu )}=\sum _i\mu _i^{-1}\langle f,e_i\rangle ^2\). (Singular system: \(v_i:=\mu _i^{-1/2}S_\nu ^*e_i\) is orthonormal with \(S_\nu v_i=\mu _i^{1/2}e_i\); “\(\Rightarrow \)” is Bessel’s inequality for \(\mu _i^{-1/2}\langle S_\nu u,e_i\rangle =\langle u,v_i\rangle \), “\(\Leftarrow \)” is the termwise synthesis of \(u=\sum _i\mu _i^{-1/2}\langle f,e_i\rangle v_i\), which lies in \(\overline{\operatorname {ran}S_\nu ^*}=(\ker S_\nu )^\perp \).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000538">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:sphere-i-nonneg">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">585</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#thm:sphere-i-nonneg">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000539"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:mercer-eigenvalue">Definition 566</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-orthonormal">Theorem 581</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i">Theorem 580</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-basis">Definition 582</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i-zonal">Theorem 579</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:kernel-operator-integral">Theorem 577</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:weight-law">Definition 560</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:fourier-modes">Definition 564</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:zonal-kernel">Definition 563</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:trig-system">Definition 565</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.mercerEigenvalue_nonneg" class="lean_decl">LeanTends2Ridgelet.mercerEigenvalue_nonneg</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(0\le \mu _\ell \le 1\) for every \(\ell \): \(\mu _\ell =\| S_{\nu _0}^*e_\ell \| ^2\) and \(\| S_{\nu _0}^*\| \le 1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000539">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:sphere-iii">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">586</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#thm:sphere-iii">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000540"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:representability">Definition 148</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:mercer-eigenvalue">Definition 566</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:weight-law">Definition 560</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:trig-system">Definition 565</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i">Theorem 580</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i-zonal">Theorem 579</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-basis">Definition 582</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:kernel-operator-integral">Theorem 577</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-orthonormal">Theorem 581</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:fourier-modes">Definition 564</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:zonal-kernel">Definition 563</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:singular-system">Theorem 584</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.representable_iff_summable_of_pos" class="lean_decl">LeanTends2Ridgelet.representable_iff_summable_of_pos</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Assume \(\mu _\ell {\gt}0\) for all \(\ell \) (by (ii) this holds when \(\sigma _b{\gt}0\) and \(\sigma \) is not a polynomial). Then \(f\in \operatorname {ran}S_{\nu _0}\iff \sum _{\ell \ge 0}\mu _\ell ^{-1}\| P_\ell f\| ^2_{L^2(\tau )}{\lt}\infty \), where \(\| P_\ell f\| ^2=\langle f,e_\ell \rangle ^2+\langle f,e_{-\ell }\rangle ^2\) in the real trigonometric basis \((e_\ell )_{\ell \in \mathbb Z}\) of Definition&#160;<a href="sec-explicit-geometry.html#def:trig-system">565</a>, i.e. \(\sum _{\ell \in \mathbb Z}\mu _\ell ^{-1}\langle f,e_\ell \rangle ^2{\lt}\infty \). (Lemma&#160;<a href="sec-explicit-geometry.html#lem:singular-system">584</a> for the eigenbasis of Theorem&#160;<a href="sec-explicit-geometry.html#thm:sphere-i">580</a>.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000540">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:sphere-iii-udagger">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">587</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#thm:sphere-iii-udagger">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000541"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:representability">Definition 148</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:mercer-eigenvalue">Definition 566</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:weight-law">Definition 560</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+          <li><a href="sect0002.html#def:canonical-ridgelet">Definition 149</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:trig-system">Definition 565</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sect0006.html#lem:minimum-norm-representer-projection">Theorem 382</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-orthonormal">Theorem 581</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:singular-system">Definition 583</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i">Theorem 580</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-basis">Definition 582</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i-zonal">Theorem 579</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:kernel-operator-integral">Theorem 577</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:fourier-modes">Definition 564</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:zonal-kernel">Definition 563</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.hasSum_canonicalRidgelet" class="lean_decl">LeanTends2Ridgelet.hasSum_canonicalRidgelet</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under (R), \(u_0^\dagger =S_{\nu _0}^\dagger f=\sum _{\ell \in \mathbb Z}\mu _\ell ^{-1} \langle f,e_\ell \rangle S^*e_\ell =\sum _{\ell \ge 0}\mu _\ell ^{-1}S^*P_\ell f\), with \((S^*e_\ell )(w,b)=\frac1{2\pi }\int _0^{2\pi }\sigma (w_1\cos \theta +w_2\sin \theta -b) e_\ell (\theta )\, \mathrm d\theta \), the series converging in \(L^2(\nu _0)\) with mutually orthogonal terms, and \(\| u_0^\dagger \| ^2_{L^2(\nu _0)} =\sum _{\ell \in \mathbb Z}\mu _\ell ^{-1}\langle f,e_\ell \rangle ^2 =\sum _{\ell \ge 0}\mu _\ell ^{-1}\| P_\ell f\| ^2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000541">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:sphere-v">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">588</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#thm:sphere-v">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000542"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:mercer-eigenvalue">Definition 566</a></li>
+          
+          <li><a href="sect0002.html#def:m4-schedule">Definition 155</a></li>
+          
+          <li><a href="sect0002.html#def:mean-amplitude-lp">Definition 151</a></li>
+          
+          <li><a href="sect0011.html#def:mass-norm">Definition 854</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:weight-law">Definition 560</a></li>
+          
+          <li><a href="sect0002.html#def:coefficient-measure">Definition 10</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+          <li><a href="sect0002.html#def:canonical-ridgelet">Definition 149</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:trig-system">Definition 565</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+          <li><a href="sect0002.html#def:representability">Definition 148</a></li>
+          
+          <li><a href="sect0006.html#thm:m4-strong-l2">Theorem 419</a></li>
+          
+          <li><a href="sect0006.html#thm:m4-strong-tv">Theorem 421</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-iii-udagger">Theorem 587</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.sphere_convergence" class="lean_decl">LeanTends2Ridgelet.sphere_convergence</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under (R), Theorem&#160;?? (\(\lambda _n\to 0\), \(\kappa _n\to 0\)) gives \(m_n^*\to u_0^\dagger \) in \(L^2(\nu _0)\) and \(\Pi \rho _n^*\to u_0^\dagger \nu _0\) in total variation: the learned conditional mean amplitude converges to the explicit weighted ridgelet transform \(u_0^\dagger =\sum _\ell \mu _\ell ^{-1}S^*P_\ell f\) of Theorem&#160;<a href="sec-explicit-geometry.html#thm:sphere-iii-udagger">587</a>, the \(\tau \)-weighted ridgelet transform \(S^*\) with the activation as filter applied to the sharpened target \(K_{\nu _0}^{-1}f=\sum _\ell \mu _\ell ^{-1}P_\ell f\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000542">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:hermite-kernel">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">589</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#lem:hermite-kernel">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000543"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:dual-activation">Definition 568</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:zonal-kernel">Definition 563</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hermite-coefficients">Definition 567</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-point">Definition 558</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:hermite-kernel-circle">Theorem 571</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.zonalKernel_eq_zonalSeries" class="lean_decl">LeanTends2Ridgelet.zonalKernel_eq_zonalSeries</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For all \(x,x'\in {\mathbb R}^m\), \(k_{\nu _0}(x,x')=\int \varphi _z(x)\varphi _z(x')\nu _0(\, \mathrm dz) =\sum _{k\ge 0}a_k(s_x)a_k(s_{x'})\rho _{xx'}^{\, k}\), the series converging absolutely; on the circle \(s_x\equiv s\) and \(\kappa (\phi )=\tilde\kappa (\cos \phi ) =\kappa _s\bigl((\sigma _w^2\cos \phi +\sigma _b^2)/s^2\bigr)\). (In Lean: the case \(\| x\| =\| x'\| =1\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000543">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The pre-activations at ‘x(φ)‘ and ‘x(0)‘ form a standard Gaussian pair with correlation ‘ρ(φ) = (σ_w² cos φ + σ_b²)/s²‘, and the Mehler-type identity gives ‘κ(φ) = ∑_k a_k(s)² ρ(φ)^k = κ_s(ρ(φ))‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:sphere-i-series">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">590</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#thm:sphere-i-series">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000544"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:mercer-eigenvalue">Definition 566</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hermite-coefficients">Definition 567</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:mercer-eigenvalue-series">Theorem 575</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:cos-pow-fourier">Theorem 574</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.mercerEigenvalue_eq_tsum" class="lean_decl">LeanTends2Ridgelet.mercerEigenvalue_eq_tsum</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(\mu _\ell =\sum _{n\ge \ell ,\  n\equiv \ell \  (2)}c_n2^{-n}\binom n{(n-\ell )/2}\) with \(c_n:=\sum _{k\ge n}a_k(s)^2\binom kn(\sigma _w^2/s^2)^n(\sigma _b^2/s^2)^{k-n}\): expand \(\tilde\kappa (t)=\sum _nc_nt^n\) (nonnegative coefficients, Tonelli) and insert \(\frac1{2\pi }\int _0^{2\pi }\cos ^n\phi \cos (\ell \phi )\, \mathrm d\phi =2^{-n}\binom n{(n-\ell )/2}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000544">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> ‘μ_ℓ = ∑_k a_k² c_k,ℓ‘ with ‘c_k,ℓ = ∫ ρ^k cos(ℓ·) dτ‘, expand ‘ρ^k‘ binomially and rearrange the double series of nonnegative terms (‘mercerEigenvalue_eq_tsum_zonalPowerCoeff‘), then insert the Fourier coefficients of ‘cos^n‘ (‘lem:cos-pow-fourier‘). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:sphere-ii">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">591</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#thm:sphere-ii">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000545"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:mercer-eigenvalue">Definition 566</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:nonpolynomial-hermite">Theorem 576</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hermite-coefficients">Definition 567</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:mercer-eigenvalue-series">Theorem 575</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:cos-pow-fourier">Theorem 574</a></li>
+          
+          <li><a href="sect0011.html#def:gaussian-hermite-coeff">Definition 915</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.mercerEigenvalue_pos" class="lean_decl">LeanTends2Ridgelet.mercerEigenvalue_pos</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(\sigma _b{\gt}0\) and \(\sigma \) is not (a.e. equal to) a polynomial, then \(\mu _\ell {\gt}0\) for all \(\ell \), \(K_{\nu _0}\) is injective and \(\overline{\operatorname {ran}S_{\nu _0}}=L^2(\tau )\). (A non-polynomial \(\sigma \) has \(a_k(s)\ne 0\) for infinitely many \(k\), so every \(c_n{\gt}0\) and \(\mu _\ell \ge c_\ell 2^{-\ell }{\gt}0\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000545">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: ‘σ(s·)‘ is not ‘γ‘-a.e. a polynomial, so ‘a_k(s) ≠ 0‘ for some ‘k ≥ |ℓ|‘ (completeness of the Hermite polynomials). </p>
+<p>Step 2: ‘μ_ℓ = ∑_k a_k² c_k,ℓ ≥ a_k² c_k,ℓ &gt; 0‘, since ‘c_k,ℓ &gt; 0‘ for ‘k ≥ |ℓ|‘ when ‘σ_b &gt; 0‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:sphere-iv">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">592</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#thm:sphere-iv">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000546"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:mercer-eigenvalue">Definition 566</a></li>
+          
+          <li><a href="sect0002.html#def:source-condition">Definition 139</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:weight-law">Definition 560</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:trig-system">Definition 565</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-orthonormal">Theorem 581</a></li>
+          
+          <li><a href="sect0002.html#def:T0">Definition 136</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i">Theorem 580</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-basis">Definition 582</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i-zonal">Theorem 579</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:kernel-operator-integral">Theorem 577</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:fourier-modes">Definition 564</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:zonal-kernel">Definition 563</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.exists_sourceCondition_half_iff_summable" class="lean_decl">LeanTends2Ridgelet.exists_sourceCondition_half_iff_summable</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Assume \(\mu _\ell {\gt}0\) for all \(\ell \). For \(a\in \{ 1/2,1\} \), \(u_0^\dagger \in \operatorname {ran}\bigl((S_{\nu _0}^*S_{\nu _0})^a\bigr)\iff \sum _{\ell \in \mathbb Z}\mu _\ell ^{-2a-1}\langle f,e_\ell \rangle ^2{\lt}\infty \) (\(=\sum _{\ell \ge 0}\mu _\ell ^{-2a-1}\| P_\ell f\| ^2\)), the source condition (SC\(_a\)) of Definition&#160;<a href="sect0002.html#def:source-condition">139</a> for some source norm \(G\). (In the singular system of Lemma&#160;<a href="sec-explicit-geometry.html#lem:singular-system">584</a>: \(a=1/2\) is \(f\in \operatorname {ran}K_{\nu _0}\), \(a=1\) is \(f\in K_{\nu _0}(\operatorname {ran}S_{\nu _0})\), both read off the coordinates \(\langle e_\ell ,K_{\nu _0}g\rangle =\mu _\ell \langle e_\ell ,g\rangle \).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000546">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:sphere-iv-pow">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">593</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#thm:sphere-iv-pow">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000547"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:mercer-eigenvalue">Definition 566</a></li>
+          
+          <li><a href="sect0002.html#def:source-condition-pow">Definition 165</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:weight-law">Definition 560</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:trig-system">Definition 565</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:source-power">Definition 164</a></li>
+          
+          <li><a href="sect0002.html#lem:T0-eigenbasis">Theorem 163</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-orthonormal">Theorem 581</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:singular-system">Definition 583</a></li>
+          
+          <li><a href="sect0002.html#def:T0">Definition 136</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i">Theorem 580</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-fun">Definition 15</a></li>
+          
+          <li><a href="sect0009.html#lem:spectral-power-basis">Theorem 790</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-basis">Definition 582</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i-zonal">Theorem 579</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:kernel-operator-integral">Theorem 577</a></li>
+          
+          <li><a href="sect0009.html#lem:spectral-power-eigenvector">Theorem 793</a></li>
+          
+          <li><a href="sect0009.html#def:spectral-power">Definition 789</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:fourier-modes">Definition 564</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:zonal-kernel">Definition 563</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.exists_sourceConditionPow_iff_summable" class="lean_decl">LeanTends2Ridgelet.exists_sourceConditionPow_iff_summable</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Assume \(\mu _\ell {\gt}0\) for all \(\ell \). For every \(a{\gt}0\), \(u_0^\dagger \in \operatorname {ran}\bigl((S_{\nu _0}^*S_{\nu _0})^a\bigr)\iff \sum _{\ell \in \mathbb Z}\mu _\ell ^{-2a-1}\langle f,e_\ell \rangle ^2{\lt}\infty \), where \(T_0^a\) is the spectral power of Definition&#160;<a href="sect0002.html#def:source-power">164</a>. (In the singular system, \(T_0v_\ell =\mu _\ell v_\ell \) and \((T_0)^a\) maps \(v_\ell \mapsto \mu _\ell ^av_\ell \) on \((\ker S_{\nu _0})^\perp \) and vanishes on \(\ker S_{\nu _0}\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000547">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:sphere-ii-odd">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">594</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#thm:sphere-ii-odd">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000548"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:mercer-eigenvalue">Definition 566</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-point">Definition 558</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:weight-law">Definition 560</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:zonal-kernel">Definition 563</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.mercerEigenvalue_eq_zero_of_even" class="lean_decl">LeanTends2Ridgelet.mercerEigenvalue_eq_zero_of_even</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(\sigma _b=0\) and \(\sigma \) is odd, then \(\mu _\ell =0\) for even \(\ell \), and \(\operatorname {ran}S_{\nu _0}\) consists of odd functions. (\(\kappa (\phi +\pi )=-\kappa (\phi )\), so \(\mu _\ell =\int \kappa (\phi +\pi )\cos (\ell (\phi +\pi ))\, \tau (\, \mathrm d\phi )=-\mu _\ell \) for even \(\ell \).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000548">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:erf-hermite-coeff">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">595</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#lem:erf-hermite-coeff">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000549"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:erf">Definition 569</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hermite-coefficients">Definition 567</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:gaussian-ibp-hermite">Theorem 572</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:hermite-exp-neg-sq">Theorem 573</a></li>
+          
+          <li><a href="sect0011.html#def:gaussian-hermite-coeff">Definition 915</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.hermiteCoeff_erf" class="lean_decl">LeanTends2Ridgelet.hermiteCoeff_erf</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\sigma =\operatorname {erf}\): \(a_{2j}(s)=0\) and \(a_{2j+1}(s)=\frac2{\sqrt\pi }\frac{(-1)^j(2j)!}{j!\sqrt{(2j+1)!}} \frac{s^{2j+1}}{(1+2s^2)^{j+1/2}}\) (\(j\ge 0\)); in particular \(a_1(s)=\frac2{\sqrt\pi }\frac s{\sqrt{1+2s^2}}\). (Gaussian integration by parts, \(\sqrt{k!}\, a_k(s)=s^k{\mathbb E}[\sigma ^{(k)}(sG)]\), and the generating function of the physicists’ Hermite polynomials.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000549">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:erf-hermite-kernel">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">596</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#lem:erf-hermite-kernel">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:erf">Definition 569</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:zonal-kernel">Definition 563</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.zonalKernel_erf" class="lean_decl">LeanTends2Ridgelet.zonalKernel_erf</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\sigma =\operatorname {erf}\), \(\kappa _s(\rho )=\frac2\pi \arcsin \frac{2s^2\rho }{1+2s^2}\), hence on the circle \(\kappa (\phi )=\tilde\kappa (\cos \phi )=\frac2\pi \arcsin \frac{2(\sigma _w^2\cos \phi +\sigma _b^2)}{1+2s^2}\), \(s^2=\sigma _w^2+\sigma _b^2\) (the arcsine kernel of Williams 1998; the series of Lemma&#160;<a href="sec-explicit-geometry.html#lem:erf-hermite-coeff">595</a> is the Taylor series of the arcsine). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000550">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:eigen-decay-erf">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">597</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#prop:eigen-decay-erf">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000551"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:erf">Definition 569</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:mercer-eigenvalue">Definition 566</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hermite-coefficients">Definition 567</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:gaussian-ibp-hermite">Theorem 572</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:hermite-exp-neg-sq">Theorem 573</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:mercer-eigenvalue-series">Theorem 575</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:cos-pow-fourier">Theorem 574</a></li>
+          
+          <li><a href="sect0011.html#lem:hermite-parseval">Theorem 917</a></li>
+          
+          <li><a href="sect0011.html#def:gaussian-hermite-coeff">Definition 915</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.mercerEigenvalue_erf_le" class="lean_decl">LeanTends2Ridgelet.mercerEigenvalue_erf_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\sigma =\operatorname {erf}\) and \(\sigma _b{\gt}0\) there are \(\eta {\gt}0\) and \(C{\lt}\infty \) with \(\mu _\ell \le Ce^{-\eta |\ell |}\): \(\phi \mapsto \tilde\kappa (\cos \phi )\) is \(2\pi \)-periodic and holomorphic on a strip \(|\Im \phi |{\lt}\eta \), since \(|2(\sigma _w^2t+\sigma _b^2)/(1+2s^2)|{\lt}1\) on \([-1,1]\), and its Fourier coefficients decay geometrically. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000551">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> ‘μ_ℓ ≤ ∑_k ≥ |ℓ| a_k(s)² ≤ (2/π) ∑_k ≥ |ℓ| q^k = (2/(π(1 − q))) q^|ℓ|‘ with ‘q = 2s²/(1 + 2s²) &lt; 1‘, from the explicit Hermite coefficients of erf (‘mercerEigenvalue_erf_le_pow‘); take ‘η = −log q‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:eigen-decay-erf-analytic">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">598</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#prop:eigen-decay-erf-analytic">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000552"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:representability">Definition 148</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:erf">Definition 569</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:weight-law">Definition 560</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:trig-system">Definition 565</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-orthonormal">Theorem 581</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#prop:eigen-decay-erf">Theorem 597</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i">Theorem 580</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:mercer-eigenvalue">Definition 566</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-basis">Definition 582</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i-zonal">Theorem 579</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i-nonneg">Theorem 585</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:kernel-operator-integral">Theorem 577</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:fourier-modes">Definition 564</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:zonal-kernel">Definition 563</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:singular-system">Theorem 584</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.summable_exp_of_representable_erf" class="lean_decl">LeanTends2Ridgelet.summable_exp_of_representable_erf</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\sigma =\operatorname {erf}\), \(\sigma _b{\gt}0\), (R) implies \(\sum _\ell e^{\eta |\ell |}\| P_\ell f\| ^2{\lt}\infty \) for some \(\eta {\gt}0\), so \(f\) is real analytic in \(\theta \) (holomorphic extension to a strip \(|\Im \theta |{\lt}\eta /2\)): \(\| P_\ell f\| ^2\le \| u_0^\dagger \| ^2\mu _\ell \le C\| u_0^\dagger \| ^2e^{-\eta |\ell |}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000552">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:eigen-decay-tanh">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">599</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#prop:eigen-decay-tanh">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000553"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-explicit-geometry.html#def:mercer-eigenvalue">Definition 566</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hermite-coefficients">Definition 567</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-orthonormal">Theorem 581</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:cos-pow-fourier">Theorem 574</a></li>
+          
+          <li><a href="sect0011.html#lem:hermite-parseval">Theorem 917</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i">Theorem 580</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-fun">Definition 15</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-basis">Definition 582</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i-zonal">Theorem 579</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:gaussian-ibp-hermite">Theorem 572</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:kernel-operator-integral">Theorem 577</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:mercer-eigenvalue-series">Theorem 575</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:weight-law">Definition 560</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:fourier-modes">Definition 564</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:zonal-kernel">Definition 563</a></li>
+          
+          <li><a href="sect0011.html#def:gaussian-hermite-coeff">Definition 915</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:trig-system">Definition 565</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.mercerEigenvalue_tanh_le" class="lean_decl">LeanTends2Ridgelet.mercerEigenvalue_tanh_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\sigma =\tanh \) and \(\sigma _b{\gt}0\), \(\mu _\ell =O(|\ell |^{-p})\) for every \(p{\gt}0\): \(\sum _kk^{2p}a_k(s)^2=\| N^p\tanh (s\cdot )\| ^2_{L^2(\gamma )}{\lt}\infty \) for the Ornstein–Uhlenbeck number operator \(N\), so \(\phi \mapsto \tilde\kappa (\cos \phi )\) is \(C^\infty \) and its Fourier coefficients decay faster than any power. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000553">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> ‘f = tanh(s·)‘ is smooth with bounded derivatives ‘s^i tanh^(i)(s·)‘. </p>
+<p>With ‘m = ⌈p⌉₊‘, ‘μ_ℓ ≤ ‖f^(m)‖² / (|ℓ| − m + 1)^m‘ for ‘|ℓ| ≥ m‘ (‘mercerEigenvalue_le_of_smooth‘, by iterated Gaussian integration by parts). </p>
+<p>Large ‘|ℓ|‘: ‘(|ℓ| − m + 1)^-m ≤ 2^m |ℓ|^-m ≤ 2^m |ℓ|^-p‘. </p>
+<p>Small ‘|ℓ| &lt; 2m‘: ‘μ_ℓ ≤ 1 ≤ C |ℓ|^-p‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:eigen-decay-tanh-smooth">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">600</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-explicit-geometry.html#prop:eigen-decay-tanh-smooth">#</a>
+    
+    <a class="icon proof" href="sec-explicit-geometry.html#a0000000554"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:representability">Definition 148</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:hidden-law">Definition 561</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:weight-law">Definition 560</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-feature">Definition 559</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:trig-system">Definition 565</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:circle-measure">Definition 557</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:kernel-function">Definition 562</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-orthonormal">Theorem 581</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#prop:eigen-decay-tanh">Theorem 599</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i">Theorem 580</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-fun">Definition 15</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:mercer-eigenvalue">Definition 566</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:trig-basis">Definition 582</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i-zonal">Theorem 579</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#thm:sphere-i-nonneg">Theorem 585</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:kernel-operator-integral">Theorem 577</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:fourier-modes">Definition 564</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#def:zonal-kernel">Definition 563</a></li>
+          
+          <li><a href="sec-explicit-geometry.html#lem:singular-system">Theorem 584</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.summable_rpow_of_representable_tanh" class="lean_decl">LeanTends2Ridgelet.summable_rpow_of_representable_tanh</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\sigma =\tanh \), \(\sigma _b{\gt}0\), (R) implies \(\sum _\ell |\ell |^{p}\| P_\ell f\| ^2{\lt}\infty \) for every \(p\), so \(\| P_\ell f\| =O(|\ell |^{-p})\) for every \(p\) and \(f\in C^\infty (S^1)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000554">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0008.html" title="Dynamics: mean-field Langevin, log-Sobolev inequalities"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Shallow Learning Tends to Ridgelet Transform"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sec-heavy-tail.html" title="Heavy-tailed hidden laws and Sobolev-type representability"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

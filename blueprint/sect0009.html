@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Material for lean-operator-ridgelet</title>
 <link rel="next" href="sect0010.html" title="Material for FoML" />
-<link rel="prev" href="sect0008.html" title="Dynamics: mean-field Langevin, log-Sobolev inequalities" />
+<link rel="prev" href="sec-heavy-tail.html" title="Heavy-tailed hidden laws and Sobolev-type representability" />
 <link rel="up" href="index.html" title="Shallow Learning Tends to Ridgelet Transform" />
 <link rel="stylesheet" href="styles/theme-white.css" />
 <link rel="stylesheet" href="styles/amsthm.css" />
@@ -198,14 +198,20 @@
 
   </ul>
  </li>
+<li class="">
+  <a href="sec-explicit-geometry.html"><span class="toc_ref">9</span> <span class="toc_entry">Explicit geometry of the limit</span></a>
+ </li>
+<li class="">
+  <a href="sec-heavy-tail.html"><span class="toc_ref">10</span> <span class="toc_entry">Heavy-tailed hidden laws and Sobolev-type representability</span></a>
+ </li>
 <li class=" active current">
-  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">Material for lean-operator-ridgelet</span></a>
+  <a href="sect0009.html"><span class="toc_ref">11</span> <span class="toc_entry">Material for lean-operator-ridgelet</span></a>
  </li>
 <li class="">
-  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Material for FoML</span></a>
+  <a href="sect0010.html"><span class="toc_ref">12</span> <span class="toc_entry">Material for FoML</span></a>
  </li>
 <li class="">
-  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Material for Mathlib</span></a>
+  <a href="sect0011.html"><span class="toc_ref">13</span> <span class="toc_entry">Material for Mathlib</span></a>
  </li>
 <li ><a href="dep_graph_document.html">Dependency graph</a></li>
 </ul>
@@ -216,14 +222,14 @@
 
 
 <div class="main-text">
-<h1 id="a0000000010">9 Material for lean-operator-ridgelet</h1>
+<h1 id="a0000000010">11 Material for lean-operator-ridgelet</h1>
 <p>Spectral powers of a positive operator with an orthonormal eigenbasis on a real Hilbert space (diagonal operators in a Hilbert basis, the resolvent bounds behind Tikhonov rates, the range inclusion into the orthogonal of the kernel, and the half power versus the adjoint). </p>
 <div class="definition_thmwrapper theorem-style-definition" id="def:diagonal-operator">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">557</span>
+    <span class="definition_thmlabel">788</span>
     <div class="thm_header_extras">
 
     
@@ -266,7 +272,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">558</span>
+    <span class="definition_thmlabel">789</span>
     <div class="thm_header_extras">
 
     
@@ -289,7 +295,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0009.html#def:diagonal-operator">Definition 557</a></li>
+          <li><a href="sect0009.html#def:diagonal-operator">Definition 788</a></li>
           
         </ul>
     
@@ -320,7 +326,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   Let \(T\) be a bounded operator on the real Hilbert space \(H\) that is diagonal in a Hilbert basis \(e=(e_i)_{i\in I}\), \(Te_i=\mu _ie_i\) with \(0\le \mu _i\le M\). For \(a\ge 0\) the <em>spectral power</em> \(T^a\) is the multiplication operator by \((\mu _i^a)_i\) in the coordinates of \(e\): \(T^ax:=\sum _i\mu _i^a\langle e_i,x\rangle e_i\) (Definition <a href="sect0009.html#def:diagonal-operator">557</a>), with the convention \(0^a=0\) for \(a{\gt}0\). It is the operator \(f(T)\) of the continuous functional calculus for \(f(t)=t^a\) on \([0,M]\). </p>
+  <p>   Let \(T\) be a bounded operator on the real Hilbert space \(H\) that is diagonal in a Hilbert basis \(e=(e_i)_{i\in I}\), \(Te_i=\mu _ie_i\) with \(0\le \mu _i\le M\). For \(a\ge 0\) the <em>spectral power</em> \(T^a\) is the multiplication operator by \((\mu _i^a)_i\) in the coordinates of \(e\): \(T^ax:=\sum _i\mu _i^a\langle e_i,x\rangle e_i\) (Definition <a href="sect0009.html#def:diagonal-operator">788</a>), with the convention \(0^a=0\) for \(a{\gt}0\). It is the operator \(f(T)\) of the continuous functional calculus for \(f(t)=t^a\) on \([0,M]\). </p>
 
   </div>
 </div>
@@ -329,7 +335,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">559</span>
+    <span class="theorem_thmlabel">790</span>
     <div class="thm_header_extras">
 
     
@@ -339,7 +345,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:spectral-power-basis">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000526"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000713"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -355,9 +361,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0009.html#def:spectral-power">Definition 558</a></li>
+          <li><a href="sect0009.html#def:spectral-power">Definition 789</a></li>
           
-          <li><a href="sect0009.html#def:diagonal-operator">Definition 557</a></li>
+          <li><a href="sect0009.html#def:diagonal-operator">Definition 788</a></li>
           
         </ul>
     
@@ -392,7 +398,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000526">
+<div class="proof_wrapper" id="a0000000713">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -409,7 +415,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">560</span>
+    <span class="theorem_thmlabel">791</span>
     <div class="thm_header_extras">
 
     
@@ -419,7 +425,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:spectral-power-positive">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000527"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000714"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -435,9 +441,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0009.html#def:spectral-power">Definition 558</a></li>
+          <li><a href="sect0009.html#def:spectral-power">Definition 789</a></li>
           
-          <li><a href="sect0009.html#lem:spectral-power-basis">Theorem 559</a></li>
+          <li><a href="sect0009.html#lem:spectral-power-basis">Theorem 790</a></li>
           
         </ul>
     
@@ -472,7 +478,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000527">
+<div class="proof_wrapper" id="a0000000714">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -489,7 +495,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">561</span>
+    <span class="theorem_thmlabel">792</span>
     <div class="thm_header_extras">
 
     
@@ -499,7 +505,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:spectral-power-range">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000528"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000715"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -515,9 +521,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0009.html#def:spectral-power">Definition 558</a></li>
+          <li><a href="sect0009.html#def:spectral-power">Definition 789</a></li>
           
-          <li><a href="sect0009.html#def:diagonal-operator">Definition 557</a></li>
+          <li><a href="sect0009.html#def:diagonal-operator">Definition 788</a></li>
           
         </ul>
     
@@ -552,7 +558,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000528">
+<div class="proof_wrapper" id="a0000000715">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -564,12 +570,174 @@
 
   </div>
 </div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:spectral-power-eigenvector">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">793</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:spectral-power-eigenvector">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000716"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:spectral-power">Definition 789</a></li>
+          
+          <li><a href="sect0009.html#def:diagonal-operator">Definition 788</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/HilbertBasis.spectralPower_apply_eigenvector" class="lean_decl">HilbertBasis.spectralPower_apply_eigenvector</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(T\) be diagonal in the Hilbert basis \(e\) with eigenvalues \(0\le \mu _i\le M\), and \(a\ge 0\). If \(Tv=\lambda v\), then \(T^av=\lambda ^av\). (Coordinatewise: \(\langle e_i,T^av\rangle =\mu _i^a\langle e_i,v\rangle \) and \(\langle e_i,v\rangle =0\) unless \(\mu _i=\lambda \), since eigenvectors of the self-adjoint \(T\) for distinct eigenvalues are orthogonal.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000716">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:spectral-power-basis-independent">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">794</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:spectral-power-basis-independent">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000717"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:spectral-power">Definition 789</a></li>
+          
+          <li><a href="sect0009.html#lem:spectral-power-basis">Theorem 790</a></li>
+          
+          <li><a href="sect0009.html#lem:spectral-power-eigenvector">Theorem 793</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/HilbertBasis.spectralPower_eq_of_eigen" class="lean_decl">HilbertBasis.spectralPower_eq_of_eigen</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(T\) be diagonal in two Hilbert bases \(e=(e_i)_{i\in I}\) and \(e'=(e'_j)_{j\in J}\) of \(H\), \(Te_i=\mu _ie_i\) with \(0\le \mu _i\le M\) and \(Te'_j=\mu '_je'_j\). Then for every \(a\ge 0\) the spectral powers of Definition&#160;<a href="sect0009.html#def:spectral-power">789</a> defined through \(e\) and through \(e'\) coincide: by Lemma&#160;<a href="sect0009.html#lem:spectral-power-eigenvector">793</a> both map \(e'_j\) to \(\mu _j'{}^ae'_j\), and a bounded operator is determined by its values on a Hilbert basis. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000717">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The eigenvalues along ‘e’‘ are ‘μ’_j = ⟪T e’_j, e’_j⟫ ∈ [0, ‖T‖]‘. </p>
+
+  </div>
+</div>
 <div class="theorem_thmwrapper theorem-style-plain" id="lem:resolvent-scalar-bound">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">562</span>
+    <span class="theorem_thmlabel">795</span>
     <div class="thm_header_extras">
 
     
@@ -579,7 +747,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:resolvent-scalar-bound">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000529"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000718"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -610,7 +778,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000529">
+<div class="proof_wrapper" id="a0000000718">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -627,7 +795,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">563</span>
+    <span class="theorem_thmlabel">796</span>
     <div class="thm_header_extras">
 
     
@@ -637,7 +805,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:resolvent-bound">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000530"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000719"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -653,11 +821,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0009.html#def:spectral-power">Definition 558</a></li>
+          <li><a href="sect0009.html#def:spectral-power">Definition 789</a></li>
           
-          <li><a href="sect0009.html#lem:resolvent-scalar-bound">Theorem 562</a></li>
+          <li><a href="sect0009.html#lem:resolvent-scalar-bound">Theorem 795</a></li>
           
-          <li><a href="sect0009.html#def:diagonal-operator">Definition 557</a></li>
+          <li><a href="sect0009.html#def:diagonal-operator">Definition 788</a></li>
           
         </ul>
     
@@ -688,11 +856,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Let \(T\) be diagonal in \(e\) with eigenvalues \(0\le \mu _i\le 1\), \(\lambda {\gt}0\), \(a{\gt}0\) and \((T+\lambda )y=\lambda T^ag\), i.e. \(y=\lambda (T+\lambda )^{-1}T^ag\). Then \(\| y\| \le \lambda ^{\min (a,1)}\| g\| \) and \(\langle Ty,y\rangle \le \bigl(\lambda ^{\min (a+1/2,1)}\| g\| \bigr)^2\). (Coefficientwise \(\langle e_i,y\rangle =\frac{\lambda \mu _i^a}{\mu _i+\lambda }\langle e_i,g\rangle \) and \(\mu _i\langle e_i,y\rangle ^2=\bigl(\frac{\lambda \mu _i^{a+1/2}}{\mu _i+\lambda }\bigr)^2 \langle e_i,g\rangle ^2\); apply Lemma&#160;<a href="sect0009.html#lem:resolvent-scalar-bound">562</a> and Parseval.) </p>
+  <p>   Let \(T\) be diagonal in \(e\) with eigenvalues \(0\le \mu _i\le 1\), \(\lambda {\gt}0\), \(a{\gt}0\) and \((T+\lambda )y=\lambda T^ag\), i.e. \(y=\lambda (T+\lambda )^{-1}T^ag\). Then \(\| y\| \le \lambda ^{\min (a,1)}\| g\| \) and \(\langle Ty,y\rangle \le \bigl(\lambda ^{\min (a+1/2,1)}\| g\| \bigr)^2\). (Coefficientwise \(\langle e_i,y\rangle =\frac{\lambda \mu _i^a}{\mu _i+\lambda }\langle e_i,g\rangle \) and \(\mu _i\langle e_i,y\rangle ^2=\bigl(\frac{\lambda \mu _i^{a+1/2}}{\mu _i+\lambda }\bigr)^2 \langle e_i,g\rangle ^2\); apply Lemma&#160;<a href="sect0009.html#lem:resolvent-scalar-bound">795</a> and Parseval.) </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000530">
+<div class="proof_wrapper" id="a0000000719">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -709,7 +877,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">564</span>
+    <span class="theorem_thmlabel">797</span>
     <div class="thm_header_extras">
 
     
@@ -719,7 +887,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:spectral-power-half-range">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000531"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000720"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -735,9 +903,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0009.html#def:spectral-power">Definition 558</a></li>
+          <li><a href="sect0009.html#def:spectral-power">Definition 789</a></li>
           
-          <li><a href="sect0009.html#def:diagonal-operator">Definition 557</a></li>
+          <li><a href="sect0009.html#def:diagonal-operator">Definition 788</a></li>
           
         </ul>
     
@@ -772,7 +940,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000531">
+<div class="proof_wrapper" id="a0000000720">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -795,7 +963,7 @@
 
   <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
 
-  <a href="sect0008.html" title="Dynamics: mean-field Langevin, log-Sobolev inequalities"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+  <a href="sec-heavy-tail.html" title="Heavy-tailed hidden laws and Sobolev-type representability"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
 </a>
   <a href="index.html" title="Shallow Learning Tends to Ridgelet Transform"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
 </a>

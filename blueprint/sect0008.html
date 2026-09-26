@@ -13,7 +13,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Dynamics: mean-field Langevin, log-Sobolev inequalities</title>
-<link rel="next" href="sect0009.html" title="Material for lean-operator-ridgelet" />
+<link rel="next" href="sec-explicit-geometry.html" title="Explicit geometry of the limit" />
 <link rel="prev" href="sect0007.html" title="Convergence rates for the regularization limit" />
 <link rel="up" href="index.html" title="Shallow Learning Tends to Ridgelet Transform" />
 <link rel="stylesheet" href="styles/theme-white.css" />
@@ -199,13 +199,19 @@
   </ul>
  </li>
 <li class="">
-  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">Material for lean-operator-ridgelet</span></a>
+  <a href="sec-explicit-geometry.html"><span class="toc_ref">9</span> <span class="toc_entry">Explicit geometry of the limit</span></a>
  </li>
 <li class="">
-  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Material for FoML</span></a>
+  <a href="sec-heavy-tail.html"><span class="toc_ref">10</span> <span class="toc_entry">Heavy-tailed hidden laws and Sobolev-type representability</span></a>
  </li>
 <li class="">
-  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Material for Mathlib</span></a>
+  <a href="sect0009.html"><span class="toc_ref">11</span> <span class="toc_entry">Material for lean-operator-ridgelet</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">12</span> <span class="toc_entry">Material for FoML</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">13</span> <span class="toc_entry">Material for Mathlib</span></a>
  </li>
 <li ><a href="dep_graph_document.html">Dependency graph</a></li>
 </ul>
@@ -782,7 +788,7 @@
           
           <li><a href="sect0002.html#def:to-euclidean">Definition 120</a></li>
           
-          <li><a href="sect0011.html#lem:lsi-tensorization-param">Theorem 666</a></li>
+          <li><a href="sect0011.html#lem:lsi-tensorization-param">Theorem 899</a></li>
           
         </ul>
     
@@ -864,7 +870,7 @@
           
           <li><a href="sect0002.html#def:lsi">Definition 115</a></li>
           
-          <li><a href="sect0011.html#lem:lsi-holley-stroock">Theorem 659</a></li>
+          <li><a href="sect0011.html#lem:lsi-holley-stroock">Theorem 892</a></li>
           
         </ul>
     
@@ -944,7 +950,7 @@
           
           <li><a href="sect0002.html#def:lsi">Definition 115</a></li>
           
-          <li><a href="sect0011.html#lem:lsi-transport-lipschitz-contdiff">Theorem 662</a></li>
+          <li><a href="sect0011.html#lem:lsi-transport-lipschitz-contdiff">Theorem 895</a></li>
           
         </ul>
     
@@ -2428,7 +2434,7 @@
           
           <li><a href="sect0002.html#def:lsi">Definition 115</a></li>
           
-          <li><a href="sect0011.html#lem:lsi-kl-form-proof">Theorem 670</a></li>
+          <li><a href="sect0011.html#lem:lsi-kl-form-proof">Theorem 903</a></li>
           
         </ul>
     
@@ -2510,7 +2516,7 @@
           
           <li><a href="sect0002.html#def:lsi-kl-form-param">Definition 123</a></li>
           
-          <li><a href="sect0011.html#lem:klDiv-map-equiv">Theorem 643</a></li>
+          <li><a href="sect0011.html#lem:klDiv-map-equiv">Theorem 876</a></li>
           
           <li><a href="sect0002.html#def:relative-fisher">Definition 117</a></li>
           
@@ -2706,7 +2712,7 @@
           
           <li><a href="sect0002.html#def:relative-fisher-param">Definition 121</a></li>
           
-          <li><a href="sect0011.html#lem:discrete-gronwall">Theorem 676</a></li>
+          <li><a href="sect0011.html#lem:discrete-gronwall">Theorem 909</a></li>
           
           <li><a href="sect0008.html#lem:entropy-sandwich">Theorem 497</a></li>
           
@@ -2758,7 +2764,7 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Put \(\Phi (t):={\mathcal F}(\rho _t)-{\mathcal F}(\rho ^*)\ge 0\). By (W2), \(\Phi \) is nonincreasing. For a.e. \(u\ge 0\), the right inequality of Lemma&#160;<a href="sect0008.html#lem:entropy-sandwich">497</a> and (L1) give \(\Phi (u)\le \beta \operatorname {KL}(\rho _u\| \hat\mu _{\rho _u}) \le \frac{\beta }{2\alpha _*}I(\rho _u|\hat\mu _{\rho _u})\). Hence, for \(0\le s\le t\), \(\Phi (t)=\Phi (s)-\beta ^2\int _s^tI(\rho _u|\hat\mu _{\rho _u})\, \mathrm du \le \Phi (s)-2\alpha _*\beta \int _s^t\Phi (u)\, \mathrm du\le \Phi (s)-2\alpha _*\beta (t-s)\Phi (t)\), and Lemma&#160;<a href="sect0011.html#lem:discrete-gronwall">676</a> (Grönwall) concludes. </p>
+  <p> Put \(\Phi (t):={\mathcal F}(\rho _t)-{\mathcal F}(\rho ^*)\ge 0\). By (W2), \(\Phi \) is nonincreasing. For a.e. \(u\ge 0\), the right inequality of Lemma&#160;<a href="sect0008.html#lem:entropy-sandwich">497</a> and (L1) give \(\Phi (u)\le \beta \operatorname {KL}(\rho _u\| \hat\mu _{\rho _u}) \le \frac{\beta }{2\alpha _*}I(\rho _u|\hat\mu _{\rho _u})\). Hence, for \(0\le s\le t\), \(\Phi (t)=\Phi (s)-\beta ^2\int _s^tI(\rho _u|\hat\mu _{\rho _u})\, \mathrm du \le \Phi (s)-2\alpha _*\beta \int _s^t\Phi (u)\, \mathrm du\le \Phi (s)-2\alpha _*\beta (t-s)\Phi (t)\), and Lemma&#160;<a href="sect0011.html#lem:discrete-gronwall">909</a> (Grönwall) concludes. </p>
 
   </div>
 </div>
@@ -3203,7 +3209,7 @@
           
           <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
           
-          <li><a href="sect0011.html#lem:pi-withDensity">Theorem 637</a></li>
+          <li><a href="sect0011.html#lem:pi-withDensity">Theorem 870</a></li>
           
           <li><a href="sect0003.html#lem:gibbs-eq-withDensity">Theorem 177</a></li>
           
@@ -3384,7 +3390,7 @@
           
           <li><a href="sect0003.html#lem:gibbs-reference-exp-moment">Theorem 167</a></li>
           
-          <li><a href="sect0011.html#lem:integrable-of-klDiv-ne-top">Theorem 598</a></li>
+          <li><a href="sect0011.html#lem:integrable-of-klDiv-ne-top">Theorem 831</a></li>
           
         </ul>
     
@@ -4627,7 +4633,7 @@
           
           <li><a href="sect0002.html#def:amplitude-kernel">Definition 29</a></li>
           
-          <li><a href="sect0011.html#lem:gaussian-tilt-complete-square">Theorem 606</a></li>
+          <li><a href="sect0011.html#lem:gaussian-tilt-complete-square">Theorem 839</a></li>
           
           <li><a href="sect0003.html#lem:minimizer-partition-finite">Theorem 206</a></li>
           
@@ -4942,21 +4948,21 @@
           
           <li><a href="sect0002.html#def:realization">Definition 7</a></li>
           
-          <li><a href="sect0011.html#lem:centered-exp-moment">Theorem 642</a></li>
+          <li><a href="sect0011.html#lem:centered-exp-moment">Theorem 875</a></li>
           
-          <li><a href="sect0011.html#lem:donsker-varadhan">Theorem 594</a></li>
+          <li><a href="sect0011.html#lem:donsker-varadhan">Theorem 827</a></li>
           
           <li><a href="sect0002.html#def:particle-measure">Definition 11</a></li>
           
           <li><a href="sect0002.html#def:realization-lp">Definition 42</a></li>
           
-          <li><a href="sect0011.html#lem:integrable-of-klDiv-ne-top">Theorem 598</a></li>
+          <li><a href="sect0011.html#lem:integrable-of-klDiv-ne-top">Theorem 831</a></li>
           
           <li><a href="sect0002.html#def:particle-risk">Definition 129</a></li>
           
           <li><a href="sect0002.html#def:population-risk">Definition 21</a></li>
           
-          <li><a href="sect0011.html#lem:integral-exp-sum-pi">Theorem 640</a></li>
+          <li><a href="sect0011.html#lem:integral-exp-sum-pi">Theorem 873</a></li>
           
           <li><a href="sect0003.html#lem:moment-integrable">Theorem 172</a></li>
           
@@ -5249,7 +5255,7 @@
           
           <li><a href="sect0002.html#def:feature">Definition 1</a></li>
           
-          <li><a href="sect0011.html#lem:pi-map-perm">Theorem 638</a></li>
+          <li><a href="sect0011.html#lem:pi-map-perm">Theorem 871</a></li>
           
           <li><a href="sect0002.html#lem:gibbs-reference-probability">Theorem 28</a></li>
           
@@ -5259,7 +5265,7 @@
           
           <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
           
-          <li><a href="sect0011.html#lem:map-withDensity-invariant">Theorem 639</a></li>
+          <li><a href="sect0011.html#lem:map-withDensity-invariant">Theorem 872</a></li>
           
           <li><a href="sect0002.html#def:particle-measure">Definition 11</a></li>
           
@@ -5353,7 +5359,7 @@
           
           <li><a href="sect0008.html#lem:particle-gibbs-basic">Theorem 530</a></li>
           
-          <li><a href="sect0011.html#lem:klDiv-superadditive">Theorem 646</a></li>
+          <li><a href="sect0011.html#lem:klDiv-superadditive">Theorem 879</a></li>
           
         </ul>
     
@@ -5561,7 +5567,7 @@
           
           <li><a href="sect0002.html#def:domain">Definition 24</a></li>
           
-          <li><a href="sect0011.html#def:tv-distance">Definition 608</a></li>
+          <li><a href="sect0011.html#def:tv-distance">Definition 841</a></li>
           
           <li><a href="sect0002.html#lem:gibbs-reference-probability">Theorem 28</a></li>
           
@@ -5571,7 +5577,7 @@
           
           <li><a href="sect0002.html#def:realization">Definition 7</a></li>
           
-          <li><a href="sect0011.html#lem:tv-integral-bound">Theorem 609</a></li>
+          <li><a href="sect0011.html#lem:tv-integral-bound">Theorem 842</a></li>
           
           <li><a href="sect0002.html#def:particle-measure">Definition 11</a></li>
           
@@ -5846,13 +5852,13 @@
         
         <ul class="uses">
           
-          <li><a href="sect0011.html#def:signed-integral">Definition 620</a></li>
+          <li><a href="sect0011.html#def:signed-integral">Definition 853</a></li>
           
           <li><a href="sect0002.html#def:coefficient-measure">Definition 10</a></li>
           
-          <li><a href="sect0011.html#lem:signed-integral-withDensity">Theorem 623</a></li>
+          <li><a href="sect0011.html#lem:signed-integral-withDensity">Theorem 856</a></li>
           
-          <li><a href="sect0011.html#lem:signed-integral-sub">Theorem 622</a></li>
+          <li><a href="sect0011.html#lem:signed-integral-sub">Theorem 855</a></li>
           
         </ul>
     
@@ -5932,7 +5938,7 @@
           
           <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
           
-          <li><a href="sect0011.html#def:signed-integral">Definition 620</a></li>
+          <li><a href="sect0011.html#def:signed-integral">Definition 853</a></li>
           
           <li><a href="sect0002.html#def:sample-particle-gibbs">Definition 134</a></li>
           
@@ -6074,7 +6080,7 @@
           
           <li><a href="sect0002.html#def:canonical-ridgelet">Definition 149</a></li>
           
-          <li><a href="sect0011.html#def:tv-distance">Definition 608</a></li>
+          <li><a href="sect0011.html#def:tv-distance">Definition 841</a></li>
           
           <li><a href="sect0002.html#eq:Delta-N">Definition 83</a></li>
           
@@ -6086,7 +6092,7 @@
           
           <li><a href="sect0002.html#eq:Delta-N-prime">Definition 86</a></li>
           
-          <li><a href="sect0011.html#def:mass-norm">Definition 621</a></li>
+          <li><a href="sect0011.html#def:mass-norm">Definition 854</a></li>
           
           <li><a href="sect0002.html#eq:D-delta">Definition 84</a></li>
           
@@ -6096,13 +6102,13 @@
           
           <li><a href="sect0002.html#def:m3-good-event">Definition 87</a></li>
           
-          <li><a href="sect0011.html#def:signed-tv-norm">Definition 611</a></li>
+          <li><a href="sect0011.html#def:signed-tv-norm">Definition 844</a></li>
           
           <li><a href="sect0005.html#cor:m3-convergence-coefficient">Theorem 340</a></li>
           
           <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
           
-          <li><a href="sect0011.html#def:signed-integral">Definition 620</a></li>
+          <li><a href="sect0011.html#def:signed-integral">Definition 853</a></li>
           
           <li><a href="sect0002.html#def:coefficient-rate">Definition 156</a></li>
           
@@ -6124,7 +6130,7 @@
           
           <li><a href="sect0002.html#def:m3-residual">Definition 90</a></li>
           
-          <li><a href="sect0011.html#lem:signed-integral-sub">Theorem 622</a></li>
+          <li><a href="sect0011.html#lem:signed-integral-sub">Theorem 855</a></li>
           
         </ul>
     
@@ -6295,7 +6301,7 @@
 </a>
   <a href="index.html" title="Shallow Learning Tends to Ridgelet Transform"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
 </a>
-  <a href="sect0009.html" title="Material for lean-operator-ridgelet"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+  <a href="sec-explicit-geometry.html" title="Explicit geometry of the limit"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
 </a>
 </nav>
 
