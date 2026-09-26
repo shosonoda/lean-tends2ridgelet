@@ -19,6 +19,10 @@ import LeanTends2Ridgelet.Setting.Particle
 import LeanTends2Ridgelet.Setting.Rates
 import LeanTends2Ridgelet.Setting.RegularizationLimit
 import LeanTends2Ridgelet.Setting.SourcePower
+import LeanTends2Ridgelet.Setting.HeavyTail
+import LeanTends2Ridgelet.Setting.Resolvent
+import LeanTends2Ridgelet.Setting.SobolevInterval
+import LeanTends2Ridgelet.Setting.Circle
 
 -- Section 2 (setting): lemmas.
 import LeanTends2Ridgelet.Basic.Moment
@@ -61,6 +65,16 @@ import LeanTends2Ridgelet.Dynamics.LSI
 import LeanTends2Ridgelet.Dynamics.Convergence
 import LeanTends2Ridgelet.Dynamics.StaticChaos
 import LeanTends2Ridgelet.Dynamics.TanhSmoothBounded
+import LeanTends2Ridgelet.HeavyTail.BiasIntegral
+import LeanTends2Ridgelet.HeavyTail.KernelLimit
+import LeanTends2Ridgelet.HeavyTail.Spectrum
+import LeanTends2Ridgelet.HeavyTail.RKHS
+import LeanTends2Ridgelet.HeavyTail.OrderOfLimitsL
+import LeanTends2Ridgelet.HeavyTail.Resolvent
+import LeanTends2Ridgelet.ExplicitGeometry.CircleHermite
+import LeanTends2Ridgelet.ExplicitGeometry.Circle
+import LeanTends2Ridgelet.HeavyTail.EnergyNoR
+import LeanTends2Ridgelet.HeavyTail.DoubleLimit
 
 -- Section 6, third stage of the order of limits (needs the static chaos of Section 4).
 import LeanTends2Ridgelet.RegularizationLimit.OrderOfLimitsStage3
@@ -85,6 +99,7 @@ import LeanTends2Ridgelet.ToMathlib.Tanh
 import LeanTends2Ridgelet.ToMathlib.KLMixture
 import LeanTends2Ridgelet.ToMathlib.GaussianTail
 import LeanTends2Ridgelet.ToMathlib.LinearODE
+import LeanTends2Ridgelet.ToMathlib.HermiteExpansion
 
 -- Material for lean-operator-ridgelet.
 import LeanTends2Ridgelet.ToOperatorRidgelet.SpectralPower

@@ -911,4 +911,782 @@ theorem cor_joint_schedule_improved_high_temperature {a G : ℝ} (hsc : SourceCo
 
 end JointSchedule
 
+/-! ## Section 12: heavy-tailed hidden law -/
+
+/-! ### `HeavyTail/BiasIntegral` -/
+section BiasIntegral
+
+open MeasureTheory Real Set Filter Topology
+open scoped ENNReal
+
+/-- **`lem:bias-integral`**: `∫ (1 − tanh(u₁ − b) tanh(u₂ − b)) db = 2 xcoth(u₁ − u₂)`. -/
+theorem lem_bias_integral (u₁ u₂ : ℝ) :
+    ∫ b : ℝ, (1 - Real.tanh (u₁ - b) * Real.tanh (u₂ - b)) = 2 * xcoth (u₁ - u₂) :=
+  LeanTends2Ridgelet.integral_one_sub_tanh_mul_tanh u₁ u₂
+
+/-- **`lem:bias-truncation`**: the bias-truncation error `E_L(w; x, x')` is at most
+`4 exp(−2(L − |w|))` for `|x|, |x'| ≤ 1`, `|w| ≤ L`. -/
+theorem lem_bias_truncation {L w x x' : ℝ} (hx : |x| ≤ 1) (hx' : |x'| ≤ 1) (hw : |w| ≤ L) :
+    EL L w x x' ≤ 4 * Real.exp (-(2 * (L - |w|))) :=
+  LeanTends2Ridgelet.EL_le hx hx' hw
+
+/-- **`rem:sign-network`**: the kernel of the sign feature with the uniform threshold law is
+`K^{(∞)}(x, x') = 1 − c_α |x − x'|` on `[−1, 1]²`. -/
+theorem rem_sign_network (α : ℝ) (hα : 0 < α) {x x' : ℝ} (hx : |x| ≤ 1) (hx' : |x'| ≤ 1) :
+    signFeature.kernelFun (uniformThreshold α) x x' = kernelInf α x x' :=
+  LeanTends2Ridgelet.kernelFun_signFeature α hα hx hx'
+
+/-- **`lem:normalizing-L`**: the normalizing constant of the truncated law,
+`∫_{box_L} |w|^{α−1} = Z_L`. -/
+theorem lem_normalizing_L (α L : ℝ) (hα : 0 < α) (hL : 1 ≤ L) :
+    ∫ p in boxL L, |p.1| ^ (α - 1) = ZL α L :=
+  LeanTends2Ridgelet.integral_boxL α L hα hL
+
+end BiasIntegral
+
+/-! ### `HeavyTail/KernelLimit` -/
+section KernelLimit
+
+open MeasureTheory Real Set Filter Topology
+open scoped ENNReal
+
+/-- **`prop:kernel-decomposition`**: the truncated kernel
+`K^{(L)}(x, x') = 1 − Ψ_L(x − x') / (L M_L) + ℰ_L(x, x') / (4 L M_L)`. -/
+theorem prop_kernel_decomposition (α L x x' : ℝ) (hα : 0 < α) (hL : 1 < L) (hx : |x| ≤ 1)
+    (hx' : |x'| ≤ 1) :
+    KL α L x x' = 1 - PsiL α L (x - x') / (L * MLconst α L) +
+      calEL α L x x' / (4 * L * MLconst α L) :=
+  LeanTends2Ridgelet.KL_eq α L x x' hα hL hx hx'
+
+/-- **`thm:kernel-limit`**: `|K^{(L)}(x, x') − K^{(∞)}(x, x')| ≤ C_α L^{−min(1, 2α)}` for
+`0 < α < 1`, `L ≥ 2` and `|x|, |x'| ≤ 1`. -/
+theorem thm_kernel_limit (α L x x' : ℝ) (hα : 0 < α) (hα1 : α < 1) (hL : 2 ≤ L)
+    (hx : |x| ≤ 1) (hx' : |x'| ≤ 1) :
+    |KL α L x x' - kernelInf α x x'| ≤ Calpha α * L ^ (-min 1 (2 * α)) :=
+  LeanTends2Ridgelet.abs_KL_sub_kernelInf_le α L x x' hα hα1 hL hx hx'
+
+end KernelLimit
+
+/-! ### `HeavyTail/Resolvent` -/
+section Resolvent
+
+open MeasureTheory Filter Topology
+open scoped ENNReal RealInnerProductSpace
+
+variable {X Z Z' : Type*} [MeasurableSpace X] [MeasurableSpace Z] [MeasurableSpace Z']
+
+variable (Φ : Feature X Z) (P : Measure X) [IsProbabilityMeasure P]
+  (ν : Measure Z) [IsProbabilityMeasure ν]
+
+section Stability
+
+variable (Φ' : Feature X Z') (ν' : Measure Z') [IsProbabilityMeasure ν'] {lam : ℝ} (hlam : 0 < lam)
+include hlam
+
+/-- **`thm:order-of-limits-L` (a)**: stability of the resolvent quadratic form in the kernel
+operator, `|Q^ν_λ(f) − Q^{ν'}_λ(f)| ≤ ‖K_ν − K_{ν'}‖ ‖f‖² / λ²`. -/
+theorem thm_order_of_limits_L_a (f : Lp ℝ 2 P) :
+    |Qlam Φ P ν lam f - Qlam Φ' P ν' lam f| ≤
+      ‖kernelOp Φ P ν - kernelOp Φ' P ν'‖ / lam ^ 2 * ‖f‖ ^ 2 :=
+  LeanTends2Ridgelet.abs_Qlam_sub_le Φ P ν Φ' ν' hlam f
+
+/-- **`thm:limit-ridgelet` (a)**: pointwise stability of the regularized ridgelet transform in
+the hidden law, `|R_{λ,ν} f (z) − R_{λ,ν'} f (z)| ≤ ‖K_ν − K_{ν'}‖ ‖f‖ / λ²`. -/
+theorem thm_limit_ridgelet_a (ν' : Measure Z) [IsProbabilityMeasure ν'] (f : Lp ℝ 2 P) (z : Z) :
+    |regRidgelet Φ P ν lam f z - regRidgelet Φ P ν' lam f z| ≤
+      ‖kernelOp Φ P ν - kernelOp Φ P ν'‖ / lam ^ 2 * ‖f‖ :=
+  LeanTends2Ridgelet.abs_regRidgelet_sub_le Φ P ν hlam ν' f z
+
+end Stability
+
+section NotRepresentable
+
+variable (f : Lp ℝ 2 P)
+
+/-- **`thm:order-of-limits-L` (b)**: `λ ↦ Q^ν_λ(f)` is non-increasing; it converges to
+`‖u†‖²` as `λ ↓ 0` when `f` is representable and diverges to `+∞` otherwise. -/
+theorem thm_order_of_limits_L_b :
+    (∀ lam lam' : ℝ, 0 < lam → lam ≤ lam' → Qlam Φ P ν lam' f ≤ Qlam Φ P ν lam f) ∧
+      (Representable Φ P ν f →
+        Tendsto (fun lam => Qlam Φ P ν lam f) (𝓝[>] 0) (𝓝 (‖canonicalRidgelet Φ P ν f‖ ^ 2))) ∧
+      (¬ Representable Φ P ν f → Tendsto (fun lam => Qlam Φ P ν lam f) (𝓝[>] 0) atTop) :=
+  LeanTends2Ridgelet.Qlam_limit Φ P ν f
+
+end NotRepresentable
+
+end Resolvent
+
+/-! ### `HeavyTail/EnergyNoR` -/
+section EnergyNoR
+
+open MeasureTheory ProbabilityTheory InformationTheory Filter Topology
+open scoped ENNReal NNReal RealInnerProductSpace
+
+variable {X Z Z' : Type*} [MeasurableSpace X] [MeasurableSpace Z] [MeasurableSpace Z']
+
+variable (Φ : Feature X Z) (P : Measure X) [IsProbabilityMeasure P] (f : Lp ℝ 2 P)
+  {lam β : ℝ} (ν₀ : Measure Z) [IsProbabilityMeasure ν₀] (hlam : 0 < lam) (hβ : 0 < β)
+  (ρ : Measure (ℝ × Z))
+  (hmin : ∀ ρ' ∈ Domain lam β ν₀, freeEnergy Φ P f lam β ν₀ ρ ≤ freeEnergy Φ P f lam β ν₀ ρ')
+include hlam hβ hmin
+
+/-- **`prop:energy-no-R` (a)**: the minimal free energy is at most `(λ/2) Q^{ν₀}_λ(f)`, without
+the representability assumption (R). -/
+theorem prop_energy_no_R_energy :
+    populationRisk Φ P f ρ + β * (klDiv ρ (gibbsRef lam β ν₀)).toReal ≤
+      lam / 2 * Qlam Φ P ν₀ lam f :=
+  LeanTends2Ridgelet.energy_le_Qlam_of_isMinimizer Φ P f ν₀ hlam hβ ρ hmin
+
+variable [IsProbabilityMeasure ρ] (hρ : klDiv ρ (gibbsRef lam β ν₀) ≠ ⊤)
+include hρ
+
+/-- **`prop:energy-no-R` (c)**: the consequences of the energy bound for the minimizer, the
+residual, the KL terms and the mean amplitude, all in terms of `Q^{ν₀}_λ(f)`. -/
+theorem prop_energy_no_R_c :
+    ‖residualLp Φ P f ρ‖ ^ 2 ≤ lam * Qlam Φ P ν₀ lam f ∧
+      (klDiv ρ (gibbsRef lam β ν₀)).toReal ≤ lam / β / 2 * Qlam Φ P ν₀ lam f ∧
+      (klDiv (hiddenMarginal ρ) ν₀).toReal ≤ lam / β / 2 * Qlam Φ P ν₀ lam f ∧
+      ‖meanAmpLp Φ P f lam (hiddenMarginal ρ) ρ‖ ^ 2 ≤ Qlam Φ P ν₀ lam f ∧
+      ‖meanAmpLp Φ P f lam (hiddenMarginal ρ) ρ‖ ^ 2 +
+        2 * β / lam * (klDiv (hiddenMarginal ρ) ν₀).toReal +
+        2 / lam * populationRisk Φ P f ρ ≤ Qlam Φ P ν₀ lam f :=
+  LeanTends2Ridgelet.energy_consequences_no_R Φ P f ν₀ hlam hβ ρ hmin hρ
+
+end EnergyNoR
+
+/-! ### `HeavyTail/RKHS` -/
+section RKHS
+
+open MeasureTheory Set Filter Topology
+open scoped ENNReal RealInnerProductSpace
+
+variable (α : ℝ) [Fact (0 < α)]
+
+/-- **`thm:rkhs-H1` (ii)**: `F ∈ L²(P_X)` is representable by the sign network with the uniform
+threshold law iff it has an `H¹(−1, 1)` representative. -/
+theorem thm_rkhs_H1_ii (F : Lp ℝ 2 PX) :
+    Representable signFeature PX (uniformThreshold α) F ↔
+      ∃ f g : ℝ → ℝ, MemH1 f g ∧ (F : ℝ → ℝ) =ᵐ[PX] f :=
+  LeanTends2Ridgelet.representable_iff_memH1 α F
+
+/-- **`thm:rkhs-H1` (iii)**: the canonical ridgelet norm equals the `H¹` norm,
+`‖u†‖²_{L²(ϖ)} = ‖f‖²_{ℋ_∞}`. -/
+theorem thm_rkhs_H1_iii {f g : ℝ → ℝ} (h : MemH1 f g) {F : Lp ℝ 2 PX}
+    (hF : (F : ℝ → ℝ) =ᵐ[PX] f) :
+    ‖canonicalRidgelet signFeature PX (uniformThreshold α) F‖ ^ 2 = h1NormSq α f g :=
+  LeanTends2Ridgelet.norm_canonicalRidgelet_sq_eq_h1NormSq α h hF
+
+/-- **`thm:rkhs-H1` (v)**: the kernel of the synthesis operator `S_ϖ` consists of the `u`
+vanishing on `(−1, 1)` with equal integrals over the two outer intervals. -/
+theorem thm_rkhs_H1_v (u : Lp ℝ 2 (uniformThreshold α)) :
+    u ∈ (synthesis signFeature PX (uniformThreshold α)).ker ↔
+      ((u : ℝ → ℝ) =ᵐ[volume.restrict (Ioo (-1 : ℝ) 1)] 0 ∧
+        ∫ t in (-ellAlpha α)..(-1), u t = ∫ t in (1 : ℝ)..(ellAlpha α), u t) :=
+  LeanTends2Ridgelet.mem_ker_synthesis_iff α u
+
+/-- **`thm:range-K-limit` (i), `⊆`**: `K^{(∞)} g₀` has an `H²` representative `f` with
+`g₀ = −ℓ_α f''` and the boundary conditions of `ran K^{(∞)}`. -/
+theorem thm_range_K_limit_i_subset (g₀ : Lp ℝ 2 PX) :
+    ∃ f g h : ℝ → ℝ, MemH2 f g h ∧
+      (kernelOp signFeature PX (uniformThreshold α) g₀ : ℝ → ℝ) =ᵐ[PX] f ∧
+      (g₀ : ℝ → ℝ) =ᵐ[PX] (fun x => -ellAlpha α * h x) ∧ RangeKInfBoundary α f g :=
+  LeanTends2Ridgelet.memH2_kernelOp α g₀
+
+/-- **`thm:range-K-limit` (i), `⊇`**: an `H²` function with the boundary conditions is
+`K^{(∞)} G₀` with `G₀ = −ℓ_α f''`. -/
+theorem thm_range_K_limit_i_supset {f g h : ℝ → ℝ} (h2 : MemH2 f g h)
+    (hb : RangeKInfBoundary α f g)
+    {F : Lp ℝ 2 PX} (hF : (F : ℝ → ℝ) =ᵐ[PX] f) {G₀ : Lp ℝ 2 PX}
+    (hG : (G₀ : ℝ → ℝ) =ᵐ[PX] fun x => -ellAlpha α * h x) :
+    kernelOp signFeature PX (uniformThreshold α) G₀ = F :=
+  LeanTends2Ridgelet.kernelOp_eq_of_memH2 α h2 hb hF hG
+
+end RKHS
+
+/-! ### `HeavyTail/OrderOfLimitsL` -/
+section OrderOfLimitsL
+
+open MeasureTheory ProbabilityTheory InformationTheory Filter Topology Set
+open scoped ENNReal NNReal RealInnerProductSpace
+
+section KernelLimitOperator
+
+variable (α : ℝ) [Fact (0 < α)]
+
+/-- **`thm:kernel-limit-operator`** (reformulated): `‖K^{(L)} − K^{(∞)}‖ ≤ ε_L = C_α L^{−min(1,2α)}`
+for `0 < α < 1` and `L ≥ 2`. The library derives `IsProbabilityMeasure (truncatedLaw α L)` from
+`Fact (1 < L)` by an instance of the theorem module; here it is an instance hypothesis. -/
+theorem thm_kernel_limit_operator (hα1 : α < 1) {L : ℝ} [Fact (1 < L)]
+    [IsProbabilityMeasure (truncatedLaw α L)] (hL : 2 ≤ L) :
+    ‖kernelOp tanhFeature1 PX (truncatedLaw α L) - kernelOp signFeature PX (uniformThreshold α)‖ ≤
+      Calpha α * L ^ (-min 1 (2 * α)) :=
+  LeanTends2Ridgelet.norm_kernelOp_truncatedLaw_sub_le α hα1 hL
+
+end KernelLimitOperator
+
+section OrderOfLimits
+
+variable (α : ℝ) [Fact (0 < α)]
+
+/-- **`thm:order-of-limits-L` (b), `H¹` form**: for `F` with an `H¹(−1, 1)` representative,
+`Q^{(∞)}_λ(F) → ‖f‖²_{ℋ_∞}` as `λ ↓ 0`. -/
+theorem thm_order_of_limits_L_b_H1 {f g : ℝ → ℝ} (h : MemH1 f g) {F : Lp ℝ 2 PX}
+    (hF : (F : ℝ → ℝ) =ᵐ[PX] f) :
+    Tendsto (fun lam => Qlam signFeature PX (uniformThreshold α) lam F) (𝓝[>] 0)
+      (𝓝 (h1NormSq α f g)) :=
+  LeanTends2Ridgelet.tendsto_Qlam_signFeature_of_memH1 α h hF
+
+/-- **`thm:order-of-limits-L` (c), the inner limit** (reformulated): for fixed `λ > 0`,
+`Q^{(L)}_λ(F) → Q^{(∞)}_λ(F)` as `L → ∞` (the law clamped at `L ≥ 2`). The library derives
+`IsProbabilityMeasure (truncatedLawMax α L)` by an instance of the theorem module; here it is an
+instance hypothesis. -/
+theorem thm_order_of_limits_L_c_inner (hα1 : α < 1) {lam : ℝ} (hlam : 0 < lam) (F : Lp ℝ 2 PX)
+    [∀ L : ℝ, IsProbabilityMeasure (truncatedLawMax α L)] :
+    Tendsto (fun L : ℝ => Qlam tanhFeature1 PX (truncatedLawMax α L) lam F) atTop
+      (𝓝 (Qlam signFeature PX (uniformThreshold α) lam F)) :=
+  LeanTends2Ridgelet.tendsto_Qlam_truncatedLaw α hα1 hlam F
+
+end OrderOfLimits
+
+section LUniform
+
+variable (α : ℝ) [Fact (0 < α)] (hα1 : α < 1) (F : Lp ℝ 2 PX) {lam β : ℝ} (hlam : 0 < lam)
+  (hβ : 0 < β) (ρ : ℕ → Measure (ℝ × (ℝ × ℝ)))
+  (hmin : ∀ L : ℕ, ∀ ρ' ∈ Domain lam β (truncatedLawMax α L),
+    freeEnergy tanhFeature1 PX F lam β (truncatedLawMax α L) (ρ L) ≤
+      freeEnergy tanhFeature1 PX F lam β (truncatedLawMax α L) ρ')
+  {f g : ℝ → ℝ} (h : MemH1 f g) (hF : (F : ℝ → ℝ) =ᵐ[PX] f)
+include hα1 hlam hβ hmin h hF
+
+/-- **`cor:L-uniform`**: for fixed `(λ, β)` and `F` with an `H¹(−1, 1)` representative, the
+minimal free energies with the truncated laws `ν_0^{(L)}` satisfy
+`limsup_L ℱ_L(ρ*_L) ≤ (λ/2) Q^{(∞)}_λ(F) ≤ (λ/2) ‖f‖²_{ℋ_∞}`. -/
+theorem cor_L_uniform :
+    limsup (fun L : ℕ => populationRisk tanhFeature1 PX F (ρ L) +
+        β * (klDiv (ρ L) (gibbsRef lam β (truncatedLawMax α L))).toReal) atTop ≤
+      lam / 2 * Qlam signFeature PX (uniformThreshold α) lam F ∧
+    lam / 2 * Qlam signFeature PX (uniformThreshold α) lam F ≤ lam / 2 * h1NormSq α f g :=
+  LeanTends2Ridgelet.limsup_energy_truncatedLaw_le α hα1 F hlam hβ ρ hmin h hF
+
+end LUniform
+
+section LimitRidgelet
+
+variable (α : ℝ) [Fact (0 < α)]
+
+/-- **`thm:limit-ridgelet` (b), `H²` form**: for `f ∈ ran K^{(∞)}` given by an `H²` function with
+the boundary conditions, `f = K^{(∞)} G₀`, `R^{(∞)}_λ f → u†_∞ = S* G₀` uniformly on `ℝ²` as
+`λ ↓ 0`, and `u†_∞` has the explicit form `−((1+α)/(2α)) ∫ tanh(wx − b) f''(x) dx`. -/
+theorem thm_limit_ridgelet_b_H2 {f g h : ℝ → ℝ} (h2 : MemH2 f g h)
+    (hb : RangeKInfBoundary α f g) {F : Lp ℝ 2 PX} (hF : (F : ℝ → ℝ) =ᵐ[PX] f) {G₀ : Lp ℝ 2 PX}
+    (hG : (G₀ : ℝ → ℝ) =ᵐ[PX] fun x => -ellAlpha α * h x) :
+    kernelOp signFeature PX (uniformThreshold α) G₀ = F ∧
+      TendstoUniformly (fun lam => RinfLam α lam F) (uInf G₀) (𝓝[>] 0) ∧
+      ∀ w b : ℝ, uInf G₀ (w, b) =
+        -((1 + α) / (2 * α)) * ∫ x in (-1 : ℝ)..1, Real.tanh (w * x - b) * h x :=
+  LeanTends2Ridgelet.tendstoUniformly_RinfLam_of_memH2 α h2 hb hF hG
+
+end LimitRidgelet
+
+section RayLimit
+
+variable (α : ℝ) [Fact (0 < α)]
+
+/-- **`thm:limit-ridgelet` (c), explicit form**: the ray limits of `u†_∞`: for `t ∈ (−1, 1)`,
+`u†_∞(w, wt) → ±ℓ_α f'(t)` as `w → ±∞`; for `|t| > 1` the limits are `∓(1+α)(f(1)+f(−1))/2`. -/
+theorem thm_limit_ridgelet_c_explicit {f g h : ℝ → ℝ} (h2 : MemH2 f g h)
+    (hb : RangeKInfBoundary α f g) {G₀ : Lp ℝ 2 PX}
+    (hG : (G₀ : ℝ → ℝ) =ᵐ[PX] fun x => -ellAlpha α * h x) :
+    (∀ t ∈ Ioo (-1 : ℝ) 1,
+      Tendsto (fun w : ℝ => uInf G₀ (w, w * t)) atTop (𝓝 (ellAlpha α * g t)) ∧
+        Tendsto (fun w : ℝ => uInf G₀ (w, w * t)) atBot (𝓝 (-(ellAlpha α * g t)))) ∧
+      (∀ t : ℝ, 1 < t → Tendsto (fun w : ℝ => uInf G₀ (w, w * t)) atTop
+        (𝓝 (-((1 + α) * ((f 1 + f (-1)) / 2))))) ∧
+      (∀ t : ℝ, t < -1 → Tendsto (fun w : ℝ => uInf G₀ (w, w * t)) atTop
+        (𝓝 ((1 + α) * ((f 1 + f (-1)) / 2)))) :=
+  LeanTends2Ridgelet.tendsto_uInf_ray_explicit α h2 hb hG
+
+end RayLimit
+
+end OrderOfLimitsL
+
+/-! ### `HeavyTail/Spectrum` -/
+section Spectrum
+
+open MeasureTheory Real Set Filter Topology intervalIntegral
+open scoped ENNReal
+
+/-- **`thm:limit-spectrum` (iii), odd eigenfunctions**: `sin(κ x)` with `cos κ = 0` is an
+eigenfunction of `K^{(∞)}` with eigenvalue `c_α / κ²`. -/
+theorem thm_limit_spectrum_iii_odd (α κ : ℝ) (hκ : 0 < κ) (hcos : Real.cos κ = 0) {x : ℝ}
+    (hx : x ∈ Icc (-1 : ℝ) 1) :
+    Kinf α (fun t => Real.sin (κ * t)) x = cAlpha α / κ ^ 2 * Real.sin (κ * x) :=
+  LeanTends2Ridgelet.Kinf_sin α κ hκ hcos hx
+
+/-- **`thm:limit-spectrum` (iii), even eigenfunctions**: `cos(κ x)` with `κ sin κ = α cos κ` is
+an eigenfunction of `K^{(∞)}` with eigenvalue `c_α / κ²`. -/
+theorem thm_limit_spectrum_iii_even (α κ : ℝ) (hα : 0 < α) (hκ : 0 < κ)
+    (hroot : κ * Real.sin κ = α * Real.cos κ) {x : ℝ} (hx : x ∈ Icc (-1 : ℝ) 1) :
+    Kinf α (fun t => Real.cos (κ * t)) x = cAlpha α / κ ^ 2 * Real.cos (κ * x) :=
+  LeanTends2Ridgelet.Kinf_cos α κ hα hκ hroot hx
+
+/-- **`thm:limit-spectrum` (iii), exhaustion**: every continuous eigenfunction of `K^{(∞)}` with
+a positive eigenvalue is one of the sine or cosine eigenfunctions. -/
+theorem thm_limit_spectrum_iii_exhaustion (α μ : ℝ) (hα : 0 < α) (hμ : 0 < μ) (g : ℝ → ℝ)
+    (hg : ContinuousOn g (Icc (-1) 1)) (hne : ∃ x ∈ Icc (-1 : ℝ) 1, g x ≠ 0)
+    (heig : ∀ x ∈ Icc (-1 : ℝ) 1, Kinf α g x = μ * g x) :
+    ∃ κ : ℝ, 0 < κ ∧ μ = cAlpha α / κ ^ 2 ∧
+      ((Real.cos κ = 0 ∧ ∃ A : ℝ, A ≠ 0 ∧ ∀ x ∈ Icc (-1 : ℝ) 1, g x = A * Real.sin (κ * x)) ∨
+       (κ * Real.tan κ = α ∧
+        ∃ B : ℝ, B ≠ 0 ∧ ∀ x ∈ Icc (-1 : ℝ) 1, g x = B * Real.cos (κ * x))) :=
+  LeanTends2Ridgelet.limit_spectrum_iii_exhaustion α μ hα hμ g hg hne heig
+
+/-- **`thm:limit-spectrum` (ii)**: a continuous eigenfunction of `K^{(∞)}` with a positive
+eigenvalue is `C²` on `(−1, 1)` and solves `μ g'' = −c_α g`. -/
+theorem thm_limit_spectrum_ii (α μ : ℝ) (hμ : 0 < μ) (g : ℝ → ℝ)
+    (hg : ContinuousOn g (Icc (-1) 1)) (heig : ∀ x ∈ Icc (-1 : ℝ) 1, Kinf α g x = μ * g x) :
+    (∀ x ∈ Ioo (-1 : ℝ) 1, DifferentiableAt ℝ g x) ∧
+    (∀ x ∈ Ioo (-1 : ℝ) 1, DifferentiableAt ℝ (deriv g) x) ∧
+    (∀ x ∈ Ioo (-1 : ℝ) 1, μ * deriv (deriv g) x = -cAlpha α * g x) :=
+  LeanTends2Ridgelet.limit_spectrum_ii α μ hμ g hg heig
+
+/-- **`cor:two-sided`**: the two-sided bounds `4c_α/(π²(k+1)²) ≤ μ_k ≤ 4c_α/(π²k²)` on the
+eigenvalues of `K^{(∞)}`, `k ≥ 1`. -/
+theorem cor_two_sided {α : ℝ} (hα : 0 < α) {k : ℕ} (hk : 1 ≤ k) :
+    4 * cAlpha α / (Real.pi ^ 2 * (k + 1) ^ 2) ≤ mu α k ∧
+      mu α k ≤ 4 * cAlpha α / (Real.pi ^ 2 * k ^ 2) :=
+  LeanTends2Ridgelet.two_sided hα hk
+
+/-- **`cor:two-sided`, the top eigenvalue**: `1/(1+α) ≤ μ_0 < 1`. -/
+theorem cor_two_sided_mu_zero {α : ℝ} (hα : 0 < α) : 1 / (1 + α) ≤ mu α 0 ∧ mu α 0 < 1 :=
+  LeanTends2Ridgelet.mu_zero_bounds hα
+
+/-- **`thm:finite-L-window` (b)**: eigenvalues `μ^{(L)}_k` within `ε` of `μ_k` inherit two-sided
+bounds of the same order as long as `ε ≤ 2c_α/(π²(k+1)²)`. -/
+theorem thm_finite_L_window_b {α : ℝ} (hα : 0 < α) (μL : ℕ → ℝ) (ε : ℝ)
+    (h : ∀ k, |μL k - mu α k| ≤ ε) {k : ℕ} (hk : 1 ≤ k)
+    (hkε : ε ≤ 2 * cAlpha α / (Real.pi ^ 2 * (k + 1) ^ 2)) :
+    2 * cAlpha α / (Real.pi ^ 2 * (k + 1) ^ 2) ≤ μL k ∧
+      μL k ≤ 6 * cAlpha α / (Real.pi ^ 2 * k ^ 2) :=
+  LeanTends2Ridgelet.finite_L_window_b hα μL ε h hk hkε
+
+end Spectrum
+
+/-! ### `HeavyTail/DoubleLimit` -/
+section DoubleLimit
+
+open MeasureTheory ProbabilityTheory InformationTheory Filter Topology
+open scoped ENNReal NNReal RealInnerProductSpace
+
+variable {X Z Z' : Type*} [MeasurableSpace X] [MeasurableSpace Z] [MeasurableSpace Z']
+
+section Pythagoras
+
+variable (Φ : Feature X Z) (P : Measure X) [IsProbabilityMeasure P] (f : Lp ℝ 2 P)
+  {lam β : ℝ} (ν₀ : Measure Z) [IsProbabilityMeasure ν₀] (hlam : 0 < lam) (hβ : 0 < β)
+  (ρ : Measure (ℝ × Z)) [IsProbabilityMeasure ρ] (hρ : klDiv ρ (gibbsRef lam β ν₀) ≠ ⊤)
+  (hmin : ∀ ρ' ∈ Domain lam β ν₀, freeEnergy Φ P f lam β ν₀ ρ ≤ freeEnergy Φ P f lam β ν₀ ρ')
+include hlam hβ hρ hmin
+
+/-- **`lem:ht-pythagoras`**: the Pythagoras identity of the Tikhonov functional at the free-energy
+minimizer, for an arbitrary competitor `u ∈ L²(ν₀)` and without (R). -/
+theorem lem_ht_pythagoras (u : Lp ℝ 2 ν₀) :
+    lam⁻¹ * ‖synthesis Φ P ν₀ u - f‖ ^ 2 + ‖u‖ ^ 2 =
+      lam⁻¹ * ‖residualLp Φ P f ρ‖ ^ 2 + ‖meanAmpLp Φ P f lam (hiddenMarginal ρ) ρ‖ ^ 2 +
+        lam⁻¹ * ‖synthesis Φ P ν₀ u - realizationLp Φ P ρ‖ ^ 2 +
+        ‖u - meanAmpLp Φ P f lam ν₀ ρ‖ ^ 2 +
+        2 / (lam / β) * ((klDiv (hiddenMarginal ρ) ν₀).toReal +
+          (klDiv ν₀ (hiddenMarginal ρ)).toReal) :=
+  LeanTends2Ridgelet.pythagoras_general Φ P f ν₀ hlam hβ ρ hρ hmin u
+
+/-- **`lem:ht-master`**: the master inequality: the distance of the mean amplitude to `S*_{ν*} h`
+is controlled by the Tikhonov residual of `h` and the total variation `‖ν* − ν₀‖`. -/
+theorem lem_ht_master (h : Lp ℝ 2 P) :
+    ‖meanAmpLp Φ P f lam (hiddenMarginal ρ) ρ - synthesisAdjoint Φ P (hiddenMarginal ρ) h‖ ^ 2 ≤
+      lam⁻¹ * ‖kernelOp Φ P ν₀ h + lam • h - f‖ ^ 2 +
+        ‖h‖ ^ 2 * ((hiddenMarginal ρ).toSignedMeasure - ν₀.toSignedMeasure).massNorm :=
+  LeanTends2Ridgelet.master_inequality Φ P f ν₀ hlam hβ ρ hρ hmin h
+
+end Pythagoras
+
+section DoubleLimitFixed
+
+variable (Φ : Feature X Z) (P : Measure X) [IsProbabilityMeasure P] (f : Lp ℝ 2 P)
+  {lam β : ℝ} (ν₀ : Measure Z) [IsProbabilityMeasure ν₀] (hlam : 0 < lam) (hβ : 0 < β)
+  (ρ : Measure (ℝ × Z)) [IsProbabilityMeasure ρ] (hρ : klDiv ρ (gibbsRef lam β ν₀) ≠ ⊤)
+  (hmin : ∀ ρ' ∈ Domain lam β ν₀, freeEnergy Φ P f lam β ν₀ ρ ≤ freeEnergy Φ P f lam β ν₀ ρ')
+  (Φ' : Feature X Z') (ν' : Measure Z') [IsProbabilityMeasure ν'] (g : Lp ℝ 2 P)
+  (hf : f = kernelOp Φ' P ν' g)
+include hlam hβ hρ hmin hf
+
+/-- **`thm:ht-double-limit` (a)**: for `f = K_∞ g`, the mean amplitude is close to `S*_{ν*} g`
+(and to `S*_{ν₀} g`) up to `‖K_{ν₀} − K_∞‖/√λ + √λ` and `√(κ Q_λ(f))`, `κ = λ/β`. -/
+theorem thm_ht_double_limit_a :
+    ‖meanAmpLp Φ P f lam (hiddenMarginal ρ) ρ - synthesisAdjoint Φ P (hiddenMarginal ρ) g‖ ^ 2 ≤
+        ‖g‖ ^ 2 * ((‖kernelOp Φ P ν₀ - kernelOp Φ' P ν'‖ / √lam + √lam) ^ 2 +
+          √(lam / β * Qlam Φ P ν₀ lam f)) ∧
+      ‖meanAmpLp Φ P f lam ν₀ ρ - synthesisAdjoint Φ P ν₀ g‖ ^ 2 ≤
+        Real.exp (lam / β / 2 * Qlam Φ P ν₀ lam f) *
+          (‖g‖ ^ 2 * ((‖kernelOp Φ P ν₀ - kernelOp Φ' P ν'‖ / √lam + √lam) ^ 2 +
+            √(lam / β * Qlam Φ P ν₀ lam f))) :=
+  LeanTends2Ridgelet.double_limit_amplitude Φ P f ν₀ hlam hβ ρ hρ hmin Φ' ν' g hf
+
+/-- **`thm:ht-double-limit` (b)**: for `f = K_∞ g`, the residual and the symmetrized KL between
+`ν*` and `ν₀` are bounded by `‖K_{ν₀} − K_∞‖² ‖g‖² + λ ⟪K_{ν₀} g, g⟫` (times `κ/2` for the KL). -/
+theorem thm_ht_double_limit_b :
+    ‖residualLp Φ P f ρ‖ ^ 2 ≤
+        ‖(kernelOp Φ P ν₀ - kernelOp Φ' P ν') g‖ ^ 2 + lam * ⟪kernelOp Φ P ν₀ g, g⟫ ∧
+      ‖residualLp Φ P f ρ‖ ^ 2 ≤
+        ‖kernelOp Φ P ν₀ - kernelOp Φ' P ν'‖ ^ 2 * ‖g‖ ^ 2 +
+          lam * (⟪f, g⟫ + ‖kernelOp Φ P ν₀ - kernelOp Φ' P ν'‖ * ‖g‖ ^ 2) ∧
+      (klDiv (hiddenMarginal ρ) ν₀).toReal + (klDiv ν₀ (hiddenMarginal ρ)).toReal ≤
+        lam / β / 2 *
+          (lam⁻¹ * ‖(kernelOp Φ P ν₀ - kernelOp Φ' P ν') g‖ ^ 2 + ⟪kernelOp Φ P ν₀ g, g⟫) :=
+  LeanTends2Ridgelet.double_limit_realization Φ P f ν₀ hlam hβ ρ hρ hmin Φ' ν' g hf
+
+/-- **`thm:ht-double-limit`, the rate**: with the balanced choice `λ = ‖K_{ν₀} − K_∞‖`, the
+amplitude error is `O(√λ + (κ)^{1/4})`. -/
+theorem thm_ht_double_limit_rate (hδ : lam = ‖kernelOp Φ P ν₀ - kernelOp Φ' P ν'‖) :
+    Qlam Φ P ν₀ lam f ≤ ⟪f, g⟫ + 2 * lam * ‖g‖ ^ 2 ∧
+      ‖meanAmpLp Φ P f lam (hiddenMarginal ρ) ρ - synthesisAdjoint Φ P (hiddenMarginal ρ) g‖ ^ 2 ≤
+        ‖g‖ ^ 2 * (4 * lam + √(lam / β * (⟪f, g⟫ + 2 * lam * ‖g‖ ^ 2))) ∧
+      ‖meanAmpLp Φ P f lam (hiddenMarginal ρ) ρ - synthesisAdjoint Φ P (hiddenMarginal ρ) g‖ ≤
+        ‖g‖ * (2 * √lam + √(√(lam / β * (⟪f, g⟫ + 2 * lam * ‖g‖ ^ 2)))) ∧
+      (lam / β * (⟪f, g⟫ + 2 * lam * ‖g‖ ^ 2) ≤ 1 →
+        ‖meanAmpLp Φ P f lam ν₀ ρ - synthesisAdjoint Φ P ν₀ g‖ ^ 2 ≤
+          Real.exp (1 / 2) *
+            (‖g‖ ^ 2 * (4 * lam + √(lam / β * (⟪f, g⟫ + 2 * lam * ‖g‖ ^ 2))))) :=
+  LeanTends2Ridgelet.double_limit_rate Φ P f ν₀ hlam hβ ρ hρ hmin Φ' ν' g hf hδ
+
+end DoubleLimitFixed
+
+section Schedule
+
+variable (Φ : Feature X Z) (P : Measure X) [IsProbabilityMeasure P] (f : Lp ℝ 2 P)
+  (Φ' : Feature X Z') (ν' : Measure Z') [IsProbabilityMeasure ν'] (g : Lp ℝ 2 P)
+  (hf : f = kernelOp Φ' P ν' g)
+  (ν : ℕ → Measure Z) [∀ L, IsProbabilityMeasure (ν L)] (lam β : ℕ → ℝ)
+  (hlam : ∀ L, 0 < lam L) (hβ : ∀ L, 0 < β L)
+  (ρ : ℕ → Measure (ℝ × Z)) [∀ L, IsProbabilityMeasure (ρ L)]
+  (hρ : ∀ L, klDiv (ρ L) (gibbsRef (lam L) (β L) (ν L)) ≠ ⊤)
+  (hmin : ∀ L, ∀ ρ' ∈ Domain (lam L) (β L) (ν L),
+    freeEnergy Φ P f (lam L) (β L) (ν L) (ρ L) ≤ freeEnergy Φ P f (lam L) (β L) (ν L) ρ')
+  (hδ : Tendsto (fun L => ‖kernelOp Φ P (ν L) - kernelOp Φ' P ν'‖) atTop (𝓝 0))
+  (hlam0 : Tendsto lam atTop (𝓝 0))
+  (hκ : Tendsto (fun L => lam L / β L) atTop (𝓝 0))
+  (hδlam : Tendsto (fun L => ‖kernelOp Φ P (ν L) - kernelOp Φ' P ν'‖ ^ 2 / lam L) atTop (𝓝 0))
+include hf hlam hβ hρ hmin hδ hlam0 hκ hδlam
+
+/-- **`thm:ht-double-limit` (c)**: along a schedule `(ν_L, λ_L, β_L)` with `‖K_{ν_L} − K_∞‖ → 0`,
+`λ_L → 0`, `λ_L/β_L → 0` and `‖K_{ν_L} − K_∞‖²/λ_L → 0`, the mean amplitudes converge to
+`S* g` in `L²(ν*_L)` and `L²(ν_L)`, the coefficient measures converge in total variation, and the
+residuals and the symmetrized KL terms vanish. -/
+theorem thm_ht_double_limit_c :
+    Tendsto (fun L => ‖meanAmpLp Φ P f (lam L) (hiddenMarginal (ρ L)) (ρ L) -
+        synthesisAdjoint Φ P (hiddenMarginal (ρ L)) g‖) atTop (𝓝 0) ∧
+      Tendsto (fun L => ‖meanAmpLp Φ P f (lam L) (ν L) (ρ L) - synthesisAdjoint Φ P (ν L) g‖)
+        atTop (𝓝 0) ∧
+      Tendsto (fun L => (coeffMeasure (ρ L) - (ν L).withDensityᵥ (analysis Φ P g)).massNorm)
+        atTop (𝓝 0) ∧
+      Tendsto (fun L => ‖residualLp Φ P f (ρ L)‖) atTop (𝓝 0) ∧
+      Tendsto (fun L => (klDiv (hiddenMarginal (ρ L)) (ν L)).toReal +
+        (klDiv (ν L) (hiddenMarginal (ρ L))).toReal) atTop (𝓝 0) :=
+  LeanTends2Ridgelet.double_limit_schedule Φ P f Φ' ν' g hf ν lam β hlam hβ ρ hρ hmin hδ hlam0 hκ
+    hδlam
+
+end Schedule
+
+section H1
+
+variable (Φ : Feature X Z) (P : Measure X) [IsProbabilityMeasure P] (f : Lp ℝ 2 P)
+  {lam β : ℝ} (ν₀ : Measure Z) [IsProbabilityMeasure ν₀] (hlam : 0 < lam) (hβ : 0 < β)
+  (Φ' : Feature X Z') (ν' : Measure Z') [IsProbabilityMeasure ν'] {Hf : ℝ}
+  (hH : ∀ s, 0 < s → Qlam Φ' P ν' s f ≤ Hf)
+include hlam hH
+
+/-- **`prop:ht-H1` (a)**: for `f` in the "`H¹`" class `sup_s Q^∞_s(f) ≤ H_f`, the sharp resolvent
+bound `‖(K_∞ + λ)⁻¹ f‖² ≤ H_f/(4λ)` and `Q^{ν₀}_λ(f) ≤ H_f (1 + ‖K_{ν₀} − K_∞‖/(2λ))²`. -/
+theorem prop_ht_H1_a :
+    ‖kernelResolvent Φ' P ν' lam f‖ ^ 2 ≤ Hf / (4 * lam) ∧
+      Qlam Φ P ν₀ lam f ≤ Hf * (1 + ‖kernelOp Φ P ν₀ - kernelOp Φ' P ν'‖ / (2 * lam)) ^ 2 :=
+  LeanTends2Ridgelet.H1_Qlam_le Φ P f ν₀ hlam Φ' ν' hH
+
+variable (ρ : Measure (ℝ × Z)) [IsProbabilityMeasure ρ] (hρ : klDiv ρ (gibbsRef lam β ν₀) ≠ ⊤)
+  (hmin : ∀ ρ' ∈ Domain lam β ν₀, freeEnergy Φ P f lam β ν₀ ρ ≤ freeEnergy Φ P f lam β ν₀ ρ')
+include hβ hρ hmin
+
+/-- **`prop:ht-H1` (b)**: the realization, KL and amplitude bounds at the minimizer for `f` in the
+"`H¹`" class; in particular `‖S_{ν*} m* − f‖ ≤ √H_f (√λ + ‖K_{ν₀} − K_∞‖/(2√λ))`. -/
+theorem prop_ht_H1_b :
+    ‖residualLp Φ P f ρ‖ ^ 2 ≤ lam * Qlam Φ P ν₀ lam f ∧
+      ‖residualLp Φ P f ρ‖ ≤
+        √Hf * (√lam + ‖kernelOp Φ P ν₀ - kernelOp Φ' P ν'‖ / (2 * √lam)) ∧
+      (klDiv (hiddenMarginal ρ) ν₀).toReal + (klDiv ν₀ (hiddenMarginal ρ)).toReal ≤
+        lam / β / 2 * Qlam Φ P ν₀ lam f ∧
+      ‖meanAmpLp Φ P f lam (hiddenMarginal ρ) ρ‖ ^ 2 ≤ Qlam Φ P ν₀ lam f :=
+  LeanTends2Ridgelet.H1_realization Φ P f ν₀ hlam hβ Φ' ν' hH ρ hρ hmin
+
+/-- **`prop:ht-H1` (c)**: the mean amplitude is close to `S*_{ν*} (K_∞ + λ)⁻¹ f`, with error
+`H_f/(4λ) (‖K_{ν₀} − K_∞‖²/λ + √(κ Q^{ν₀}_λ(f)))`. -/
+theorem prop_ht_H1_c :
+    ‖meanAmpLp Φ P f lam (hiddenMarginal ρ) ρ -
+        synthesisAdjoint Φ P (hiddenMarginal ρ) (kernelResolvent Φ' P ν' lam f)‖ ^ 2 ≤
+      Hf / (4 * lam) * (‖kernelOp Φ P ν₀ - kernelOp Φ' P ν'‖ ^ 2 / lam +
+        √(lam / β * Qlam Φ P ν₀ lam f)) :=
+  LeanTends2Ridgelet.H1_amplitude Φ P f ν₀ hlam hβ Φ' ν' hH ρ hρ hmin
+
+end H1
+
+end DoubleLimit
+
+
+/-! ## Section 11: the explicit geometry on the circle -/
+
+/-! ### `ExplicitGeometry/Circle`, `ExplicitGeometry/CircleHermite` (`Setting/Circle`) -/
+section Circle
+
+open MeasureTheory ProbabilityTheory Real Complex Filter Topology
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+section CircleZonal
+
+/-- **`lem:hidden-law-rotation`**: the hidden law `ν₀ = 𝒩(0, σ_w² I₂) ⊗ 𝒩(0, σ_b²)` is invariant
+under the rotations `(w, b) ↦ (c w, b)` of the weight, `c` a unit complex number. -/
+theorem lem_hidden_law_rotation (σw σb : ℝ) (c : Circle) :
+    (hiddenLaw σw σb).map (fun z : ℂ × ℝ => ((c : ℂ) * z.1, z.2)) = hiddenLaw σw σb :=
+  LeanTends2Ridgelet.hiddenLaw_map_rotate σw σb c
+
+variable (σ : ℝ → ℝ) (hσ : Measurable σ) (hσ1 : ∀ t, |σ t| ≤ 1) (σw σb : ℝ)
+
+/-- **`thm:sphere` (i), the zonal form of the kernel**: `k_{ν₀}(x(θ), x(θ')) = κ(θ − θ')`. -/
+theorem thm_sphere_i_zonal (θ θ' : AddCircle (2 * Real.pi)) :
+    kernelFun (circleFeature σ hσ hσ1) (hiddenLaw σw σb) θ θ' =
+      zonalKernel σ hσ hσ1 σw σb (θ - θ') :=
+  LeanTends2Ridgelet.kernelFun_eq_zonalKernel σ hσ hσ1 σw σb θ θ'
+
+/-- **`thm:sphere` (i), the cosine modes are eigenfunctions**: `K_{ν₀} cos(ℓ·) = μ_ℓ cos(ℓ·)`. -/
+theorem thm_sphere_i_cos (ℓ : ℤ) :
+    kernelOp (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) (cosModeLp ℓ) =
+      mercerEigenvalue σ hσ hσ1 σw σb ℓ • cosModeLp ℓ :=
+  LeanTends2Ridgelet.kernelOp_cosModeLp σ hσ hσ1 σw σb ℓ
+
+/-- **`thm:sphere` (i), the sine modes are eigenfunctions**: `K_{ν₀} sin(ℓ·) = μ_ℓ sin(ℓ·)`. -/
+theorem thm_sphere_i_sin (ℓ : ℤ) :
+    kernelOp (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) (sinModeLp ℓ) =
+      mercerEigenvalue σ hσ hσ1 σw σb ℓ • sinModeLp ℓ :=
+  LeanTends2Ridgelet.kernelOp_sinModeLp σ hσ hσ1 σw σb ℓ
+
+/-- **`thm:sphere` (i), the real trigonometric system**: `K_{ν₀} e_ℓ = μ_ℓ e_ℓ`. -/
+theorem thm_sphere_i_trig (ℓ : ℤ) :
+    kernelOp (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) (trigMode ℓ) =
+      mercerEigenvalue σ hσ hσ1 σw σb ℓ • trigMode ℓ :=
+  LeanTends2Ridgelet.kernelOp_trigMode σ hσ hσ1 σw σb ℓ
+
+/-- **`thm:sphere-i-nonneg`**: `0 ≤ μ_ℓ`. -/
+theorem thm_sphere_i_nonneg (ℓ : ℤ) : 0 ≤ mercerEigenvalue σ hσ hσ1 σw σb ℓ :=
+  LeanTends2Ridgelet.mercerEigenvalue_nonneg σ hσ hσ1 σw σb ℓ
+
+/-- **`thm:sphere-i-nonneg`**, upper bound: `μ_ℓ ≤ 1`. -/
+theorem thm_sphere_i_le_one (ℓ : ℤ) : mercerEigenvalue σ hσ hσ1 σw σb ℓ ≤ 1 :=
+  LeanTends2Ridgelet.mercerEigenvalue_le_one σ hσ hσ1 σw σb ℓ
+
+/-- **`lem:hermite-kernel-circle`**: `k_{ν₀}(x(θ), x(θ')) = κ_s(ρ)` with
+`ρ = (σ_w² ⟪x(θ), x(θ')⟫ + σ_b²)/s²`. -/
+theorem lem_hermite_kernel_circle (hs : 0 < σw ^ 2 + σb ^ 2)
+    (θ θ' : AddCircle (2 * Real.pi)) :
+    kernelFun (circleFeature σ hσ hσ1) (hiddenLaw σw σb) θ θ' =
+      dualActivation σ (totalScale σw σb)
+        ((σw ^ 2 * ⟪circlePoint θ, circlePoint θ'⟫ + σb ^ 2) / (σw ^ 2 + σb ^ 2)) :=
+  LeanTends2Ridgelet.kernelFun_circleFeature_eq_dualActivation σ hσ hσ1 σw σb hs θ θ'
+
+/-- **`lem:hermite-kernel`** (on the circle): `κ(φ) = κ̃(cos φ)`, the Mehler expansion of the
+zonal function. -/
+theorem lem_hermite_kernel (hσw : 0 < σw) (φ : AddCircle (2 * Real.pi)) :
+    zonalKernel σ hσ hσ1 σw σb φ = zonalSeries σ σw σb (cosMode 1 φ) :=
+  LeanTends2Ridgelet.zonalKernel_eq_zonalSeries σ hσ hσ1 σw σb hσw φ
+
+/-- **`thm:sphere` (ii)**: for `σ_b > 0` and an activation that is not a.e. a polynomial,
+`μ_ℓ > 0` for every `ℓ`. -/
+theorem thm_sphere_ii (hσw : 0 < σw) (hσb : 0 < σb)
+    (hpoly : ¬ ∃ p : Polynomial ℝ, σ =ᵐ[volume] fun t => p.eval t) (ℓ : ℤ) :
+    0 < mercerEigenvalue σ hσ hσ1 σw σb ℓ :=
+  LeanTends2Ridgelet.mercerEigenvalue_pos σ hσ hσ1 σw σb hσw hσb hpoly ℓ
+
+/-- **`thm:sphere` (iii), representability**: when all `μ_ℓ > 0`,
+`f ∈ ran S_{ν₀} ⟺ ∑_ℓ μ_ℓ^{-1} ⟪f, e_ℓ⟫² < ∞`. -/
+theorem thm_sphere_iii (hpos : ∀ ℓ, 0 < mercerEigenvalue σ hσ hσ1 σw σb ℓ)
+    (f : Lp ℝ 2 circleMeasure) :
+    Representable (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) f ↔
+      Summable fun ℓ : ℤ => (mercerEigenvalue σ hσ hσ1 σw σb ℓ)⁻¹ * ⟪f, trigMode ℓ⟫ ^ 2 :=
+  LeanTends2Ridgelet.representable_iff_summable_of_pos σ hσ hσ1 σw σb hpos f
+
+/-- **`thm:sphere` (iii), the explicit canonical ridgelet transform**: under (R),
+`u₀† = ∑_ℓ μ_ℓ^{-1} ⟪f, e_ℓ⟫ S* e_ℓ` in `L²(ν₀)`. -/
+theorem thm_sphere_iii_udagger {f : Lp ℝ 2 circleMeasure}
+    (hf : Representable (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) f) :
+    HasSum (fun ℓ : ℤ => ((mercerEigenvalue σ hσ hσ1 σw σb ℓ)⁻¹ * ⟪f, trigMode ℓ⟫) •
+        synthesisAdjoint (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) (trigMode ℓ))
+      (canonicalRidgelet (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) f) :=
+  LeanTends2Ridgelet.hasSum_canonicalRidgelet σ hσ hσ1 σw σb hf
+
+/-- **`thm:sphere` (iii), the norm**: under (R), `‖u₀†‖² = ∑_ℓ μ_ℓ^{-1} ⟪f, e_ℓ⟫²`. -/
+theorem thm_sphere_iii_udagger_norm {f : Lp ℝ 2 circleMeasure}
+    (hf : Representable (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) f) :
+    ‖canonicalRidgelet (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) f‖ ^ 2 =
+      ∑' ℓ : ℤ, (mercerEigenvalue σ hσ hσ1 σw σb ℓ)⁻¹ * ⟪f, trigMode ℓ⟫ ^ 2 :=
+  LeanTends2Ridgelet.norm_sq_canonicalRidgelet σ hσ hσ1 σw σb hf
+
+/-- **`thm:sphere` (iv), `a = 1/2`**: when all `μ_ℓ > 0`, the source condition (SC$_{1/2}$)
+holds for some source norm if and only if `∑_ℓ μ_ℓ^{-2} ⟪f, e_ℓ⟫² < ∞`. -/
+theorem thm_sphere_iv_half
+    (hpos : ∀ ℓ, 0 < mercerEigenvalue σ hσ hσ1 σw σb ℓ) (f : Lp ℝ 2 circleMeasure) :
+    (∃ G, SourceCondition (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) f (1 / 2) G) ↔
+      Summable fun ℓ : ℤ => (mercerEigenvalue σ hσ hσ1 σw σb ℓ)⁻¹ ^ 2 * ⟪f, trigMode ℓ⟫ ^ 2 :=
+  LeanTends2Ridgelet.exists_sourceCondition_half_iff_summable σ hσ hσ1 σw σb hpos f
+
+/-- **`thm:sphere` (iv), `a = 1`**: when all `μ_ℓ > 0`, the source condition (SC$_1$) holds for
+some source norm if and only if `∑_ℓ μ_ℓ^{-3} ⟪f, e_ℓ⟫² < ∞`. -/
+theorem thm_sphere_iv_one
+    (hpos : ∀ ℓ, 0 < mercerEigenvalue σ hσ hσ1 σw σb ℓ) (f : Lp ℝ 2 circleMeasure) :
+    (∃ G, SourceCondition (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) f 1 G) ↔
+      Summable fun ℓ : ℤ => (mercerEigenvalue σ hσ hσ1 σw σb ℓ)⁻¹ ^ 3 * ⟪f, trigMode ℓ⟫ ^ 2 :=
+  LeanTends2Ridgelet.exists_sourceCondition_one_iff_summable σ hσ hσ1 σw σb hpos f
+
+/-- **`thm:sphere-iv-pow`**: when all `μ_ℓ > 0`, the source condition (SC$_a$) of order `a > 0`
+holds for some source norm if and only if `∑_ℓ μ_ℓ^{-2a-1} ⟪f, e_ℓ⟫² < ∞`. -/
+theorem thm_sphere_iv_pow
+    (hpos : ∀ ℓ, 0 < mercerEigenvalue σ hσ hσ1 σw σb ℓ) {a : ℝ} (ha : 0 < a)
+    (f : Lp ℝ 2 circleMeasure) :
+    (∃ G, SourceConditionPow (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) f a G) ↔
+      Summable fun ℓ : ℤ =>
+        mercerEigenvalue σ hσ hσ1 σw σb ℓ ^ (-(2 * a) - 1) * ⟪f, trigMode ℓ⟫ ^ 2 :=
+  LeanTends2Ridgelet.exists_sourceConditionPow_iff_summable σ hσ hσ1 σw σb hpos ha f
+
+/-- **`thm:sphere` (v)**: along a minimizer schedule (`λ_n → 0`, `κ_n → 0`) for a representable
+target, the mean amplitudes converge in `L²(ν₀)` to the explicit `u₀†`, the coefficient measures
+converge in total variation to `u₀† ν₀`, and `u₀† = ∑_ℓ μ_ℓ^{-1} ⟪f, e_ℓ⟫ S* e_ℓ`. -/
+theorem thm_sphere_v (f : Lp ℝ 2 circleMeasure) {lam β : ℕ → ℝ}
+    {ρ : ℕ → Measure (ℝ × (ℂ × ℝ))} [∀ n, IsProbabilityMeasure (ρ n)]
+    (hs : MinimizerSchedule (circleFeature σ hσ hσ1) circleMeasure f (hiddenLaw σw σb) lam β ρ) :
+    Tendsto (fun n => meanAmpLp (circleFeature σ hσ hσ1) circleMeasure f (lam n) (hiddenLaw σw σb)
+        (ρ n)) atTop
+      (𝓝 (canonicalRidgelet (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) f)) ∧
+    Tendsto (fun n => SignedMeasure.massNorm (coeffMeasure (ρ n) -
+      (hiddenLaw σw σb).withDensityᵥ
+        (canonicalRidgelet (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) f :
+          ℂ × ℝ → ℝ))) atTop (𝓝 0) ∧
+    HasSum (fun ℓ : ℤ => ((mercerEigenvalue σ hσ hσ1 σw σb ℓ)⁻¹ * ⟪f, trigMode ℓ⟫) •
+        synthesisAdjoint (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) (trigMode ℓ))
+      (canonicalRidgelet (circleFeature σ hσ hσ1) circleMeasure (hiddenLaw σw σb) f) :=
+  LeanTends2Ridgelet.sphere_convergence σ hσ hσ1 σw σb f hs
+
+end CircleZonal
+
+section CircleTrig
+
+/-- **`lem:trig-orthonormal`**: the real trigonometric system `e_0 = 1`, `e_ℓ = √2 cos(ℓθ)`
+(`ℓ > 0`), `e_ℓ = √2 sin(ℓθ)` (`ℓ < 0`) is orthonormal in `L²(τ)`. -/
+theorem lem_trig_orthonormal : Orthonormal ℝ trigMode :=
+  LeanTends2Ridgelet.orthonormal_trigMode
+
+end CircleTrig
+
+section CircleSingularSystem
+
+variable {X Z : Type*} [MeasurableSpace X] [MeasurableSpace Z]
+variable (Φ : Feature X Z) (P : Measure X) [IsProbabilityMeasure P] (ν : Measure Z)
+  [IsProbabilityMeasure ν]
+variable {ι : Type*} (e : HilbertBasis ι ℝ (Lp ℝ 2 P)) {μ : ι → ℝ}
+  (hK : ∀ i, kernelOp Φ P ν (e i) = μ i • e i)
+include hK
+
+/-- **`lem:singular-system`**: for a Hilbert basis `(e_i)` of eigenvectors of `K_ν`,
+`K_ν e_i = μ_i e_i`, `f ∈ ran S_ν ⟺ ∑_i μ_i^{-1} ⟪f, e_i⟫² < ∞` and `⟪f, e_i⟫ = 0` whenever
+`μ_i = 0`. -/
+theorem lem_singular_system (f : Lp ℝ 2 P) :
+    Representable Φ P ν f ↔
+      (∀ i, μ i = 0 → ⟪f, e i⟫ = 0) ∧ Summable fun i => (μ i)⁻¹ * ⟪f, e i⟫ ^ 2 :=
+  LeanTends2Ridgelet.representable_iff_of_eigenbasis Φ P ν e hK f
+
+/-- **`lem:singular-system`, the canonical ridgelet transform**: under (R),
+`u₀† = ∑_i μ_i^{-1} ⟪f, e_i⟫ S_ν* e_i` in `L²(ν)`. -/
+theorem lem_singular_system_udagger {f : Lp ℝ 2 P} (hf : Representable Φ P ν f) :
+    HasSum (fun i => ((μ i)⁻¹ * ⟪f, e i⟫) • synthesisAdjoint Φ P ν (e i))
+      (canonicalRidgelet Φ P ν f) :=
+  LeanTends2Ridgelet.hasSum_canonicalRidgelet_of_eigenbasis Φ P ν e hK hf
+
+/-- **`lem:singular-system`, the norm**: under (R), `‖u₀†‖² = ∑_i μ_i^{-1} ⟪f, e_i⟫²`. -/
+theorem lem_singular_system_norm {f : Lp ℝ 2 P} (hf : Representable Φ P ν f) :
+    ‖canonicalRidgelet Φ P ν f‖ ^ 2 = ∑' i, (μ i)⁻¹ * ⟪f, e i⟫ ^ 2 :=
+  LeanTends2Ridgelet.norm_sq_canonicalRidgelet_of_eigenbasis Φ P ν e hK hf
+
+end CircleSingularSystem
+
+section CircleOdd
+
+variable (σ : ℝ → ℝ) (hσ : Measurable σ) (hσ1 : ∀ t, |σ t| ≤ 1) (σw : ℝ)
+
+/-- **`thm:sphere-ii-odd`**: for `σ_b = 0` and an odd activation, `μ_ℓ = 0` for even `ℓ`. -/
+theorem thm_sphere_ii_odd (hodd : ∀ t, σ (-t) = -σ t) {ℓ : ℤ} (hℓ : Even ℓ) :
+    mercerEigenvalue σ hσ hσ1 σw 0 ℓ = 0 :=
+  LeanTends2Ridgelet.mercerEigenvalue_eq_zero_of_even σ hσ hσ1 σw hodd hℓ
+
+end CircleOdd
+
+section CircleErf
+
+/-- **`lem:erf-hermite-coeff`**: the Hermite coefficients of `erf`, `a_{2j}(s) = 0` and
+`a_{2j+1}(s) = (2/√π) (−1)^j (2j)! / (j! √((2j+1)!)) · s^{2j+1}/(1 + 2s²)^{j+1/2}`. -/
+theorem lem_erf_hermite_coeff (s : ℝ) (j : ℕ) :
+    hermiteCoeff erf s (2 * j) = 0 ∧
+    hermiteCoeff erf s (2 * j + 1) =
+      2 / √Real.pi * ((-1) ^ j * ((2 * j).factorial : ℝ) /
+        ((j.factorial : ℝ) * √(((2 * j + 1).factorial : ℕ) : ℝ))) *
+        (s ^ (2 * j + 1) / (1 + 2 * s ^ 2) ^ ((j : ℝ) + 1 / 2)) :=
+  LeanTends2Ridgelet.hermiteCoeff_erf s j
+
+end CircleErf
+
+section CircleDecay
+
+variable (σw σb : ℝ)
+
+/-- **`prop:eigen-decay-erf`** (reformulated): for `erf` and `σ_b > 0`, `μ_ℓ ≤ C e^{−η|ℓ|}` for
+some `η > 0`. The library statement uses the proof terms `measurable_erf` and `abs_erf_le_one` of
+the theorem module `ExplicitGeometry/CircleHermite`; here they are the hypotheses `hσ`, `hσ1`
+(proof irrelevance makes the statements definitionally equal). -/
+theorem prop_eigen_decay_erf (hσ : Measurable erf) (hσ1 : ∀ t, |erf t| ≤ 1)
+    (hσw : 0 < σw) (hσb : 0 < σb) :
+    ∃ η > (0 : ℝ), ∃ C : ℝ, ∀ ℓ : ℤ,
+      mercerEigenvalue erf hσ hσ1 σw σb ℓ ≤ C * Real.exp (-η * |(ℓ : ℝ)|) :=
+  LeanTends2Ridgelet.mercerEigenvalue_erf_le σw σb hσw hσb
+
+/-- **`prop:eigen-decay-erf-analytic`** (reformulated as `prop_eigen_decay_erf`): under (R) with
+`erf`, `∑_ℓ e^{η|ℓ|} ⟪f, e_ℓ⟫² < ∞` for some `η > 0`. -/
+theorem prop_eigen_decay_erf_analytic (hσ : Measurable erf) (hσ1 : ∀ t, |erf t| ≤ 1)
+    (hσw : 0 < σw) (hσb : 0 < σb) {f : Lp ℝ 2 circleMeasure}
+    (hf : Representable (circleFeature erf hσ hσ1) circleMeasure (hiddenLaw σw σb) f) :
+    ∃ η > (0 : ℝ), Summable fun ℓ : ℤ => Real.exp (η * |(ℓ : ℝ)|) * ⟪f, trigMode ℓ⟫ ^ 2 :=
+  LeanTends2Ridgelet.summable_exp_of_representable_erf σw σb hσw hσb hf
+
+/-- **`prop:eigen-decay-tanh`**: for `tanh` and `σ_b > 0`, `μ_ℓ ≤ C_p |ℓ|^{−p}` for every `p`. -/
+theorem prop_eigen_decay_tanh (hσw : 0 < σw) (hσb : 0 < σb) (p : ℝ) :
+    ∃ C : ℝ, ∀ ℓ : ℤ, ℓ ≠ 0 →
+      mercerEigenvalue Real.tanh Real.continuous_tanh.measurable Real.abs_tanh_le_one σw σb ℓ ≤
+        C * |(ℓ : ℝ)| ^ (-p) :=
+  LeanTends2Ridgelet.mercerEigenvalue_tanh_le σw σb hσw hσb p
+
+/-- **`prop:eigen-decay-tanh-smooth`**: under (R) with `tanh`, `∑_ℓ |ℓ|^p ⟪f, e_ℓ⟫² < ∞` for
+every `p`. -/
+theorem prop_eigen_decay_tanh_smooth (hσw : 0 < σw) (hσb : 0 < σb) (p : ℝ)
+    {f : Lp ℝ 2 circleMeasure}
+    (hf : Representable (circleFeature Real.tanh Real.continuous_tanh.measurable
+      Real.abs_tanh_le_one) circleMeasure (hiddenLaw σw σb) f) :
+    Summable fun ℓ : ℤ => |(ℓ : ℝ)| ^ p * ⟪f, trigMode ℓ⟫ ^ 2 :=
+  LeanTends2Ridgelet.summable_rpow_of_representable_tanh σw σb hσw hσb p hf
+
+end CircleDecay
+
+end Circle
+
 end LeanTends2Ridgelet.Challenge

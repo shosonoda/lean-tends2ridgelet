@@ -18,6 +18,10 @@ the coordinates `e.repr : H ≃ₗᵢ ℓ²(ι)`.
 * `HilbertBasis.spectralPower e μ a = diagonalOp e (μ ^ a)`, the spectral power `T^a`:
   `T^a (e i) = (μ i)^a • e i`, `T^1 = T`, `T^a T^b = T^(a+b)`, `(T^{1/2})² = T`, `T^a` is
   positive, `‖T^a‖ ≤ M^a`, and `ran T^a ⊆ (ker T)ᗮ` for `a > 0`;
+* basis independence: `T^a v = λ^a v` for every eigenvector `T v = λ v`, in the basis or not
+  (`spectralPower_apply_eigenvector`, since eigenvectors of the self-adjoint `T` for distinct
+  eigenvalues are orthogonal), hence the spectral powers defined through two eigenbases of `T`
+  coincide (`spectralPower_eq_of_eigen`);
 * the resolvent bounds of Tikhonov regularization: if `(T + λ) y = λ T^a g` with `λ > 0`,
   `a > 0` and `μ i ≤ 1`, then `‖y‖ ≤ λ^{min(a,1)} ‖g‖` and `⟪T y, y⟫ ≤ (λ^{min(a+1/2,1)} ‖g‖)²`
   (the scalar bound `λ t^a/(t + λ) ≤ λ^{min(a,1)}` on `t ∈ [0,1]`, the weighted AM–GM
@@ -279,6 +283,76 @@ theorem spectralPower_mem_orthogonal_ker {a : ℝ} (ha : 0 < a) (g : H) :
   · rw [real_inner_comm (e i) v, h, zero_mul]
 
 end SpectralPower
+
+/-! ### Basis independence: `T^a` on an arbitrary eigenvector of `T` -/
+
+section BasisIndependence
+
+variable {T : H →L[ℝ] H} {μ : ι → ℝ} {M : ℝ}
+  (hT : ∀ i, T (e i) = μ i • e i) (hμ : ∀ i, 0 ≤ μ i) (hM : ∀ i, μ i ≤ M)
+
+/-- Eigenvectors of a self-adjoint operator for distinct eigenvalues are orthogonal. -/
+theorem inner_eq_zero_of_eigen_ne (hTsa : IsSelfAdjoint T) {v w : H} {lam lam' : ℝ}
+    (hv : T v = lam • v) (hw : T w = lam' • w) (hne : lam ≠ lam') : ⟪v, w⟫ = 0 := by
+  have hsym : ⟪T v, w⟫ = ⟪v, T w⟫ := hTsa.isSymmetric v w
+  rw [hv, hw, real_inner_smul_left, real_inner_smul_right] at hsym
+  have h : (lam - lam') * ⟪v, w⟫ = 0 := by linear_combination hsym
+  exact (mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr hne)
+
+include hT hμ hM in
+/-- **`T^a` on an eigenvector of `T`.** If `T v = λ v`, then `T^a v = λ^a v`, whether or not
+`v` belongs to the basis `e` used to define `T^a`: in the coordinates of `e`,
+`⟪e i, T^a v⟫ = μ_i^a ⟪e i, v⟫`, and `⟪e i, v⟫ = 0` unless `μ_i = λ` (eigenvectors of the
+self-adjoint `T` for distinct eigenvalues are orthogonal). -/
+@[blueprint "lem:spectral-power-eigenvector"
+  (statement := /-- Let $T$ be diagonal in the Hilbert basis $e$ with eigenvalues
+    $0\le\mu_i\le M$, and $a\ge0$. If $Tv=\lambda v$, then $T^av=\lambda^av$. (Coordinatewise:
+    $\langle e_i,T^av\rangle=\mu_i^a\langle e_i,v\rangle$ and $\langle e_i,v\rangle=0$ unless
+    $\mu_i=\lambda$, since eigenvectors of the self-adjoint $T$ for distinct eigenvalues are
+    orthogonal.) -/)]
+theorem spectralPower_apply_eigenvector {a : ℝ} (ha : 0 ≤ a) {v : H} {lam : ℝ}
+    (hv : T v = lam • v) : spectralPower e μ a v = lam ^ a • v := by
+  apply e.repr.injective
+  ext i
+  rw [e.repr_apply_apply, e.repr_apply_apply, inner_spectralPower_apply e hμ hM ha,
+    real_inner_smul_right]
+  by_cases h : μ i = lam
+  · rw [h]
+  · rw [inner_eq_zero_of_eigen_ne (e.isSelfAdjoint_of_eigen hT) (hT i) hv h, mul_zero, mul_zero]
+
+include hT hμ hM in
+/-- **Basis independence of the spectral power.** If `T` is diagonal in two Hilbert bases `e`
+and `e'` (with eigenvalues `μ`, resp. `μ'`), then the spectral powers defined through `e` and
+through `e'` coincide: both map `e' j` to `(μ' j)^a • e' j`
+(`spectralPower_apply_eigenvector`), and an operator is determined by its values on a Hilbert
+basis. -/
+@[blueprint "lem:spectral-power-basis-independent"
+  (statement := /-- Let $T$ be diagonal in two Hilbert bases $e=(e_i)_{i\in I}$ and
+    $e'=(e'_j)_{j\in J}$ of $H$, $Te_i=\mu_ie_i$ with $0\le\mu_i\le M$ and $Te'_j=\mu'_je'_j$.
+    Then for every $a\ge0$ the spectral powers of Definition~\ref{def:spectral-power} defined
+    through $e$ and through $e'$ coincide: by Lemma~\ref{lem:spectral-power-eigenvector} both
+    map $e'_j$ to $\mu_j'{}^ae'_j$, and a bounded operator is determined by its values on a
+    Hilbert basis. -/)]
+theorem spectralPower_eq_of_eigen {ι' : Type*} (e' : HilbertBasis ι' ℝ H) {μ' : ι' → ℝ}
+    (hT' : ∀ j, T (e' j) = μ' j • e' j) {a : ℝ} (ha : 0 ≤ a) :
+    spectralPower e μ a = spectralPower e' μ' a := by
+  /-- The eigenvalues along `e'` are `μ'_j = ⟪T e'_j, e'_j⟫ ∈ [0, ‖T‖]`. -/
+  have hμ'eq : ∀ j, μ' j = ⟪T (e' j), e' j⟫ := fun j => by
+    rw [hT', real_inner_smul_left, real_inner_self_eq_norm_sq, e'.orthonormal.1 j]
+    ring
+  have hμ' : ∀ j, 0 ≤ μ' j := fun j => by
+    rw [hμ'eq]
+    exact e.inner_map_self_nonneg_of_eigen hT hμ _
+  have hM' : ∀ j, μ' j ≤ ‖T‖ := fun j => by
+    rw [hμ'eq]
+    calc ⟪T (e' j), e' j⟫ ≤ ‖T (e' j)‖ * ‖e' j‖ := real_inner_le_norm _ _
+      _ ≤ ‖T‖ * ‖e' j‖ * ‖e' j‖ :=
+          mul_le_mul_of_nonneg_right (T.le_opNorm _) (norm_nonneg _)
+      _ = ‖T‖ := by rw [e'.orthonormal.1 j]; ring
+  exact ext_of_eigen e' (fun j => spectralPower_apply_eigenvector e hT hμ hM ha (hT' j))
+    (fun j => spectralPower_apply_basis e' hμ' hM' ha j)
+
+end BasisIndependence
 
 /-! ### The resolvent bounds of Tikhonov regularization -/
 

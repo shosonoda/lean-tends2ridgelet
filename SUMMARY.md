@@ -5,14 +5,16 @@ Lean 4 v4.32.0、Mathlib v4.32.0、LeanArchitect v4.32.0、依存：lean-operato
 
 ## 未解決の `sorry`（意図的に後回し；埋もれさせない）
 
-2026-09-27 時点で 4 宣言。いずれも原稿では引用または低優先の結果で、当初目標（有限ネット → 連続 ridgelet）の主鎖
-（M1 → M3 → M4、static chaos、§10）には**依存しない**（主定理の `#print axioms` は標準 3 公理のみ、Comparator 51 定理で検証）。
+2026-09-27 時点で 7 宣言（主鎖 4 + Phase F 3）。いずれも原稿では引用または低優先の結果で、当初目標（有限ネット → 連続 ridgelet）の主鎖
+（M1 → M3 → M4、static chaos、§10）には**依存しない**（主定理の `#print axioms` は標準 3 公理のみ、Comparator 116 定理で検証）。
 
 | 宣言 | 原稿 | 内容 | 解消に要るもの |
 |---|---|---|---|
 | `satisfiesLSI_gaussianReal`, `satisfiesLSI_gaussianHidden` (`Dynamics/LSI`) | `lem:lsi`(iii) の (F1) | Gaussian の LSI（Gross） | Bakry–Émery（OU 半群）か two-point LSI + CLT；Mathlib になし。**当初目標に関係する唯一の `sorry`**（`cor:mfld-unconditional` の LSI 定数） |
 | `exists_isMFLDFlow` (`Dynamics/Convergence`) | `thm:mfld-wellposed`, `thm:energy-identity` | (A9) の下の MFLD の well-posedness と energy identity | SDE の強解、Girsanov、放物型正則性（Mathlib になし） |
 | `gradientFlow_convergence` (`Structure/GradientFlow`) | `thm:m1prime`(c) | 解析的目的関数の勾配流の収束 | Łojasiewicz 不等式（Mathlib になし）；(a)(a′)(b) と有界性・単調性は証明済み |
+| `zonalKernel_erf` (`ExplicitGeometry/Circle`) | `lem:erf-hermite`(2) | erf の arcsine 核の閉形式 | $\arcsin$ の Taylor 級数（Mathlib になし）；固有値の減衰は級数なしで証明済み |
+| `hasSum_mu`, `minmaxEigen_kernelOp_eq_mu` (`HeavyTail/Spectrum`) | `thm:limit-spectrum`(v), `thm:finite-L-window`(a) | $\sum\mu_k=1$、min–max 値＝固有値 | Hadamard 因数分解；コンパクト自己共役作用素のスペクトル定理（Mathlib になし） |
 
 ## 状態の一覧
 
@@ -62,8 +64,16 @@ Lean 4 v4.32.0、Mathlib v4.32.0、LeanArchitect v4.32.0、依存：lean-operato
 | §10 | `thm:joint-schedule` (i)(ii) | `joint_schedule_sinf`, `joint_schedule_highTemp` (`Rates/JointSchedule`) | 証明済み（原稿の定数） |
 | §5/§10 | `cor:joint-schedule-improved` | `joint_schedule_improved_highTemp`, `joint_schedule_improved_sinf` | (i)(ii)(iii) すべて証明済み（(i)(ii) は `joint_schedule_improved_sinf'`, `joint_schedule_improved_highTemp'`、$M_*$ 一般化版 `cOne'` 経由） |
 | §9 零温度 | `thm:gamma-convergence`, `prop:weighted-reduction`, `thm:representer`, `prop:zero-temperature-gibbs` | — | 未着手（Phase E） |
-| §11 明示的 geometry | `lem:tanh-fourier`, `prop:tanh-nonadmissible`, `thm:sphere` | — | 未着手（Phase F、選択的） |
-| §12 重い裾 | `thm:kernel-limit`, `thm:limit-spectrum`, `thm:rkhs-H1` | — | 未着手（Phase F、選択的） |
+| §11 | `thm:sphere`（円周 $m=2$）(i) zonal 核・三角関数系での対角化、$\mu_\ell$ の級数、(ii) $\mu_\ell>0$、(iii) (R) の Fourier 係数による特徴付けと $u_0^\dagger$ の級数、(iv) source condition（$a=1/2,1$）、(v) 収束 | `kernelFun_eq_zonalKernel`, `kernelOp_cosModeLp`, `trigBasis`, `mercerEigenvalue_eq_tsum`, `mercerEigenvalue_pos`, `representable_iff_summable_of_pos`, `hasSum_canonicalRidgelet`, `exists_sourceCondition_half_iff_summable`, `sphere_convergence` (`ExplicitGeometry/Circle`) | 証明済み（(iv) の一般 $a$ は spectral power の固有基底独立性 `lem:spectral-power-basis-independent` 経由） |
+| §11 | `lem:hermite-kernel`, `lem:erf-hermite`(1), `prop:eigen-decay`（erf の幾何減衰、tanh の超多項式減衰） | `zonalKernel_eq_zonalSeries`, `hermiteCoeff_erf`, `mercerEigenvalue_erf_le`, `mercerEigenvalue_tanh_le` (`ExplicitGeometry/CircleHermite`；基盤 `ToMathlib/HermiteExpansion`) | 証明済み（Mehler なし：相関 Gaussian + Hermite 基底）；arcsine 核 `lem:erf-hermite`(2) は $\arcsin$ の級数が Mathlib になく **`sorry`** |
+| §11 | `prop:dictionary`, `lem:tanh-fourier`, `prop:tanh-nonadmissible`, `prop:no-min-norm`, 切断の障害、$S^{m-1}$（Funk–Hecke） | — | 未着手（超関数 Fourier 変換・球面調和関数が Mathlib になし） |
+| §12 | `lem:normalizing-L`, `lem:bias-integral`, `lem:bias-truncation`, `rem:sign-network`, `prop:kernel-decomposition`, `thm:kernel-limit` | `integral_boxL`, `integral_one_sub_tanh_mul_tanh`, `EL_le`, `kernelFun_signFeature`, `KL_eq`, `abs_KL_sub_kernelInf_le`, `norm_kernelOp_truncatedLaw_sub_le` (`HeavyTail/{BiasIntegral,KernelLimit,OrderOfLimitsL}`) | 証明済み（原稿の定数どおり） |
+| §12 | `lem:range-sqrt`, `thm:order-of-limits-L` (a)–(d), `thm:limit-ridgelet` (a)–(d) | `Qlam_limit`, `abs_Qlam_sub_le`, `iteratedLimit_finite_iff_memH1`, `abs_regRidgelet_sub_le`, `tendstoUniformly_RinfLam_of_memH2`, `tendsto_uInf_ray_explicit`, `norm_synthesis_uInf_sub_le` (`HeavyTail/{Resolvent,OrderOfLimitsL}`) | 証明済み（スペクトル理論・弱コンパクト性なし） |
+| §12 | `thm:rkhs-H1` (i)(ii)(iii)(v), `thm:range-K-limit` (i) | `coeFn_kernelOp_signFeature`, `representable_iff_memH1`, `canonicalRidgelet_eq_uRep`, `norm_canonicalRidgelet_sq_eq_h1NormSq`, `mem_ker_synthesis_iff`, `memH2_kernelOp`, `kernelOp_eq_of_memH2` (`HeavyTail/RKHS`；$H^1$ は `Setting/SobolevInterval`) | 証明済み；(iv) $\operatorname{ran}K^{1/2}=H^1$ は核作用素の平方根がなく未形式化 |
+| §12 | `thm:limit-spectrum` (i)–(iv), `cor:two-sided`, `thm:finite-L-window` (b) | `Kinf_sin`, `Kinf_cos`, `limit_spectrum_ii`, `limit_spectrum_iii_exhaustion`, `kappa_ge`, `two_sided`, `finite_L_window_b`, `abs_minmaxEigen_sub_le` (`HeavyTail/Spectrum`) | 証明済み；(v) $\sum\mu_k=1$（Hadamard）と (a) の min–max＝固有値の同定は **`sorry`**、(c) Jackson は未着手 |
+| §12 | `prop:energy-no-R`, `cor:L-uniform`（$H^1$ 形） | `energy_le_Qlam_of_isMinimizer`, `energy_consequences_no_R`, `limsup_energy_truncatedLaw_le` (`HeavyTail/{EnergyNoR,OrderOfLimitsL}`) | 証明済み（$\nu_0^{(L)}$ を直接参照測度に；平滑化不要） |
+| §12 | **二重極限（新結果、`notes-15`）** `lem:ht-pythagoras`, `lem:ht-master`, `thm:ht-double-limit` (a)–(c), `prop:ht-H1` (a)–(c) | `pythagoras_general`, `master_inequality`, `double_limit_amplitude`, `double_limit_schedule`, `double_limit_rate`, `H1_Qlam_le`, `H1_amplitude` (`HeavyTail/DoubleLimit`) | 証明済み（一般の $\nu_0$ と $K_\infty$；(R)・(S∞) 不要） |
+| §12 | `prop:fourier-reading`, `thm:finite-L-window` (c) | — | 未着手（超関数 Fourier 変換、Jackson の定理） |
 
 ## 現在のライブラリ
 
@@ -114,6 +124,12 @@ Lean 4 v4.32.0、Mathlib v4.32.0、LeanArchitect v4.32.0、依存：lean-operato
   `productMinimizer`, `IsErgodicToParticleGibbs`）、`Setting/Rates`（`T₀`, `tikhonovSolution`, `SourceCondition`, `SupNormBound`,
   `weightDeviation`（$\Xi$）, 定数 $C_1, C_1', C_2$）。
 - `Dynamics/{EntropySandwich,LSI,Convergence,StaticChaos,TanhSmoothBounded}`、`Rates/{Tikhonov,Main}`。
+- `Setting/{HeavyTail,Resolvent,SobolevInterval}`：切断同次法則 $\nu_0^{(L)}$、`tanhFeature1`、`signFeature`、一様しきい値、`kernelFun`、
+  $K^{(\infty)}$、$T_1..T_5$, $C_\alpha$、`Kinf`、$\varkappa_k,\mu_k$、min–max 値、`RinfLam`, `uInf`；$Q^\nu_\lambda(f)$；$H^1(-1,1)$（絶対連続 + $L^2$ 導関数）、
+  `h1NormSq`, `uRep`。`HeavyTail/{BiasIntegral,KernelLimit,Resolvent,EnergyNoR,DoubleLimit,Spectrum,RKHS,OrderOfLimitsL}`：§12 の定理。
+- `Setting/Circle`、`ExplicitGeometry/{CircleHermite,Circle}`：円周入力 + Gaussian 隠れ法則（`AddCircle (2π)`、$\mathbb R^2=\mathbb C$）、
+  zonal 核、三角関数系の Hilbert 基底、singular system、`thm:sphere`、Hermite 経由の固有値の級数と減衰。
+- `ToMathlib/HermiteExpansion`：Hermite 多項式の $L^2(\gamma)$ での完全性（特性関数）、相関 Gaussian、Mehler 型恒等式。
 - `ToOperatorRidgelet/SpectralPower`：Hilbert 基底での対角作用素・spectral power・resolvent 評価。`Rates/SourcePower`：$T_0$ の
   固有基底（HS 性から compact）、`sourcePower`、`SourceConditionPow`、一般 $a$ の率。`Rates/JointSchedule`：$N$ と $(\lambda,\beta)$ の
   同時 schedule。`RegularizationLimit/OrderOfLimitsStage3`：第 3 段階（static chaos + (E)）。
@@ -121,7 +137,7 @@ Lean 4 v4.32.0、Mathlib v4.32.0、LeanArchitect v4.32.0、依存：lean-operato
   Rademacher 評価（対数付き・Haussler 条件付き）。
 - `ToFoML/{Contraction,McDiarmid,Symmetrization}`：任意 index の片側 contraction、McDiarmid の wrapper、
   `IsSeparableClass`（可算稠密部分クラス）とその下での symmetrization・tail bound（FoML の可算条件の緩和）。
-- `comparator/`：challenge は §2–6・§10 と static chaos の主定理 **51 件**（`Setting/*` のみ import；閉包に入る定理モジュールは
+- `comparator/`：challenge は §2–6・§10 と static chaos の主定理 **116 件**（`Setting/*` のみ import；閉包に入る定理モジュールは
   `Basic/Operators` と `ToMathlib`/`ToFoML`/`ToOperatorRidgelet` の一部）。`./script/comparator.sh` → `Your solution is okay!`
   （2026-09-26、`comparator/README.md`, `home_page/comparator.html`）。`thm:m1`(d) の 2 件は $L^2$ 所属を仮定として明示（定義的に同値）。
 
@@ -185,5 +201,5 @@ McDiarmid、擬次元、Sauer–Shelah、Haussler）、`ToOperatorRidgelet/`（s
 
 | 項目 | 値 |
 |---|---|
-| Lean 行数 | 31788 |
-| blueprint ノード数 | 676 |
+| Lean 行数 | 44312 |
+| blueprint ノード数 | 919 |

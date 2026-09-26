@@ -247,6 +247,37 @@ $M$ first'' of the order-of-limits theorem under the ergodicity of the finite-pa
 
 \inputleanmodule{LeanTends2Ridgelet.RegularizationLimit.OrderOfLimitsStage3}
 
+\chapter{Explicit geometry of the limit}
+\label{sec:explicit-geometry}
+
+Section 11 of the paper: for inputs uniform on the circle and a Gaussian hidden law the kernel
+$K_{\nu_0}$ is zonal and is diagonalized by the trigonometric system; representability, the
+canonical ridgelet transform and the source condition are read off from the Fourier coefficients.
+
+\inputleanmodule{LeanTends2Ridgelet.Setting.Circle}
+\inputleanmodule{LeanTends2Ridgelet.ExplicitGeometry.CircleHermite}
+\inputleanmodule{LeanTends2Ridgelet.ExplicitGeometry.Circle}
+
+\chapter{Heavy-tailed hidden laws and Sobolev-type representability}
+\label{sec:heavy-tail}
+
+Section 12 of the paper: for $m=1$ and $\sigma=\tanh$, the truncated homogeneous hidden law
+$\nu_0^{(L)}$ with density $|w|^{\alpha-1}$ on a box, whose kernel converges to the sign-network
+kernel $K^{(\infty)}(x,x')=1-c_\alpha|x-x'|$ as $L\to\infty$; representability becomes $f\in H^1$
+in the limit.
+
+\inputleanmodule{LeanTends2Ridgelet.Setting.HeavyTail}
+\inputleanmodule{LeanTends2Ridgelet.Setting.Resolvent}
+\inputleanmodule{LeanTends2Ridgelet.Setting.SobolevInterval}
+\inputleanmodule{LeanTends2Ridgelet.HeavyTail.BiasIntegral}
+\inputleanmodule{LeanTends2Ridgelet.HeavyTail.KernelLimit}
+\inputleanmodule{LeanTends2Ridgelet.HeavyTail.Spectrum}
+\inputleanmodule{LeanTends2Ridgelet.HeavyTail.RKHS}
+\inputleanmodule{LeanTends2Ridgelet.HeavyTail.OrderOfLimitsL}
+\inputleanmodule{LeanTends2Ridgelet.HeavyTail.Resolvent}
+\inputleanmodule{LeanTends2Ridgelet.HeavyTail.EnergyNoR}
+\inputleanmodule{LeanTends2Ridgelet.HeavyTail.DoubleLimit}
+
 \chapter{Material for lean-operator-ridgelet}
 
 Spectral powers of a positive operator with an orthonormal eigenbasis on a real Hilbert space
@@ -299,3 +330,4 @@ tensorization on a Euclidean product, and the KL form (L1) by cut-off approximat
 \inputleanmodule{LeanTends2Ridgelet.ToMathlib.KLMixture}
 \inputleanmodule{LeanTends2Ridgelet.ToMathlib.GaussianTail}
 \inputleanmodule{LeanTends2Ridgelet.ToMathlib.LinearODE}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.HermiteExpansion}

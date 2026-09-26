@@ -308,3 +308,40 @@
 2. 残る `sorry`（4 件、後回し）：Gaussian LSI → Łojasiewicz → SDE。
 3. 公開（リポジトリ名・arXiv 番号が決まり次第 `init.sh` → `generate.sh` → `publish-*.sh`）。
 
+## 2026-09-27：Phase F — §11・§12 の形式化と非形式証明（並行）
+
+**したこと**（サブエージェント 14 体 + 親；コミット `d002116`〜`8abc7ca`、原稿 `a6eef26`, `e052400`, `243a8fe`）
+
+- **§12（重い裾）を Lean 化**（`Setting/{HeavyTail,Resolvent,SobolevInterval}`, `HeavyTail/{BiasIntegral,KernelLimit,Resolvent,EnergyNoR,
+  DoubleLimit,Spectrum,RKHS,OrderOfLimitsL}`）：`lem:bias-integral`〜`thm:kernel-limit`（原稿の定数どおり）、`lem:range-sqrt`・
+  `thm:order-of-limits-L`・`thm:limit-ridgelet`（スペクトル理論・弱コンパクト性なし）、`prop:energy-no-R`・`cor:L-uniform`、
+  `thm:rkhs-H1`（$H^1$ を絶対連続 + $L^2$ 導関数で自前定義）・`thm:range-K-limit`(i)、`thm:limit-spectrum`（固有対・ODE・exhaustion・順序）、
+  `cor:two-sided`、`thm:finite-L-window`(b)。`sorry` はトレース恒等式（Hadamard）と min–max＝固有値の同定（スペクトル定理）の 2 件。
+- **新結果：二重極限の収束**（原稿 `notes-15`、`thm:ht-double-limit`）を非形式証明で閉じ、同日に Lean 化（`HeavyTail/DoubleLimit`、`sorry` なし）：
+  一般の $\nu_0$ で成り立つ比較不等式 `lem:ht-master`（$L^2(\nu^*)$ での比較、sup ノルム不要）と Pythagoras 恒等式 `lem:ht-pythagoras`
+  から、$f\in\operatorname{ran}K^{(\infty)}$ に対し $m^*_L\to u^\dagger_\infty$（率 $O(L^{-\min(1,2\alpha)/2})+O(\kappa^{1/4})$）。Lean 化で
+  `prop:ht-H1`(b) の仮定不足（$\kappa_L(1+\delta_L/(2\lambda_L))^2\to0$ が要る）を発見し原稿を修正。副産物：(SC$_{1/2}$) の下で (S∞) なしの
+  率 $O(\kappa^{1/4})+O(\sqrt\lambda)$。
+- **§11（円周の場合）を Lean 化**（`Setting/Circle`, `ExplicitGeometry/{CircleHermite,Circle}`）：Mathlib の `AddCircle` Fourier 級数で
+  `thm:sphere`(i)–(v)（回転不変性による zonal 性、三角関数系の Hilbert 基底、singular system、(R)・$u_0^\dagger$・source condition の
+  Fourier 係数表示、一般 $a$ は spectral power の固有基底独立性を証明して閉じた）。`lem:hermite-kernel` は Mehler 公式なしに
+  `ToMathlib/HermiteExpansion`（Hermite 多項式の $L^2(\gamma)$ 完全性を特性関数で証明、相関 Gaussian、Mehler 型恒等式）から。
+  `lem:erf-hermite`(1)、`prop:eigen-decay`（erf 幾何減衰、tanh 超多項式減衰）証明済み。`sorry` は arcsine 核の閉形式 1 件。
+- **非形式証明（§11）**：erf・Gaussian 隠れ法則の固有値の厳密な減衰 $\mu_\ell\sim C_m\ell^{-(m+1)/2}e^{-\eta\ell}$、
+  $\eta=2\,\mathrm{arsinh}(1/(2\sigma_w))$（`notes-16`、`thm:eigen-exact-erf`、`lem:dimension-walk`、`cor:R-erf-strip`）。(R) は幅 $\eta/2$ の帯での
+  正則性。続報（原稿 `071ad0e`）：奇数 $m$ も同法則（`lem:m3-exact`）；**tanh は $\log\mu_\ell=-c^*\ell^{2/3}+O(\log\ell)$、
+  $c^*=\frac32(\pi/\sigma_w)^{2/3}$**（`thm:tanh-hermite`, `thm:eigen-tanh`；原稿の $e^{-c\sqrt\ell}$ 予想は誤りと判明）、(R) は Gevrey-3/2 条件
+  （`cor:R-tanh-gevrey`）。
+- **Comparator** を 116 定理に拡張（§12 の 38 件、§11 円周の 27 件）、`Your solution is okay!`（`817f3a4`）。定義を `Setting/HeavyTail` へ移動、Fubini 表示を一本化。
+- **原稿へのフィードバック**（`ToDraft.md` Phase F 節）：`lem:range-sqrt` の初等的証明、`lem:continuous-approximation` 不要（$\nu_0$ 原始）、
+  `thm:sphere`(ii) の a.e. 非多項式性、`thm:kernel-limit` の $d\ne0$ と $T_4$ の鋭い評価、`thm:rkhs-H1`(iv) の定数 1、`prop:ht-H1`(a) の SOS 証明。
+- `lake build`（8792 jobs）、blueprint（8908 jobs）、PDF 成功。919 ノード、44312 行、88 モジュール。**`sorry` は 7 宣言**（主鎖 4 + Phase F 3）。
+
+**次にすること**
+
+1. §11 の残り：`prop:dictionary`（lean-operator-ridgelet の tempered 再構成と接続）、`lem:tanh-fourier`・`prop:tanh-nonadmissible`、
+   `lem:dimension-walk`（初等的、Lean 化候補）、`thm:eigen-exact-erf`（複素解析、後回し）。円周の `thm:sphere` を Comparator へ。
+2. §12 の残り：`prop:fourier-reading`、`thm:finite-L-window`(c)（Jackson）、(a) のスペクトル定理、(v) の Hadamard。
+3. 非形式：tanh の固有値の多項式前因子、$f\in H^1\setminus\operatorname{ran}K^{(\infty)}$ の固定 $\beta$ での振幅収束。Lean 化候補：`lem:dimension-walk`、`thm:tanh-hermite`。
+4. 公開：`./script/generate.sh` → `publish-code.sh` / `publish-page.sh`（リポジトリ名・arXiv は設定済み）。
+

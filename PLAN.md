@@ -257,12 +257,37 @@ blueprint/src/content.tex  原稿の章立てに従い \inputleanmodule で取�
       `lem:dual-certificate`, `thm:representer`, `cor:zt-accumulation`, `lem:barycenter`
       （Carathéodory は Mathlib）、`prop:zero-temperature-gibbs`, `thm:population-support`。
 
-### Phase F：明示的 geometry と重い裾 — 原稿 §11, §12（選択的）
+### Phase F：明示的 geometry と重い裾 — 原稿 §11, §12（2026-09-27 着手・§12 と円周の §11 は同日完了；非形式証明と並行）
 
-`ToRidgelet/` 向けの独立性が高い結果を選んで形式化する：`lem:tanh-fourier`、
-`prop:tanh-nonadmissible`、`lem:hermite-kernel`（Mehler）、`thm:sphere`（$m=2$ の Mercer 展開）、
-`lem:bias-integral`〜`thm:kernel-limit`（sign network 核への一様収束）、`thm:limit-spectrum`、
-`thm:rkhs-H1`。Funk–Hecke（`thm:sphere-general`）と Gegenbauer は Mathlib に基盤がなく後回し。
+位置づけ：主鎖は (R)・source condition を仮定として受け取る。§11 は極限の同定（古典 ridgelet でなく
+$\nu_0$-canonical ridgelet；tanh は同次 geometry で非 admissible）と球面の明示例、§12 は (R) が $f\in H^1$ に
+なる重い裾の例（$m=1$）。二重極限の収束（`thm:m4-strong` 型）が §12 の主要な未解決部分。
+
+モジュール（定義は `Setting/`、定理は `HeavyTail/`, `ExplicitGeometry/`）：
+
+- `Setting/HeavyTail`：$c_\alpha,\ell_\alpha,M_L,Z_L$、切断同次法則 $\nu_0^{(L)}$（`truncatedLaw`）、`tanhFeature1`、
+  `signFeature`、一様しきい値 $\varpi$、核関数 `kernelFun`、極限核 $K^{(\infty)}=1-c_\alpha|x-x'|$、$I_\alpha,J_\alpha,D_\alpha,\Psi_L$。
+- `Setting/Resolvent`：二次形式 $Q^\nu_\lambda(f)=\langle f,(K_\nu+\lambda)^{-1}f\rangle$。
+- `HeavyTail/BiasIntegral`：`lem:normalizing-L`, `lem:bias-integral`, `lem:bias-truncation`, `rem:sign-network`（`eq:sign-kernel`）。
+- `HeavyTail/Resolvent`：`thm:order-of-limits-L`(a)（resolvent 摂動）、`thm:limit-ridgelet`(a)、`lem:range-sqrt`、
+  核の sup 差 → 作用素ノルム。
+- `HeavyTail/EnergyNoR`：`prop:energy-no-R`、`cor:L-uniform`（抽象形）。
+- `HeavyTail/KernelLimit`：`prop:kernel-decomposition`, `thm:kernel-limit`（$\eps_L\le C_\alpha L^{-\min(1,2\alpha)}$）。
+- `HeavyTail/RKHS`：$H^1(-1,1)$ を「絶対連続で $L^2$ 導関数をもつ」で自前定義し、`thm:rkhs-H1`, `thm:range-K-limit`(i),
+  `thm:order-of-limits-L`(b)(c)、`cor:L-uniform` の $H^1$ 形、`thm:limit-ridgelet`(b)(c)。
+- `HeavyTail/Spectrum`：`thm:limit-spectrum`（固有関数 $\sin\varkappa x$, $\cos\varkappa x$ と ODE；完全性は Sturm–Liouville が
+  Mathlib になく難）、`cor:two-sided`、`thm:finite-L-window`(a)(b)（Weyl 摂動）。(c) Jackson は引用。
+- `Setting/Circle`, `ExplicitGeometry/Circle`：$m=2$（円周）の `thm:sphere`：Mathlib の Fourier 級数（`AddCircle`）で zonal 核の
+  対角化。`lem:hermite-kernel`（Mehler）、`lem:erf-hermite` は Mathlib に基盤がなく `sorry` 見込み。
+- 後回し：`prop:dictionary`（lean-operator-ridgelet の tempered 再構成と接続）、`lem:tanh-fourier`・`prop:tanh-nonadmissible`
+  （tanh の超関数 Fourier 変換）、Funk–Hecke（`thm:sphere-general`）、`prop:fourier-reading`。
+
+リファクタリング候補（Phase F 終了後）：`Feature.kernelFun`（`Setting/HeavyTail`）と `kernelFun`（`Setting/Circle`）の統合と
+`Setting/Operators` への移動；Fubini 表示 `(K_\nu r)(x)=\int k_\nu(x,x')r(x')\,dP` の 3 重複（`HeavyTail/Resolvent`, `HeavyTail/RKHS`,
+`ExplicitGeometry/Circle`）を `Basic/Operators` に一本化；`lem:singular-system` を `Basic/` へ。
+
+非形式証明（原稿側、並行）：二重極限 $m^*_L\to u^\dagger_\infty$（`notes-15`）、次いで有界台解の稠密性（§11）、
+erf の固有値の真の減衰指数。
 
 ### `sorry` で留める見込みの部分（Lean で引用できない、または Mathlib に基盤がない）
 

@@ -21,8 +21,9 @@ description without spectral calculus; here the spectral power `T₀^a` is const
   theorem for compact self-adjoint operators of `OperatorRidgelet`.
 * A choice of such an eigenbasis (`T₀Basis`, indexed by `T₀Index`, with eigenvalues
   `T₀Eigenvalue ∈ [0, 1]`) defines the spectral power `sourcePower Φ P ν₀ a = T₀^a`
-  (`HilbertBasis.spectralPower`); the result does not depend on the choice (the continuous
-  functional calculus is unique), but this is not needed.
+  (`HilbertBasis.spectralPower`); the result does not depend on the choice
+  (`HilbertBasis.spectralPower_eq_of_eigen`: `T₀^a v = λ^a v` for every eigenvector `T₀ v = λ v`,
+  `HilbertBasis.spectralPower_apply_eigenvector`).
 * `SourceConditionPow`: (SC$_a$) with source norm `G`, `f = S_{ν₀} T₀^a g₀` with `‖g₀‖ ≤ G`.
 
 The theorems (the properties of `T₀^a`, the identification `u† = T₀^a g₀`, the consistency with
@@ -197,7 +198,8 @@ chosen eigenbasis, `T₀^a u = ∑_k μ_k^a ⟪e_k, u⟫ e_k`. -/
 @[blueprint "def:source-power"
   (statement := /-- For $a\ge0$, $T_0^a:=\sum_k\mu_k^a\langle e_k,\cdot\rangle e_k$ is the
     spectral power of $T_0$ (Definition~\ref{def:spectral-power} with respect to the eigenbasis
-    of Lemma~\ref{lem:T0-eigenbasis}); it does not depend on the choice of the eigenbasis. -/)]
+    of Lemma~\ref{lem:T0-eigenbasis}); it does not depend on the choice of the eigenbasis
+    (Lemma~\ref{lem:spectral-power-basis-independent}). -/)]
 noncomputable def sourcePower (a : ℝ) : Lp ℝ 2 ν₀ →L[ℝ] Lp ℝ 2 ν₀ :=
   HilbertBasis.spectralPower (T₀Basis Φ P ν₀) (T₀Eigenvalue Φ P ν₀) a
 

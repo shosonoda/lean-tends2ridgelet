@@ -167,6 +167,55 @@
   「$\R^m\times\R$ は Euclid ノルム $\sqrt{|w|^2+b^2}$ を持つ」と一言明記するとよい。
 - $\tanh^{(n)}$ の有界性は $\tanh^{(n)}=p_n(\tanh)$（$p_0=X$, $p_{n+1}=p_n'(1-X^2)$）から従う；引用不要。
 
+## 2026-09-27：Phase F（§11, §12）で見つかった点
+
+- **`lem:range-sqrt`／`thm:order-of-limits-L`(b)** は固有展開なしで証明できる：$Q_\lambda(f)=\min_u[\lambda^{-1}\|Su-f\|^2+\|u\|^2]$
+  から単調性、$\|u_{\lambda'}-u_\lambda\|^2\le Q_{\lambda'}-Q_\lambda$（$\lambda'\le\lambda$）から「$Q_\lambda$ 有界 ⇒ $u_\lambda$ は Cauchy ⇒
+  極限 $u$ が $Su=f$」（弱コンパクト性不要）。原稿の証明を簡略化できる（Lean `representable_of_bddAbove_Qlam`）。
+- `thm:order-of-limits-L`(a)、`thm:limit-ridgelet`(a) は作用素ノルム差 $\|K_\nu-K_{\nu'}\|$ の一般形で成り立つ；$\eps_L$ の評価は
+  核の sup 差から（`norm_kernelOp_sub_le_of_kernel_le`）。
+- `lem:bias-integral` は $s\coth s$ を $s=0$ で $1$ と定めれば場合分け不要（Lean `xcoth`）；全直線積分は原始関数
+  $\log\cosh(b-u_2)-\log\cosh(b-u_1)$ で直接（置換不要）。`lem:normalizing-L` は $0<\alpha$, $1<L$ で成立（$\alpha<1$, $L\ge2$ は不要）。
+- **`thm:sphere`(iii)(iv)（円周、Lean）**：$\mu_\ell^{-1}$ を使うので暗黙に (ii)（$\sigma$ 非多項式）を要する。無条件形は
+  「$f\in\operatorname{ran}S\iff\sum\mu_\ell^{-1}\langle f,e_\ell\rangle^2<\infty$ かつ $\mu_\ell=0\Rightarrow\langle f,e_\ell\rangle=0$」（$\sigma_b=0$ の奇数の場合も含む）。
+  (v) は $\sigma$ の Lipschitz 性を使わない（有界可測で十分）。`lem:singular-system`（任意の feature と $K_\nu$ の固有基底で
+  $\operatorname{ran}S$ の特徴付け）は一般の Hilbert 空間の事実として独立に述べられる。
+- **§11 の Lean 化で `sorry` のまま**：Mehler 公式・Hermite 展開（`lem:hermite-kernel`, `lem:erf-hermite`）と、それに依存する
+  $\mu_\ell>0$、$\mu_\ell$ の級数表示・減衰（`prop:eigen-decay`）。Mathlib に Hermite の完全性・Mehler がないため
+  `ToMathlib/HermiteExpansion` を整備中。
+- **`thm:kernel-limit`（Lean）**：分解 `eq:kernel-difference` は $d\ne0$ で述べ、対角は別に $K^{(L)}(x,x)=1-1/L+T_5$ とする
+  （$T_3(0)$ は極限として解釈されている）。$T_4$ の評価は $L^{-3-2\alpha}$ まで鋭くできる（原稿は $L^{-2-2\alpha}$；$C_\alpha$ は不変）。
+  $x\coth x-1\le x^2/3$（Langevin 型不等式）で原稿の定数どおり。
+- **`thm:limit-spectrum`（Lean）**：(ii) は $(-1,1)$ 上 $C^2$（$C^\infty[-1,1]$ は不要）；(iii) の exhaustion は連続な固有関数に対して
+  （$L^2$ 固有関数は $Kg$ が Lipschitz なので自動的に連続）；ODE の一意性はエネルギー $h'^2+\varkappa^2h^2$ で初等的。
+  $\mu_0<1$ はトレースを使わず $c_\alpha<(\varkappa_0^e)^2$ から直接。Weyl 型摂動 `thm:finite-L-window`(a) は min–max 値については
+  初等的（`lem:ht-weyl`）；min–max 値 $=$ 固有値の同定（コンパクト自己共役作用素のスペクトル定理）と
+  (v) $\sum\mu_k=1$（Hadamard 因数分解）が Mathlib になく `sorry`。
+- **`thm:rkhs-H1`（Lean）**：$H^1(-1,1)$ を「絶対連続で $L^2$ 導関数をもつ」で定義すれば Sobolev 空間論なしに (i)(ii)(iii)(v) と
+  `thm:range-K-limit`(i) が両向きに証明できる（`ker S_\varpi` の特徴付けは Lebesgue の微分定理）。(iv) の
+  $\|f\|^2\le4\|f'\|^2_{L^2(dx)}+2c_0^2$ は定数 $1$ で成り立つ（$|f(x)-c_0|\le\frac12\int|f'|$）。
+  $\operatorname{ran}(K^{(\infty)})^{1/2}=H^1$ は核作用素の平方根が Lean になく未形式化。
+- **`lem:continuous-approximation`（§12）は $\nu_0$ を原始的対象とする定式化では不要**：Lean は $\nu_0^{(L)}$（有界台、連続密度なし）を
+  そのまま参照測度に取り、`prop:energy-no-R`／`cor:L-uniform` を直接述べる。原稿も (A4) を $\nu_0\in\mathcal P(Z)$ にした今、
+  $\tilde\nu_0^{(L)}$ への平滑化と $1/L$ の誤差項を削れる（枝刈り候補；動力学 §4 で potential form が要る場合のみ残す）。
+- **`thm:limit-ridgelet`(b)（Lean）**：コンパクト性・固有展開なしで、$K^{(\infty)}$ の正値性・自己共役性・単射性だけから
+  $(K+\lambda)^{-1}Kg\to g$（$\overline{\operatorname{ran}K}=L^2$）で証明できる。(c) の ray limit は全ての $t\in\R$ で
+  $u^\dagger_\infty(w,wt)\to\operatorname{sgn}(w)(S^*_\varpi g)(t)$ の形で成立。`eq:R-H1` は「$\lambda\mapsto\lim_LQ^{(L)}_\lambda(f)$ が
+  $(0,\infty)$ で有界 $\iff f\in H^1$」の形で述べると単調性から原稿の形と同値。
+- **`prop:ht-H1`(b) の「hence」（§12、要修正）**：対称 KL $\to0$ には $\kappa_L(1+\delta_L/(2\lambda_L))^2\to0$ が要る。
+  $\lambda_L\to0$, $\delta_L^2/\lambda_L\to0$, $\kappa_L\to0$ だけでは不足（$\delta_L/\lambda_L$ が有界、または $1/\beta_L\to0$ を追加）。
+  Lean はこの仮定で述べた。
+- **`prop:ht-H1`(a) の鋭い resolvent 評価**：$\|(K_\infty+\lambda)^{-1}f\|^2\le H_f/(4\lambda)$ は固有展開なしに、SOS 恒等式
+  $(1+x)(t+\lambda)^2-4\lambda(t+s)=(t-\lambda)^2+xt(t+2\lambda)$ と $\sup_{s>0}Q^\infty_s(f)\le H_f$ から従う（Lean `lem:ht-sharp-resolvent`）。
+- **`thm:ht-double-limit`（Lean）**：一般の $\nu_0$ と一般の $K_\infty=K_{\Phi',\nu'}$ で証明済み（(R)・(S∞) 不要）；
+  $L^2(\nu_0)$ の率は二乗評価に $e^{1/2}$（ノルムで $e^{1/4}$ と同値）。
+- **`thm:sphere`(ii)（Lean）**：「$\sigma$ が多項式でない」は a.e. の意味（$\sigma\ne p$ a.e.）で述べる必要がある（$L^2$ の議論では
+  pointwise の非多項式性から結論は出ない）。`lem:hermite-kernel` は Mehler の核公式なしに、前活性化の組の法則が
+  `corrGaussian` であること（特性関数）と Hermite 展開の Parseval から従う。`prop:eigen-decay`：erf は
+  $\mu_\ell\le\frac{2}{\pi(1-q)}q^{|\ell|}$（$q=2s^2/(1+2s^2)$、中心二項係数の評価）；tanh は Gaussian 部分積分の反復
+  $a_{n+m}(f)^2\le a_n(f^{(m)})^2/(n+1)^m$ で $\mu_\ell\le\|\tanh^{(m)}\|^2/(|\ell|-m+1)^m$。arcsine 核（`lem:erf-hermite`(2)）は
+  $\arcsin$ の Taylor 級数が Mathlib になく未形式化。
+
 ## 枝刈り候補（形式化で不要と判明した理論；形式化完了・リファクタリング後に原稿へ反映）
 
 > **2026-09-27 に原稿へ反映済み**（`../draft-BP/07continuous/plan.md` §8、コミット参照）。§11・§12 の扱いのみ未決。

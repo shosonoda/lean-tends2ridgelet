@@ -2,10 +2,6 @@
 
 <p align="center"><a href="https://github.com/shosonoda/lean-tends2ridgelet/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/shosonoda/lean-tends2ridgelet/ci.yml?branch=main&amp;label=CI&amp;style=flat-square"></a> <a href="https://lean-lang.org/"><img alt="Lean v4.32.0" src="https://img.shields.io/badge/Lean-v4.32.0-0f4c81.svg?style=flat-square"></a> <a href="https://github.com/leanprover-community/mathlib4/tree/v4.32.0"><img alt="Mathlib v4.32.0" src="https://img.shields.io/badge/Mathlib-v4.32.0-0f4c81.svg?style=flat-square"></a> <a href="https://github.com/hanwenzhu/LeanArchitect/tree/v4.32.0"><img alt="LeanArchitect v4.32.0" src="https://img.shields.io/badge/LeanArchitect-v4.32.0-0f4c81.svg?style=flat-square"></a> <a href="https://arxiv.org/abs/1805.07517"><img alt="arXiv 1805.07517" src="https://img.shields.io/badge/arXiv-1805.07517-b31b1b.svg?style=flat-square"></a> <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=flat-square"></a></p>
 
-<!-- This file becomes README.md of the public repository (./script/publish-code.sh).
-     Remaining placeholders: the repository name <owner>/<public-repo> and the arXiv
-     identifier 1805.07517 (./script/init.sh --arxiv 1805.07517). -->
-
 LeanTends2Ridgelet is a **Lean 4** formalization of the paper *Shallow Learning Tends to Ridgelet Transform*
 ([arXiv:1805.07517](https://arxiv.org/abs/1805.07517)) by Sho Sonoda. The paper asks when a finite
 shallow neural network trained by regularized learning (weight decay plus entropic regularization,
@@ -24,15 +20,17 @@ ridgelet transform $S^\dagger f$, and the limits $N\to\infty$, $t\to\infty$, $\l
 taken in stages); **convergence rates** under source conditions with joint schedules of $N$ and
 $(\lambda,\beta)$ (Section 10); and the **zero-temperature limit** with its sparsity (Section 9).
 
-The formalization covers Sections 2, 3, 5, 6 and 10 of the paper, the part of Section 4 that does not
+The formalization covers Sections 2, 3, 5, 6, 10 and 12 of the paper, the part of Section 4 that does not
 rest on stochastic calculus (entropy sandwich, log-Sobolev inequalities, the Grönwall argument of the
-mean-field Langevin convergence, static chaos), and a new static-chaos result that the manuscript had
-left open; Sections 9, 11 and 12 and the SDE parts of Section 4 (propagation of chaos) are not
-formalized. It is built on **Mathlib** and on
+mean-field Langevin convergence, static chaos), the circle case of Section 11 (zonal kernel, trigonometric
+eigenbasis, Hermite expansion of the kernel, eigenvalue decay), and two results the manuscript had left
+open (static chaos; convergence in the double limit $L\to\infty$, $\lambda\to0$ for the heavy-tailed hidden
+law); Section 9, the homogeneous-geometry part of Section 11 and the SDE parts of Section 4 (propagation
+of chaos) are not formalized. It is built on **Mathlib** and on
 [lean-operator-ridgelet](https://github.com/shosonoda/lean-operator-ridgelet), which vendors a subset of
 [lean-ridgelet](https://github.com/shosonoda/lean-ridgelet-dev) and, transitively,
 [FoML / lean-rademacher](https://github.com/auto-res/lean-rademacher) (Rademacher complexity,
-symmetrization, McDiarmid, Dudley). The library has 31,788 lines of Lean in 73 modules and 676
+symmetrization, McDiarmid, Dudley). The library has 44,312 lines of Lean in 88 modules and 919
 blueprint nodes.
 
 **Start with the [Blueprint](https://shosonoda.github.io/lean-tends2ridgelet/blueprint/).**
@@ -56,17 +54,19 @@ the stationary points `thm:m1prime` (a), (a′), (b), `prop:no-regularization` a
 inequality as hypothesis) and the static-chaos theorems, and the rates `thm:m4-rate`, `cor:rate-sinf`,
 `cor:rate-high-temperature` and `thm:joint-schedule` (i), (ii), depend only on the standard axioms
 `propext`, `Classical.choice` and `Quot.sound`. This is checked with `#print axioms` and,
-independently, by [Comparator](#comparator-certificate) on 51 theorem statements
+independently, by [Comparator](#comparator-certificate) on 116 theorem statements
 (`Your solution is okay!`, 2026-09-26).
 
-The library is **not `sorry`-free**: exactly four declarations contain `sorry`. They are cited facts
-that were deliberately left open (each is a complete statement with `sorry` only in the proof), and
+The library is **not `sorry`-free**: exactly seven declarations contain `sorry`. They are cited or
+auxiliary facts that were deliberately left open (each is a complete statement with `sorry` only in the proof), and
 the main chain M1 → M3 → M4, the static chaos and the rates of Section 10 do not depend on them.
 
 | Declaration | Paper | Content | Missing ingredient |
 | --- | --- | --- | --- |
 | `satisfiesLSI_gaussianReal`, `satisfiesLSI_gaussianHidden` (`Dynamics/LSI`) | `lem:lsi` (iii), fact (F1) | The log-Sobolev inequality of a Gaussian measure (Gross) | Bakry–Émery (Ornstein–Uhlenbeck semigroup) or a two-point inequality plus the central limit theorem; not in Mathlib. The only `sorry` that matters for the original goal (the LSI constant of `cor:mfld-unconditional`) |
 | `exists_isMFLDFlow` (`Dynamics/Convergence`) | `thm:mfld-wellposed`, `thm:energy-identity` | Well-posedness of the mean-field Langevin dynamics under (A9) and its energy identity | Strong solutions of SDEs, Girsanov, parabolic regularity; not in Mathlib |
+| `hasSum_mu`, `minmaxEigen_kernelOp_eq_mu` (`HeavyTail/Spectrum`) | `thm:limit-spectrum` (v), `thm:finite-L-window` (a) | The trace identity $\sum_k\mu_k=1$ and the identification of the min-max values with the eigenvalues of $K^{(\infty)}$ | Hadamard factorization; the spectral theorem for compact self-adjoint operators (not in Mathlib) |
+| `zonalKernel_erf` (`ExplicitGeometry/Circle`) | `lem:erf-hermite` (2) | The arcsine closed form of the erf kernel | The Taylor series of $\arcsin$ (not in Mathlib); the eigenvalue decay is proved without it |
 | `gradientFlow_convergence` (`Structure/GradientFlow`) | `thm:m1prime` (c) | Convergence of the gradient flow of the analytic finite-width objective | The Łojasiewicz inequality; not in Mathlib (boundedness and monotonicity along the flow are proved) |
 
 `cor:mfld-unconditional` (`mfld_unconditional`) and `cor:uniform-lsi` (`satisfiesLSIParam_proximalGibbs`)
@@ -93,11 +93,18 @@ are proved from these statements and therefore inherit their `sorry`s.
 | Sec. 6, `thm:order-of-limits` (1)–(3), `cor:order-of-limits-static`, `lem:amplitude-energy`, `prop:tv-reduction` | The order of the limits $N\to\infty$, $t\to\infty$, $\lambda\to0$ (stage (3) through static chaos and the ergodicity hypothesis (E)); reduction of the zero-temperature energy to a TV-penalized problem | `RegularizationLimit/OrderOfLimits`, `RegularizationLimit/OrderOfLimitsStage3`, `RegularizationLimit/TVReduction` | proved; (3′) (reachability through the SDE) not formalized |
 | Sec. 10, `lem:weighted-normal-equation`, `lem:weight-deviation`, `lem:sqrt-lambda-sup`, `lem:tikhonov-rate`, `thm:m4-rate`, `cor:rate-sinf`, `cor:rate-high-temperature`, `prop:finite-dim-sinf` | Convergence rates of the regularization limit under source conditions $(\mathrm{SC}_a)$, for $a\in\{1/2,1\}$ and for general $a>0$ through the spectral power $T_0^a$ | `Rates/Tikhonov`, `Rates/Main`, `Rates/SourcePower`, `ToOperatorRidgelet/SpectralPower` | proved (general $a$ assumes $Z$ countably generated) |
 | Sec. 5/10, `thm:joint-schedule` (i), (ii), `cor:joint-schedule-improved` (i)–(iii) | Joint schedules of $N$ and $(\lambda_N,\beta_N)$ with explicit rates $N^{-a/(4(a+2))}$, $N^{-a/(2(a+2))}$, $N^{-a/(2a+5)}$, $N^{-a/(2(a+3))}$ | `Rates/JointSchedule` | proved (with the paper's constants) |
+| Sec. 11 (circle), `thm:sphere` (i)–(v), `lem:hermite-kernel`, `lem:erf-hermite` (1), `prop:eigen-decay` | Inputs uniform on the circle, Gaussian hidden law: the kernel is zonal and diagonalized by the trigonometric system; representability, the canonical ridgelet transform and the source conditions in terms of Fourier coefficients; the Hermite expansion of the kernel (via correlated Gaussians, without Mehler's formula), positivity of the eigenvalues, geometric (erf) and superpolynomial (tanh) decay | `Setting/Circle`, `ExplicitGeometry/{CircleHermite,Circle}`, `ToMathlib/HermiteExpansion` | proved except the arcsine closed form |
+| Sec. 12, `lem:bias-integral`, `lem:bias-truncation`, `prop:kernel-decomposition`, `thm:kernel-limit` | The truncated heavy-tailed hidden law $\nu_0^{(L)}$ and the uniform convergence of its kernel to the sign-network kernel $1-c_\alpha\lvert x-x'\rvert$ at rate $L^{-\min(1,2\alpha)}$ with the paper's constant | `Setting/HeavyTail`, `HeavyTail/{BiasIntegral,KernelLimit}` | proved |
+| Sec. 12, `lem:range-sqrt`, `thm:order-of-limits-L`, `thm:limit-ridgelet`, `prop:energy-no-R`, `cor:L-uniform` | Resolvent perturbation, the quadratic form $Q_\lambda(f)$ and its limits, the iterated limit characterizing $H^1$, the limiting regularized and canonical ridgelet transforms, energy comparison without (R) and $L$-uniform bounds for $H^1$ targets | `Setting/Resolvent`, `HeavyTail/{Resolvent,EnergyNoR,OrderOfLimitsL}` | proved |
+| Sec. 12, `thm:rkhs-H1`, `thm:range-K-limit` (i), `thm:limit-spectrum`, `cor:two-sided`, `thm:finite-L-window` (b) | The reproducing kernel Hilbert space of the sign-network kernel is $H^1(-1,1)$ with explicit norm and representer; the range of $K^{(\infty)}$; the explicit spectrum $\mu_k=c_\alpha/\varkappa_k^2$ with two-sided bounds | `Setting/SobolevInterval`, `HeavyTail/{RKHS,Spectrum}` | proved except the trace identity and the min-max identification |
+| Sec. 12, `lem:ht-pythagoras`, `lem:ht-master`, `thm:ht-double-limit`, `prop:ht-H1` | Convergence of the learned amplitude in the double limit $L\to\infty$, $\lambda\to0$ to $u^\dagger_\infty=-\frac{1+\alpha}{\alpha}S^*f''$ with rate $O(L^{-\min(1,2\alpha)/2})+O(\kappa^{1/4})$ (a general comparison inequality without (R) or (S$_\infty$)) | `HeavyTail/DoubleLimit` | proved |
 | Appendix | Donsker–Varadhan, Pinsker, KL of product measures, tightness and lower semicontinuity of KL, Gaussian moments and completing the square, signed-measure integrals, log-Sobolev toolbox, VC dimension of half-spaces, pseudo-dimension, Sauer–Shelah and Haussler covering bounds, symmetrization, contraction, McDiarmid | `ToMathlib/*`, `ToFoML/*`, `ToOperatorRidgelet/*` | proved |
 
 Not formalized: Section 9 (zero-temperature limit, $\Gamma$-convergence, representer theorem),
-Sections 11 and 12 (explicit geometry, heavy-tailed hidden laws), `lem:minimizer` (5) and the
-stochastic parts of Section 4 (particle systems, propagation of chaos, `thm:reachability-fixed`).
+the homogeneous-geometry part of Section 11 (`prop:dictionary`, `lem:tanh-fourier`,
+`prop:tanh-nonadmissible`, general spheres $S^{m-1}$), `prop:fourier-reading` and `thm:finite-L-window` (c)
+of Section 12, `lem:minimizer` (5) and the stochastic parts of Section 4 (particle systems, propagation
+of chaos, `thm:reachability-fixed`).
 
 ### Deviations from the printed manuscript
 
@@ -223,14 +230,14 @@ structure and pulls in the extracted nodes with `\inputleanmodule{...}`.
 [Comparator](https://github.com/leanprover/comparator) certifies that the paper's theorems are
 proved from the standard axioms only. The directory `comparator/` contains:
 
-- `Challenge.lean`: one theorem per paper label (51 theorems), each stating a result of the paper
+- `Challenge.lean`: one theorem per paper label (116 theorems), each stating a result of the paper
   with the proof replaced by `sorry`, importing only the definition modules of the library
   (`LeanTends2Ridgelet.Setting.*`);
 - `Solution.lean`: the same statements proved by the corresponding library theorems;
 - `config.json`: the theorem names and the permitted axioms `propext`, `Quot.sound`,
   `Classical.choice`;
 - `README.md`: the mapping paper label -> challenge theorem -> library declaration, and the
-  list of what is not certified (the four `sorry` declarations and their dependents, auxiliary
+  list of what is not certified (the seven `sorry` declarations and their dependents, auxiliary
   lemmas, and the parts of the paper that are not formalized).
 
 Comparator checks that each listed theorem has, in `Solution`, exactly the statement given in
@@ -255,7 +262,7 @@ recorded on the [Comparator certificate page](https://shosonoda.github.io/lean-t
 
 ## Repository layout
 
-- `LeanTends2Ridgelet/`: the formalization (31,788 lines, 73 modules, 676 blueprint nodes)
+- `LeanTends2Ridgelet/`: the formalization (44,312 lines, 88 modules, 919 blueprint nodes)
   - `Setting/`: definitions only (the Comparator challenge imports only these)
   - `Basic/`, `Structure/`, `SampleThreshold/`, `RegularizationLimit/`, `Dynamics/`, `Rates/`:
     the theorems of Sections 2, 3, 5, 6, 4 and 10
