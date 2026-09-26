@@ -1,0 +1,51 @@
+name = "lean-tends2-ridgelet"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["LeanTends2Ridgelet"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false # no auto-bound implicits (single Greek letters such as `π` were auto-bound)
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+weak.linter.style.header = false # no copyright header required
+
+[[require]]
+name = "LeanArchitect"
+git = "https://github.com/hanwenzhu/LeanArchitect.git"
+rev = "v4.32.0"
+
+[[require]]
+name = "checkdecls"
+git = "https://github.com/PatrickMassot/checkdecls.git"
+rev = "master"
+
+# lean-operator-ridgelet (Lean v4.32.0): the operator ridgelet library, a vendored subset of
+# lean-ridgelet (activation spaces) and, transitively, FoML (lean-rademacher, Rademacher
+# complexity). The Lake package lives in the subdirectory `OperatorRidgelet`.
+[[require]]
+name = "OperatorRidgelet"
+git = "https://github.com/shosonoda/lean-operator-ridgelet.git"
+rev = "main"
+subDir = "OperatorRidgelet"
+
+# Keep Mathlib last so that its pins win when transitive dependencies overlap.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.32.0"
+
+[[lean_lib]]
+name = "LeanTends2Ridgelet"
+
+# Comparator (https://github.com/leanprover/comparator): the challenge states the
+# paper's theorems with `sorry`, the solution proves them from the library.
+# Build with `lake build Challenge Solution`; run with ./script/comparator.sh.
+[[lean_lib]]
+name = "Challenge"
+srcDir = "comparator"
+
+[[lean_lib]]
+name = "Solution"
+srcDir = "comparator"

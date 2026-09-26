@@ -1,0 +1,96 @@
+% This file makes a printable version of the blueprint
+% It should include all the \usepackage needed for the pdf version.
+% The template version assume you want to use a modern TeX compiler
+% such as xeLaTeX or luaLaTeX including support for unicode
+% and Latin Modern Math font with standard bugfixes applied.
+% It also uses expl3 in order to support macros related to the dependency graph.
+% It also includes standard AMS packages (and their improved version
+% mathtools) as well as support for links with a sober decoration
+% (no ugly rectangles around links).
+% It is otherwise a very minimal preamble (you should probably at least
+% add cleveref and tikz-cd).
+
+\documentclass[a4paper]{report}
+
+\usepackage{geometry}
+
+\usepackage{expl3}
+
+\usepackage{amssymb, amsthm, mathtools}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,urlcolor=magenta, citecolor=blue]{hyperref}
+
+\usepackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+
+
+% Text font with wide Unicode coverage (the proof sketches are Lean docstrings and contain
+% Greek letters, ℝ, ≤, ∫, ...); the OTF files ship with TeX Live.
+\setmainfont{STIXTwoText}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+
+% The proof sketches quote Lean code in backticks, with `^` and `_` in text mode. Make both
+% characters active: superscript/subscript in math mode, literal characters in text mode.
+\begingroup
+\catcode`\^=\active \catcode`\_=\active
+\gdef\blueprintActivateScripts{%
+  \catcode`\^=\active \catcode`\_=\active
+  \def^{\ifmmode\sp\else\textasciicircum\fi}%
+  \def_{\ifmmode\sb\else\textunderscore\fi}}
+\endgroup
+\AtBeginDocument{\blueprintActivateScripts}
+
+% Symbols that occur in the proof sketches (text mode) but are not in the text font.
+% Declared at \begin{document}, after unicode-math's own setup; the large operators use
+% \Umathchar directly (their control sequences re-emit the active character in unicode-math).
+\usepackage{newunicodechar}
+\AtBeginDocument{%
+  \newunicodechar{≤}{\ensuremath{\le}}%
+  \newunicodechar{≥}{\ensuremath{\ge}}%
+  \newunicodechar{≠}{\ensuremath{\ne}}%
+  \newunicodechar{∈}{\ensuremath{\in}}%
+  \newunicodechar{∉}{\ensuremath{\notin}}%
+  \newunicodechar{√}{\ensuremath{\surd}}%
+  \newunicodechar{∞}{\ensuremath{\infty}}%
+  \newunicodechar{‖}{\ensuremath{\|}}%
+  \newunicodechar{→}{\ensuremath{\to}}%
+  \newunicodechar{↦}{\ensuremath{\mapsto}}%
+  \newunicodechar{∀}{\ensuremath{\forall}}%
+  \newunicodechar{∃}{\ensuremath{\exists}}%
+  \newunicodechar{⊗}{\ensuremath{\otimes}}%
+  \newunicodechar{⊤}{\ensuremath{\top}}%
+  \newunicodechar{∂}{\ensuremath{\partial}}%
+  \newunicodechar{∇}{\ensuremath{\nabla}}%
+  \newunicodechar{⟪}{\ensuremath{\langle\!\langle}}%
+  \newunicodechar{⟫}{\ensuremath{\rangle\!\rangle}}%
+  \newunicodechar{∫}{\ensuremath{\Umathchar"1"0"222B}}%
+  \newunicodechar{∑}{\ensuremath{\Umathchar"1"0"2211}}%
+  \newunicodechar{∏}{\ensuremath{\Umathchar"1"0"220F}}%
+  \newunicodechar{⨆}{\ensuremath{\Umathchar"1"0"2A06}}%
+  \newunicodechar{𝒟}{\ensuremath{\mathcal{D}}}%
+  \newunicodechar{𝒫}{\ensuremath{\mathcal{P}}}%
+  \newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}%
+  \newunicodechar{ℕ}{\ensuremath{\mathbb{N}}}%
+  \newunicodechar{ₙ}{\ensuremath{{}_n}}%
+  \newunicodechar{ₖ}{\ensuremath{{}_k}}%
+  \newunicodechar{ᵢ}{\ensuremath{{}_i}}%
+  \newunicodechar{𝒩}{\ensuremath{\mathcal{N}}}%
+  \newunicodechar{𝒦}{\ensuremath{\mathcal{K}}}%
+  \newunicodechar{ᶜ}{\ensuremath{{}^{c}}}%
+  \newunicodechar{ᗮ}{\ensuremath{{}^{\perp}}}%
+  \newunicodechar{≪}{\ensuremath{\ll}}%
+  \newunicodechar{∧}{\ensuremath{\wedge}}%
+  \newunicodechar{↓}{\ensuremath{\downarrow}}%
+  \newunicodechar{∬}{\ensuremath{\Umathchar"1"0"222C}}%
+}
+
+\input{macros/common}
+\input{macros/print}
+
+\title{Shallow Learning Tends to Ridgelet Transform}
+\author{Sho Sonoda}
+
+\usepackage[capitalize]{cleveref}
+
+\begin{document}
+\maketitle
+\input{content}
+\end{document}

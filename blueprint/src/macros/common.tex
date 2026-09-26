@@ -1,0 +1,55 @@
+% In this file you should put all LaTeX macros and settings to be used both by
+% the pdf version and the web version.
+% This should be most of your macros.
+
+% The theorem-like environments defined below are those that appear by default
+% in the dependency graph. See the README of leanblueprint if you need help to
+% customize this. 
+% The configuration below use the theorem counter for all those environments
+% (this is what the [theorem] arguments mean) and never resets it.
+% If you want for instance to number them within chapters then you can add
+% [chapter] at the end of the next line.
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+% Macros of the paper that appear in the blueprint statements (statement :=
+% docstrings are the paper's LaTeX, so every custom macro used there must be
+% defined here, for both the web and the PDF version). Use \providecommand so
+% that a macro already defined by a package is not redefined, e.g.
+%   \providecommand{\gen}{\mathsf{gen}}
+
+% Notation of the paper (draft-BP/07continuous/main.tex and sec-02-setting.tex).
+\providecommand{\R}{{\mathbb R}}
+\providecommand{\E}{{\mathbb E}}
+\providecommand{\Prob}{{\mathbb P}}
+\providecommand{\calD}{{\mathcal D}}
+\providecommand{\calF}{{\mathcal F}}
+\providecommand{\calP}{{\mathcal P}}
+\providecommand{\calX}{{\mathcal X}}
+\providecommand{\calM}{{\mathcal M}}
+\providecommand{\calN}{{\mathcal N}}
+\providecommand{\calE}{{\mathcal{E}}}
+\providecommand{\calH}{{\mathcal{H}}}
+\providecommand{\calJ}{{\mathcal{J}}}
+\providecommand{\calK}{{\mathcal{K}}}
+\providecommand{\KL}{\operatorname{KL}}
+\providecommand{\Ent}{\operatorname{Ent}}
+\providecommand{\ran}{\operatorname{ran}}
+\providecommand{\osc}{\operatorname{osc}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\TV}{{\mathrm{TV}}}
+\providecommand{\dd}{\,\mathrm d}
+\providecommand{\eps}{{\varepsilon}}
+\providecommand{\Rlam}[1]{R_{\lambda,#1}}
+\providecommand{\Ymax}{{Y_{\max}}}
+\providecommand{\Rad}{{\mathfrak R}}
+\providecommand{\hatRad}{{\widehat{\mathfrak R}}}
+\providecommand{\Var}{\operatorname{Var}}
+\providecommand{\Q}{{\mathbb Q}}
+\providecommand{\Pdim}{\operatorname{Pdim}}
+\providecommand{\artanh}{\operatorname{artanh}}

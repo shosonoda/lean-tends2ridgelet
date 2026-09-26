@@ -1,0 +1,301 @@
+% In this file you should put the actual content of the blueprint.
+% It will be used both by the web and the print version.
+% It should *not* include the \begin{document}
+%
+% If you want to split the blueprint content into several files then
+% the current file can be a simple sequence of \input. Otherwise It
+% can start with a \section or \chapter for instance.
+
+% Load the nodes extracted by LeanArchitect (`lake build :blueprint`).
+% This makes `\inputleanmodule` and `\inputleannode` available.
+\input{../../.lake/build/blueprint/library/LeanTends2Ridgelet}
+
+\chapter{Introduction}
+
+This blueprint is generated from the \texttt{@[blueprint]} annotations in the
+Lean sources. Edit the Lean files, then run \texttt{./script/generate.sh}.
+
+\chapter{Setting}
+
+The setting of the paper (Section~2): feature maps, the tanh feature of assumption (A3),
+particle measures and their realization, hidden marginal, conditional mean amplitude and
+coefficient measure, the synthesis and analysis operators, the kernel operator, its resolvent
+and the regularized ridgelet transform, the risks, the Gibbs reference measure, the domain and
+the free energy, and the finite-width and finite-sample objects.
+
+\section{Feature maps}
+
+\inputleanmodule{LeanTends2Ridgelet.Setting.Feature}
+\inputleanmodule{LeanTends2Ridgelet.Setting.Tanh}
+
+\section{Particle measures}
+
+\inputleanmodule{LeanTends2Ridgelet.Setting.Measures}
+
+\section{Synthesis, analysis, kernel operator and regularized ridgelet transform}
+
+\inputleanmodule{LeanTends2Ridgelet.Setting.Operators}
+
+\section{Risks, Gibbs reference measure and free energy}
+
+\inputleanmodule{LeanTends2Ridgelet.Setting.FreeEnergy}
+
+\section{Finite width and finite sample}
+
+\inputleanmodule{LeanTends2Ridgelet.Setting.FiniteWidth}
+\inputleanmodule{LeanTends2Ridgelet.Setting.Lp}
+\inputleanmodule{LeanTends2Ridgelet.Setting.FixedFeature}
+
+\section{Samples, empirical features and the risk with labels}
+
+\inputleanmodule{LeanTends2Ridgelet.Setting.Sample}
+
+\section{Rademacher complexity}
+
+\inputleanmodule{LeanTends2Ridgelet.Setting.Rademacher}
+\inputleanmodule{LeanTends2Ridgelet.Setting.SampleThreshold}
+
+\section{Synthesis of a signed measure}
+
+\inputleanmodule{LeanTends2Ridgelet.Setting.SignedSynthesis}
+
+\section{Dynamics: log-Sobolev inequality, proximal Gibbs measure, mean-field Langevin flow}
+
+\inputleanmodule{LeanTends2Ridgelet.Setting.Dynamics}
+
+\section{The finite particle system: Gibbs measure and free energy}
+
+\inputleanmodule{LeanTends2Ridgelet.Setting.Particle}
+
+\section{Convergence rates: the weighted Tikhonov problem}
+
+\inputleanmodule{LeanTends2Ridgelet.Setting.Rates}
+\inputleanmodule{LeanTends2Ridgelet.Setting.RegularizationLimit}
+\inputleanmodule{LeanTends2Ridgelet.Setting.SourcePower}
+
+\chapter{Basic lemmas of the setting}
+
+The lemmas of Section~2 of the paper: finiteness of the amplitude moments on the domain of
+the free energy (\texttt{lem:moment}), the Gibbs variational principle relative to a reference
+measure (\texttt{lem:gibbs-variational}), and the properties of the synthesis operator, its
+adjoint, the kernel operator, the resolvent and the regularized ridgelet transform
+(\texttt{lem:operators}).
+
+\section{Second moments on the domain}
+
+\inputleanmodule{LeanTends2Ridgelet.Basic.Moment}
+
+\section{Gibbs variational principle}
+
+\inputleanmodule{LeanTends2Ridgelet.Basic.GibbsVariational}
+
+\section{Synthesis operator, adjoint, kernel and regularized ridgelet transform}
+
+\inputleanmodule{LeanTends2Ridgelet.Basic.Operators}
+
+\section{Characterization of the minimizer of the free energy}
+
+\inputleanmodule{LeanTends2Ridgelet.Basic.Minimizer}
+
+\section{Existence of the minimizer}
+
+\inputleanmodule{LeanTends2Ridgelet.Basic.Existence}
+
+\chapter{Structure of the minimizers: the null-space effect}
+
+Section~3 of the paper: the structure of the Gibbs minimizer of the free energy
+(\texttt{thm:m1}: Gaussian conditional amplitudes whose mean is the regularized ridgelet
+transform with respect to the learned hidden marginal, kernel ridge regression of the learned
+kernel), the structure of the stationary points of the noiseless finite-width
+gradient flow with weight decay (\texttt{thm:m1prime}) and the fixed-feature flow without
+amplitude regularization, whose endpoint keeps the null-space component of the initialization
+(\texttt{prop:no-regularization}, \texttt{cor:necessity-amplitude}).
+
+\section{Gibbs minimizer of the free energy}
+
+\inputleanmodule{LeanTends2Ridgelet.Structure.GibbsMinimizer}
+
+\section{Stationary points of the gradient flow with weight decay}
+
+\inputleanmodule{LeanTends2Ridgelet.Structure.GradientFlow}
+
+\section{Without amplitude regularization the null-space component survives}
+
+\inputleanmodule{LeanTends2Ridgelet.Structure.NoRegularization}
+
+\chapter{Sample-size threshold: from the empirical to the population Gibbs minimizer}
+
+Section~5 of the paper. The empirical problem is the population problem for the empirical
+feature on the index space of the sample, so the structure theorem applies verbatim
+(\texttt{lem:empirical-gibbs}); uniform deviations over the class of measures with bounded
+first amplitude moment are controlled by the Rademacher complexity of the feature class
+(\texttt{lem:uniform-deviation}), which gives the sample-size threshold (\texttt{thm:m3}).
+
+\section{Empirical Gibbs structure, moment bounds and tails}
+
+\inputleanmodule{LeanTends2Ridgelet.SampleThreshold.EmpiricalGibbs}
+
+\section{Uniform deviation over the class of bounded first amplitude moment}
+
+\inputleanmodule{LeanTends2Ridgelet.SampleThreshold.UniformDeviation}
+
+\section{Complexity of the class of tanh ridge functions}
+
+\inputleanmodule{LeanTends2Ridgelet.SampleThreshold.TanhHaussler}
+\inputleanmodule{LeanTends2Ridgelet.SampleThreshold.Complexity}
+
+\section{The main estimate, the sample-size threshold and the convergence of the learned quantities}
+
+\inputleanmodule{LeanTends2Ridgelet.SampleThreshold.Main}
+
+\section{Improved rate via linearization}
+
+\inputleanmodule{LeanTends2Ridgelet.SampleThreshold.Linearization}
+\inputleanmodule{LeanTends2Ridgelet.SampleThreshold.LinearizationRate}
+
+\chapter{Regularization limits and the geometry of the limit}
+
+Section~6 of the paper: representability, the canonical (minimum-norm) ridgelet transform,
+the energy comparison with a competitor built on the reference measure
+(\texttt{thm:m4-energy}), the convergence of the conditional mean amplitude to the canonical
+ridgelet transform as $\lambda\to0$ and $\kappa=\lambda/\beta\to0$, the order of the limits, and
+the reduction of the zero-temperature problem to total-variation regularization.
+
+\section{Reference measure and representability}
+
+\inputleanmodule{LeanTends2Ridgelet.RegularizationLimit.Representer}
+
+\section{Energy comparison}
+
+\inputleanmodule{LeanTends2Ridgelet.RegularizationLimit.Energy}
+
+\section{Convergence to the canonical ridgelet transform}
+
+\inputleanmodule{LeanTends2Ridgelet.RegularizationLimit.Convergence}
+
+\section{Order of the limits}
+
+\inputleanmodule{LeanTends2Ridgelet.RegularizationLimit.OrderOfLimits}
+
+\section{The zero-temperature limit: total-variation regularization}
+
+\inputleanmodule{LeanTends2Ridgelet.RegularizationLimit.TVReduction}
+
+\chapter{Convergence rates for the regularization limit}
+
+Section~10 of the paper: the learned-base-measure problem rewritten as a weighted Tikhonov
+problem over the reference measure, the pointwise deviation of the weight, the sup-norm bound of
+order $\lambda^{-1/2}$, the Tikhonov rate under a source condition (of order $1/2$ or $1$), the
+rate theorem, the rates under the uniform sup-norm bound and in the high-temperature regime, and
+the finite-dimensional case.
+
+\section{Rewriting as a weighted Tikhonov problem}
+
+\inputleanmodule{LeanTends2Ridgelet.Rates.Tikhonov}
+
+\section{The rate theorem and its corollaries}
+
+\inputleanmodule{LeanTends2Ridgelet.Rates.Main}
+
+\section{Spectral powers of \texorpdfstring{$T_0$}{T0} and the source condition of general order}
+
+\inputleanmodule{LeanTends2Ridgelet.Rates.SourcePower}
+
+\section{Joint schedule of the sample size and the regularization}
+
+\inputleanmodule{LeanTends2Ridgelet.Rates.JointSchedule}
+
+\chapter{Dynamics: mean-field Langevin, log-Sobolev inequalities}
+
+Section~4 of the paper, restricted to what does not depend on stochastic calculus: the entropy
+sandwich (\texttt{lem:entropy-sandwich}), the exponential convergence of the mean-field Langevin
+flow from the energy identity and a uniform log-Sobolev inequality of the proximal Gibbs
+measures (\texttt{thm:mfld-convergence}), the decomposition, shear transport and log-Sobolev
+inequality of the proximal Gibbs measure (\texttt{lem:lsi}, \texttt{cor:uniform-lsi}). Of the
+standard facts about log-Sobolev inequalities, tensorization, Holley--Stroock, the transport by
+proper $C^1$ Lipschitz maps and the KL form (L1) are proved in the chapter ``Material for
+Mathlib''; the Gaussian log-Sobolev inequality and the well-posedness of the dynamics are
+stated and left as \texttt{sorry}. The transport by a $C^1$ map is what the shear of
+\texttt{lem:lsi} needs, so \texttt{lem:lsi}(iv) assumes that the analysis maps $S^*r$ are $C^1$;
+this is proved for a smooth feature with bounded derivatives by differentiation under the
+integral sign.
+
+\section{Entropy sandwich}
+
+\inputleanmodule{LeanTends2Ridgelet.Dynamics.EntropySandwich}
+
+\section{Log-Sobolev inequality of the proximal Gibbs measures}
+
+\inputleanmodule{LeanTends2Ridgelet.Dynamics.LSI}
+
+\section{Exponential convergence of the mean-field Langevin dynamics}
+
+\inputleanmodule{LeanTends2Ridgelet.Dynamics.Convergence}
+
+\section{Static chaos of the finite-particle Gibbs measure}
+
+The $M$-particle free energy decomposes exactly relative to the product of the mean-field
+minimizer, so that the relative entropy of the $M$-particle Gibbs measure with respect to
+$\rho^{*\otimes M}$ is bounded uniformly in $M$; this closes the order ``$t\to\infty$ at fixed
+$M$ first'' of the order-of-limits theorem under the ergodicity of the finite-particle dynamics
+(manuscript note \texttt{notes-14}).
+
+\inputleanmodule{LeanTends2Ridgelet.Dynamics.StaticChaos}
+\inputleanmodule{LeanTends2Ridgelet.Dynamics.TanhSmoothBounded}
+
+\section{The third stage of the order of the limits: \texorpdfstring{$t\to\infty$}{t → ∞} at fixed \texorpdfstring{$M$}{M} first}
+
+\inputleanmodule{LeanTends2Ridgelet.RegularizationLimit.OrderOfLimitsStage3}
+
+\chapter{Material for lean-operator-ridgelet}
+
+Spectral powers of a positive operator with an orthonormal eigenbasis on a real Hilbert space
+(diagonal operators in a Hilbert basis, the resolvent bounds behind Tikhonov rates, the range
+inclusion into the orthogonal of the kernel, and the half power versus the adjoint).
+
+\inputleanmodule{LeanTends2Ridgelet.ToOperatorRidgelet.SpectralPower}
+
+\chapter{Material for FoML}
+
+General lemmas on Rademacher complexities that belong upstream in FoML (lean-rademacher,
+\texttt{ToFoML/}): the one-sided contraction principle for an arbitrary class (from FoML's
+finite-class theorem), McDiarmid's inequality in the bounded-difference form, and the one-sided
+symmetrization and tail bounds for \emph{separable} classes over an arbitrary index type, which
+relax FoML's countability (or topological separability) requirement.
+
+\inputleanmodule{LeanTends2Ridgelet.ToFoML.Contraction}
+\inputleanmodule{LeanTends2Ridgelet.ToFoML.McDiarmid}
+\inputleanmodule{LeanTends2Ridgelet.ToFoML.Symmetrization}
+\inputleanmodule{LeanTends2Ridgelet.ToFoML.PseudoDimension}
+\inputleanmodule{LeanTends2Ridgelet.ToFoML.SauerShelahCovering}
+\inputleanmodule{LeanTends2Ridgelet.ToFoML.HausslerCovering}
+
+\chapter{Material for Mathlib}
+
+General lemmas used by the formalization that belong upstream (\texttt{ToMathlib/}): the
+Donsker--Varadhan inequality for the Kullback--Leibler divergence, moments of the real
+Gaussian, the completion of the square behind the Gibbs decomposition, the total
+variation distance with Pinsker's inequality, and the standard facts about log-Sobolev
+inequalities (\texttt{ToMathlib/LogSobolev/}): the entropy functional and its variational
+formulas, the Holley--Stroock perturbation, the transport by proper $C^1$ maps, the
+tensorization on a Euclidean product, and the KL form (L1) by cut-off approximation.
+
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.DonskerVaradhan}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.GaussianMoments}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.GaussianCompleteSquare}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.Pinsker}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.SignedMeasureIntegral}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.KLTight}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.KLLowerSemicontinuous}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.KLProduct}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.HalfspaceVC}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.LogSobolev.Defs}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.LogSobolev.HolleyStroock}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.LogSobolev.Transport}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.LogSobolev.Tensorization}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.LogSobolev.KLForm}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.IteratedFDerivComp}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.Tanh}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.KLMixture}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.GaussianTail}
+\inputleanmodule{LeanTends2Ridgelet.ToMathlib.LinearODE}
