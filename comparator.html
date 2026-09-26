@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparator certificate</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #1a1a1a; --bg: #ffffff; --muted: #666; --card: #f5f5f7; --accent: #2a6fdb; --ok: #1a7f37; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #eee; --bg: #121212; --muted: #aaa; --card: #1e1e22; --accent: #7fb0ff; --ok: #57c76f; } }
+    body { margin: 0; padding: 0 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--fg); background: var(--bg); line-height: 1.5; }
+    main { max-width: 860px; margin: 0 auto; padding: 48px 0 64px; }
+    h1 { margin: 0 0 4px; font-size: 2rem; }
+    h2 { margin: 36px 0 12px; font-size: 1.3rem; }
+    #subtitle { margin: 0 0 32px; color: var(--muted); }
+    a { color: var(--accent); }
+    p.nav a { font-weight: 600; text-decoration: none; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+    pre { padding: 14px 18px; border-radius: 10px; background: var(--card); overflow-x: auto; font-size: 0.9rem; line-height: 1.45; }
+    .result { padding: 16px 20px; border-radius: 10px; background: var(--card); }
+    .result .ok { color: var(--ok); font-weight: 700; }
+    .result dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 12px 0 0; }
+    .result dt { color: var(--muted); }
+    .result dd { margin: 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--card); vertical-align: top; }
+    th { background: var(--card); }
+    .scroll { overflow-x: auto; }
+    footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Comparator certificate</h1>
+    <p id="subtitle"><span id="title">Shallow Learning Tends to Ridgelet Transform</span> &middot; <span id="author">Sho Sonoda</span></p>
+    <p class="nav"><a href="./">&larr; Project page</a> &middot; <a href="blueprint/">Blueprint</a> &middot; <a href="https://github.com/shosonoda/lean-tends2ridgelet/tree/main/comparator">comparator/ on GitHub</a></p>
+
+    <!-- Update this block after each run of ./script/comparator.sh: date, commit,
+         number of theorems, toolchain, and the last lines of the output. -->
+    <h2>Latest verification result</h2>
+    <div class="result">
+      <p class="ok">Lean default kernel accepts the solution / Your solution is okay!</p>
+      <dl>
+        <dt>Date</dt><dd>2026-09-27</dd>
+        <dt>Commit</dt><dd><code>eab1c80</code> (branch <code>main</code>), with the <code>comparator/</code> files of this certificate</dd>
+        <dt>Theorems checked</dt><dd>51 (all of <code>comparator/config.json</code>)</dd>
+        <dt>Permitted axioms</dt><dd><code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code></dd>
+        <dt>Toolchain</dt><dd>Lean <code>v4.32.0</code>, Mathlib <code>v4.32.0</code>, lean4export <code>v4.32.0</code>, fake-landrun (macOS)</dd>
+      </dl>
+    </div>
+    <p>Last three lines of the output of <code>./script/comparator.sh</code>:</p>
+<pre>Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!</pre>
+
+    <h2>What Comparator certifies</h2>
+    <p><a href="https://github.com/leanprover/comparator">Comparator</a> takes a <em>challenge</em>
+    (theorem statements with the proofs replaced by <code>sorry</code>) and a <em>solution</em>
+    (the same statements with proofs), exports both environments with
+    <a href="https://github.com/leanprover/lean4export">lean4export</a> and checks, for every theorem
+    listed in the configuration, that:</p>
+    <ul>
+      <li><strong>Statement equality.</strong> The theorem's type in the solution is identical to its type in
+        the challenge, and every constant occurring in the statement is identical in both environments
+        (definitions cannot be silently changed to make the theorem easier).</li>
+      <li><strong>Permitted axioms.</strong> The proof depends on no axiom outside the permitted list
+        (<code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>); in particular
+        no <code>sorryAx</code> and no project-specific axiom.</li>
+      <li><strong>Kernel replay.</strong> Lean's default kernel re-checks the exported solution independently
+        of the elaborator, so the certificate does not rely on tactics or on <code>lake build</code> alone.</li>
+    </ul>
+    <p>Everything in the import closure of the challenge is the trusted vocabulary of the certificate.
+    <code>comparator/Challenge.lean</code> imports only the definition modules of the library
+    (<code>LeanTends2Ridgelet.Setting.*</code>). The statements are the paper's theorems in their Lean form,
+    that is, with the corrections and generalizations described in the
+    <a href="https://github.com/shosonoda/lean-tends2ridgelet#deviations-from-the-printed-manuscript">README</a>.</p>
+
+    <h2>Configuration</h2>
+    <p><code>comparator/config.json</code> lists the theorems of <code>LeanTends2Ridgelet.Challenge</code>
+    (challenge module <code>Challenge</code>, solution module <code>Solution</code>; both are Lake libraries
+    with <code>srcDir = "comparator"</code>) and the three permitted axioms. Each challenge statement is copied
+    verbatim (binders, implicitness, instance arguments, hypothesis order, universe levels) from the library
+    theorem; every section reproduces the <code>open</code> lines and the <code>variable</code>/<code>include</code>
+    block of the source module so that both files elaborate to identical kernel terms, and both files set
+    <code>autoImplicit false</code>.</p>
+    <p>Two statements are reformulated rather than copied verbatim: the library statements of
+    <code>bounds_of_isMinimizer</code> and <code>moments_of_isMinimizer</code> mention a proof term of the
+    theorem module <code>Structure/GibbsMinimizer</code> (<code>memLp_condMeanAmp_of_isMinimizer</code>, the fact
+    <code>MemLp (condMeanAmp ρ) 2 (hiddenMarginal ρ)</code>); in <code>thm_m1_bounds</code> and
+    <code>thm_m1_moments</code> this fact is an explicit hypothesis, which is definitionally the same statement
+    by proof irrelevance.</p>
+    <p>Not included (only <code>sorry</code>-free library theorems are certified): <code>thm:m1prime</code> (c)
+    (<code>gradientFlow_convergence</code>, Łojasiewicz argument), the Gaussian log-Sobolev inequality (Gross) used by
+    <code>lem:lsi</code>/<code>cor:uniform-lsi</code> (<code>satisfiesLSIParam_proximalGibbs</code>) and hence
+    <code>cor:mfld-unconditional</code> and <code>thm:mfld-wellposed</code> (<code>thm:mfld-convergence</code> is
+    certified in its conditional form, with a uniform LSI as hypothesis), <code>lem:minimizer</code> (5),
+    <code>cor:joint-schedule-improved</code> (i)(ii), auxiliary lemmas such as <code>lem:operators</code> (2)–(5),
+    and the parts of the paper that are not formalized (Sections 9, 11, 12; propagation of chaos).</p>
+    <p>Import closure of the challenge: the 17 modules <code>LeanTends2Ridgelet.Setting.*</code>, whose closure
+    also contains <code>Basic/Operators</code>, <code>ToMathlib/{Pinsker, SignedMeasureIntegral, HalfspaceVC}</code>,
+    <code>ToFoML/{PseudoDimension, SauerShelahCovering}</code>, <code>ToOperatorRidgelet/SpectralPower</code>
+    and, from the dependencies, <code>FoML.Defs</code>, <code>FoML.Entropy.Dudley</code> and
+    <code>OperatorRidgelet.ToMathlib.*</code> (general-purpose material needed by the definitions).</p>
+
+    <!-- One row per theorem of comparator/config.json (same table as comparator/README.md). -->
+    <h2>Mapping: paper label &rarr; challenge theorem &rarr; library declaration</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>§</th><th>Paper label</th><th><code>LeanTends2Ridgelet.Challenge.</code></th><th>Library theorem (<code>LeanTends2Ridgelet.</code>)</th><th>Module</th></tr></thead>
+      <tbody>
+      <tr><td>§2</td><td><code>lem:operators</code> (1)</td><td><code>lem_operators_norm_synthesis_le</code></td><td><code>norm_synthesis_le</code></td><td><code>Setting/Operators</code></td></tr>
+      <tr><td>§2</td><td><code>lem:moment</code></td><td><code>lem_moment</code></td><td><code>integral_fst_sq_le_of_klDiv_ne_top</code></td><td><code>Basic/Moment</code></td></tr>
+      <tr><td>§2</td><td><code>lem:gibbs-variational</code></td><td><code>lem_gibbs_variational</code></td><td><code>gibbs_variational</code></td><td><code>Basic/GibbsVariational</code></td></tr>
+      <tr><td>§2</td><td><code>lem:minimizer</code> (2), existence</td><td><code>lem_minimizer_existence</code></td><td><code>exists_freeEnergy_minimizer</code></td><td><code>Basic/Existence</code></td></tr>
+      <tr><td>§2</td><td><code>lem:minimizer</code> (3)</td><td><code>lem_minimizer_gibbs</code></td><td><code>eq_gibbs_of_isMinimizer</code></td><td><code>Basic/Minimizer</code></td></tr>
+      <tr><td>§2</td><td><code>lem:minimizer</code> (4)</td><td><code>lem_minimizer_strong_convexity</code></td><td><code>freeEnergy_sub_eq</code></td><td><code>Basic/Minimizer</code></td></tr>
+      <tr><td>§2</td><td><code>lem:minimizer</code> (2), uniqueness</td><td><code>lem_minimizer_unique</code></td><td><code>freeEnergy_minimizer_unique</code></td><td><code>Basic/Minimizer</code></td></tr>
+      <tr><td>§3</td><td><code>thm:m1</code> (a)</td><td><code>thm_m1_hidden_marginal</code></td><td><code>hiddenMarginal_eq_of_isMinimizer</code></td><td><code>Structure/GibbsMinimizer</code></td></tr>
+      <tr><td>§3</td><td><code>thm:m1</code> (b)</td><td><code>thm_m1_conditional_mean</code></td><td><code>condMeanAmp_eq_of_isMinimizer</code></td><td><code>Structure/GibbsMinimizer</code></td></tr>
+      <tr><td>§3</td><td><code>thm:m1</code> (b), coefficient measure</td><td><code>thm_m1_coefficient</code></td><td><code>coeffMeasure_eq_of_isMinimizer</code></td><td><code>Structure/GibbsMinimizer</code></td></tr>
+      <tr><td>§3</td><td><code>thm:m1</code> (c)</td><td><code>thm_m1_krr</code></td><td><code>krr_of_isMinimizer</code></td><td><code>Structure/GibbsMinimizer</code></td></tr>
+      <tr><td>§3</td><td><code>thm:m1</code> (d), bounds (reformulated)</td><td><code>thm_m1_bounds</code></td><td><code>bounds_of_isMinimizer</code></td><td><code>Structure/GibbsMinimizer</code></td></tr>
+      <tr><td>§3</td><td><code>thm:m1</code> (d), moments (reformulated)</td><td><code>thm_m1_moments</code></td><td><code>moments_of_isMinimizer</code></td><td><code>Structure/GibbsMinimizer</code></td></tr>
+      <tr><td>§3</td><td><code>thm:m1prime</code> (a)</td><td><code>thm_m1prime_amplitude</code></td><td><code>stationary_amplitude</code></td><td><code>Structure/GradientFlow</code></td></tr>
+      <tr><td>§3</td><td><code>thm:m1prime</code> (a′)</td><td><code>thm_m1prime_hidden</code></td><td><code>stationary_hidden</code></td><td><code>Structure/GradientFlow</code></td></tr>
+      <tr><td>§3</td><td><code>thm:m1prime</code> (b), residual</td><td><code>thm_m1prime_krr</code></td><td><code>stationary_residual_eq</code></td><td><code>Structure/GradientFlow</code></td></tr>
+      <tr><td>§3</td><td><code>thm:m1prime</code> (b), loss</td><td><code>thm_m1prime_loss</code></td><td><code>stationary_loss</code></td><td><code>Structure/GradientFlow</code></td></tr>
+      <tr><td>§3</td><td><code>prop:no-regularization</code> (3)</td><td><code>prop_no_regularization_lambda_rate</code></td><td><code>IsFixedFeatureFlow.norm_sub_ridgeSolution_le</code></td><td><code>Structure/NoRegularization</code></td></tr>
+      <tr><td>§3</td><td><code>prop:no-regularization</code> (1)</td><td><code>prop_no_regularization_endpoint</code></td><td><code>IsFixedFeatureFlow.tendsto_endpoint</code></td><td><code>Structure/NoRegularization</code></td></tr>
+      <tr><td>§3</td><td><code>prop:no-regularization</code> (2)</td><td><code>prop_no_regularization_nullspace</code></td><td><code>endpoint_sub_pseudoInverse</code></td><td><code>Structure/NoRegularization</code></td></tr>
+      <tr><td>§3</td><td><code>cor:necessity-amplitude</code></td><td><code>cor_necessity_amplitude</code></td><td><code>necessity_amplitude</code></td><td><code>Structure/NoRegularization</code></td></tr>
+      <tr><td>§5</td><td><code>lem:uniform-deviation</code></td><td><code>lem_uniform_deviation</code></td><td><code>uniformDev_tail_bound</code></td><td><code>SampleThreshold/UniformDeviation</code></td></tr>
+      <tr><td>§5</td><td><code>cor:m3-threshold</code></td><td><code>cor_m3_threshold</code></td><td><code>klDiv_le_of_sampleThreshold_le</code></td><td><code>SampleThreshold/Main</code></td></tr>
+      <tr><td>§5</td><td><code>thm:m3</code></td><td><code>thm_m3</code></td><td><code>main_bound</code></td><td><code>SampleThreshold/Main</code></td></tr>
+      <tr><td>§5</td><td><code>cor:m3-convergence</code></td><td><code>cor_m3_convergence</code></td><td><code>convergence_bound</code></td><td><code>SampleThreshold/Main</code></td></tr>
+      <tr><td>§5</td><td><code>thm:m3-double-prime</code></td><td><code>thm_m3_double_prime</code></td><td><code>m3_double_prime</code></td><td><code>SampleThreshold/Linearization</code></td></tr>
+      <tr><td>§5</td><td><code>cor:m3-convergence-prime</code></td><td><code>cor_m3_convergence_prime</code></td><td><code>m3_convergence_prime</code></td><td><code>SampleThreshold/Linearization</code></td></tr>
+      <tr><td>§5</td><td><code>lem:tanh-complexity</code> (b)</td><td><code>lem_tanh_complexity_rademacher</code></td><td><code>tanh_featureRademacher_le</code></td><td><code>SampleThreshold/Complexity</code></td></tr>
+      <tr><td>§5</td><td><code>lem:tanh-complexity</code> (a)</td><td><code>lem_tanh_complexity_pdim</code></td><td><code>tanhFeature_pdimLE</code></td><td><code>Setting/SampleThreshold</code></td></tr>
+      <tr><td>§6</td><td><code>thm:m4-energy</code> (a)</td><td><code>thm_m4_energy_comparison</code></td><td><code>energy_comparison_of_isMinimizer</code></td><td><code>RegularizationLimit/Energy</code></td></tr>
+      <tr><td>§6</td><td><code>thm:m4-energy</code> (d)</td><td><code>thm_m4_energy_pythagoras</code></td><td><code>pythagoras_of_isMinimizer</code></td><td><code>RegularizationLimit/Energy</code></td></tr>
+      <tr><td>§6</td><td><code>thm:m4-strong</code>, L² form</td><td><code>thm_m4_strong_l2</code></td><td><code>tendsto_norm_meanAmpLp_sub_canonicalRidgelet</code></td><td><code>RegularizationLimit/Convergence</code></td></tr>
+      <tr><td>§6</td><td><code>thm:m4-strong</code>, TV form</td><td><code>thm_m4_strong_tv</code></td><td><code>tendsto_massNorm_coeffMeasure_sub</code></td><td><code>RegularizationLimit/Convergence</code></td></tr>
+      <tr><td>§6</td><td><code>thm:m4-weak</code></td><td><code>thm_m4_weak</code></td><td><code>coeffMeasure_tendsto_weak</code></td><td><code>RegularizationLimit/Convergence</code></td></tr>
+      <tr><td>§6</td><td><code>cor:m4-little-o</code></td><td><code>cor_m4_little_o</code></td><td><code>little_o</code></td><td><code>RegularizationLimit/Convergence</code></td></tr>
+      <tr><td>§6</td><td><code>thm:order-of-limits</code> (1)–(2)</td><td><code>thm_order_of_limits_two_stages</code></td><td><code>order_of_limits_two_stages</code></td><td><code>RegularizationLimit/OrderOfLimits</code></td></tr>
+      <tr><td>§6</td><td><code>thm:order-of-limits</code> (3) / <code>cor:order-of-limits-static</code></td><td><code>thm_order_of_limits_three_stages</code></td><td><code>order_of_limits_three_stages_eps</code></td><td><code>RegularizationLimit/OrderOfLimitsStage3</code></td></tr>
+      <tr><td>§6</td><td><code>prop:tv-reduction</code></td><td><code>prop_tv_reduction</code></td><td><code>sInf_zeroTempEnergy_eq_iInf_tvEnergy</code></td><td><code>RegularizationLimit/TVReduction</code></td></tr>
+      <tr><td>§4</td><td><code>lem:entropy-sandwich</code></td><td><code>lem_entropy_sandwich</code></td><td><code>entropy_sandwich</code></td><td><code>Dynamics/EntropySandwich</code></td></tr>
+      <tr><td>§4</td><td><code>thm:mfld-convergence</code></td><td><code>thm_mfld_convergence</code></td><td><code>freeEnergy_sub_le_exp_mul_of_isMFLDFlow</code></td><td><code>Dynamics/Convergence</code></td></tr>
+      <tr><td>§4</td><td><code>thm:static-chaos</code></td><td><code>thm_static_chaos</code></td><td><code>static_chaos</code></td><td><code>Dynamics/StaticChaos</code></td></tr>
+      <tr><td>§4</td><td><code>cor:static-chaos-test-function</code></td><td><code>cor_static_chaos_test_function</code></td><td><code>integral_abs_avg_sub_le_of_isMinimizer_constant</code></td><td><code>Dynamics/StaticChaos</code></td></tr>
+      <tr><td>§4</td><td><code>thm:static-chaos-order</code></td><td><code>thm_static_chaos_order</code></td><td><code>eventually_integral_abs_avg_sub_le_of_isErgodic</code></td><td><code>Dynamics/StaticChaos</code></td></tr>
+      <tr><td>§10</td><td><code>cor:rate-sinf</code></td><td><code>cor_rate_sinf</code></td><td><code>rates_of_supNormBound</code></td><td><code>Rates/Main</code></td></tr>
+      <tr><td>§10</td><td><code>cor:rate-high-temperature</code></td><td><code>cor_rate_high_temperature</code></td><td><code>rates_highTemp</code></td><td><code>Rates/Main</code></td></tr>
+      <tr><td>§10</td><td><code>thm:m4-rate</code> (general (SC_a))</td><td><code>thm_m4_rate</code></td><td><code>rate_coefficient_pow</code></td><td><code>Rates/SourcePower</code></td></tr>
+      <tr><td>§10</td><td><code>thm:joint-schedule</code> (i)</td><td><code>thm_joint_schedule_sinf</code></td><td><code>joint_schedule_sinf</code></td><td><code>Rates/JointSchedule</code></td></tr>
+      <tr><td>§10</td><td><code>thm:joint-schedule</code> (ii)</td><td><code>thm_joint_schedule_high_temperature</code></td><td><code>joint_schedule_highTemp</code></td><td><code>Rates/JointSchedule</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>How to reproduce</h2>
+<pre>git clone https://github.com/shosonoda/lean-tends2ridgelet.git
+cd lean-tends2ridgelet
+lake exe cache get &amp;&amp; lake build
+
+# once: Comparator and lean4export (for this project's Lean version) in ../comparator-tools/
+mkdir -p ../comparator-tools &amp;&amp; cd ../comparator-tools
+git clone https://github.com/leanprover/comparator.git &amp;&amp; (cd comparator &amp;&amp; lake build comparator)
+git clone --branch v4.32.0 https://github.com/leanprover/lean4export.git lean4export-v4.32.0 &amp;&amp; (cd lean4export-v4.32.0 &amp;&amp; lake build)
+cd -
+
+./script/comparator.sh   # about a minute; ends with "Your solution is okay!"</pre>
+    <p>The script builds <code>Challenge</code> and <code>Solution</code>, exports them and runs the checker on
+    <code>comparator/config.json</code>. On Linux it uses <code>landrun</code> for sandboxing when available and
+    Comparator's <code>fake-landrun</code> shim otherwise (always on macOS). The tool locations can be overridden
+    with <code>COMPARATOR_TOOLS</code>, <code>COMPARATOR_BIN</code>, <code>COMPARATOR_LEAN4EXPORT</code> and
+    <code>COMPARATOR_LANDRUN</code>.</p>
+
+    <footer>Certificate produced with <a href="https://github.com/leanprover/comparator">Comparator</a>; see
+    <code>comparator/README.md</code> in the repository for maintenance notes.</footer>
+  </main>
+</body>
+</html>

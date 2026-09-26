@@ -1,0 +1,5720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Material for Mathlib</title>
+<link rel="prev" href="sect0010.html" title="Material for FoML" />
+<link rel="up" href="index.html" title="Shallow Learning Tends to Ridgelet Transform" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Shallow Learning Tends to Ridgelet Transform</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Setting</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0002.html#a0000000013"><span class="toc_ref">2.1</span> <span class="toc_entry">Feature maps</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000014"><span class="toc_ref">2.2</span> <span class="toc_entry">Particle measures</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000015"><span class="toc_ref">2.3</span> <span class="toc_entry">Synthesis, analysis, kernel operator and regularized ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000016"><span class="toc_ref">2.4</span> <span class="toc_entry">Risks, Gibbs reference measure and free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000017"><span class="toc_ref">2.5</span> <span class="toc_entry">Finite width and finite sample</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000018"><span class="toc_ref">2.6</span> <span class="toc_entry">Samples, empirical features and the risk with labels</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000019"><span class="toc_ref">2.7</span> <span class="toc_entry">Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000020"><span class="toc_ref">2.8</span> <span class="toc_entry">Synthesis of a signed measure</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000021"><span class="toc_ref">2.9</span> <span class="toc_entry">Dynamics: log-Sobolev inequality, proximal Gibbs measure, mean-field Langevin flow</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000022"><span class="toc_ref">2.10</span> <span class="toc_entry">The finite particle system: Gibbs measure and free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000023"><span class="toc_ref">2.11</span> <span class="toc_entry">Convergence rates: the weighted Tikhonov problem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Basic lemmas of the setting</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0003.html#a0000000024"><span class="toc_ref">3.1</span> <span class="toc_entry">Second moments on the domain</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000025"><span class="toc_ref">3.2</span> <span class="toc_entry">Gibbs variational principle</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000026"><span class="toc_ref">3.3</span> <span class="toc_entry">Synthesis operator, adjoint, kernel and regularized ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000027"><span class="toc_ref">3.4</span> <span class="toc_entry">Characterization of the minimizer of the free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000028"><span class="toc_ref">3.5</span> <span class="toc_entry">Existence of the minimizer</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Structure of the minimizers: the null-space effect</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0004.html#a0000000029"><span class="toc_ref">4.1</span> <span class="toc_entry">Gibbs minimizer of the free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000030"><span class="toc_ref">4.2</span> <span class="toc_entry">Stationary points of the gradient flow with weight decay</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000031"><span class="toc_ref">4.3</span> <span class="toc_entry">Without amplitude regularization the null-space component survives</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">Sample-size threshold: from the empirical to the population Gibbs minimizer</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0005.html#a0000000032"><span class="toc_ref">5.1</span> <span class="toc_entry">Empirical Gibbs structure, moment bounds and tails</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000033"><span class="toc_ref">5.2</span> <span class="toc_entry">Uniform deviation over the class of bounded first amplitude moment</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000034"><span class="toc_ref">5.3</span> <span class="toc_entry">Complexity of the class of tanh ridge functions</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000035"><span class="toc_ref">5.4</span> <span class="toc_entry">The main estimate, the sample-size threshold and the convergence of the learned quantities</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000036"><span class="toc_ref">5.5</span> <span class="toc_entry">Improved rate via linearization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">Regularization limits and the geometry of the limit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0006.html#a0000000037"><span class="toc_ref">6.1</span> <span class="toc_entry">Reference measure and representability</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000038"><span class="toc_ref">6.2</span> <span class="toc_entry">Energy comparison</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000039"><span class="toc_ref">6.3</span> <span class="toc_entry">Convergence to the canonical ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000040"><span class="toc_ref">6.4</span> <span class="toc_entry">Order of the limits</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000041"><span class="toc_ref">6.5</span> <span class="toc_entry">The zero-temperature limit: total-variation regularization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">Convergence rates for the regularization limit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0007.html#a0000000042"><span class="toc_ref">7.1</span> <span class="toc_entry">Rewriting as a weighted Tikhonov problem</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000043"><span class="toc_ref">7.2</span> <span class="toc_entry">The rate theorem and its corollaries</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000044"><span class="toc_ref">7.3</span> <span class="toc_entry">Spectral powers of \(T_0\) and the source condition of general order</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000045"><span class="toc_ref">7.4</span> <span class="toc_entry">Joint schedule of the sample size and the regularization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Dynamics: mean-field Langevin, log-Sobolev inequalities</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0008.html#a0000000046"><span class="toc_ref">8.1</span> <span class="toc_entry">Entropy sandwich</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000047"><span class="toc_ref">8.2</span> <span class="toc_entry">Log-Sobolev inequality of the proximal Gibbs measures</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000048"><span class="toc_ref">8.3</span> <span class="toc_entry">Exponential convergence of the mean-field Langevin dynamics</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000049"><span class="toc_ref">8.4</span> <span class="toc_entry">Static chaos of the finite-particle Gibbs measure</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000050"><span class="toc_ref">8.5</span> <span class="toc_entry">The third stage of the order of the limits: \(t\to \infty \) at fixed \(M\) first</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">Material for lean-operator-ridgelet</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Material for FoML</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Material for Mathlib</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000012">11 Material for Mathlib</h1>
+<p>General lemmas used by the formalization that belong upstream (<span class="ttfamily">ToMathlib/</span>): the Donsker–Varadhan inequality for the Kullback–Leibler divergence, moments of the real Gaussian, the completion of the square behind the Gibbs decomposition, the total variation distance with Pinsker’s inequality, and the standard facts about log-Sobolev inequalities (<span class="ttfamily">ToMathlib/LogSobolev/</span>): the entropy functional and its variational formulas, the Holley–Stroock perturbation, the transport by proper \(C^1\) maps, the tensorization on a Euclidean product, and the KL form (L1) by cut-off approximation. </p>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:donsker-varadhan-llr">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">593</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:donsker-varadhan-llr">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000557"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.integral_le_integral_llr_add_log_integral_exp" class="lean_decl">InformationTheory.integral_le_integral_llr_add_log_integral_exp</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\rho \ll \mu \) be probability measures with \(\log \frac{d\rho }{d\mu } \in L^1(\rho )\), and let \(g \in L^1(\rho )\) with \(e^g \in L^1(\mu )\). Then \(\int g \,  d\rho \le \int \log \frac{d\rho }{d\mu } \,  d\rho + \log \int e^g \,  d\mu \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000557">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1: the tilted measure ‘μ.tilted g‘ is a probability measure and ‘ρ ≪ μ.tilted g‘. </p>
+<p>Step 2: Gibbs’ inequality ‘0 ≤ ∫ llr ρ (μ.tilted g) dρ‘ for the two probability measures. </p>
+<p>Step 3: ‘∫ llr ρ (μ.tilted g) dρ = ∫ llr ρ μ dρ - ∫ g dρ + log ∫ e^g dμ‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:donsker-varadhan">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">594</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:donsker-varadhan">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000558"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.integral_le_toReal_klDiv_add_log_integral_exp" class="lean_decl">InformationTheory.integral_le_toReal_klDiv_add_log_integral_exp</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\rho , \mu \) be probability measures with \(\mathrm{KL}(\rho \|  \mu ) {\lt} \infty \), and let \(g \in L^1(\rho )\) with \(\int e^{g} \,  d\mu {\lt} \infty \). Then \(\int g \,  d\rho \le \mathrm{KL}(\rho \|  \mu ) + \log \int e^{g} \,  d\mu \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000558">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: finiteness of the divergence gives ‘ρ ≪ μ‘ and integrability of ‘llr ρ μ‘. </p>
+<p>Step 2: ‘KL(ρ ‖ μ) = ∫ llr ρ μ dρ‘ for probability measures, and apply the llr version. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:donsker-varadhan-lintegral">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">595</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:donsker-varadhan-lintegral">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000559"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.integral_le_toReal_klDiv_add_log_toReal_lintegral_exp" class="lean_decl">InformationTheory.integral_le_toReal_klDiv_add_log_toReal_lintegral_exp</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\rho , \mu \) be probability measures with \(\mathrm{KL}(\rho \|  \mu ) {\lt} \infty \), and let \(g \ge 0\) be measurable with \(\int e^{g} \,  d\mu {\lt} \infty \) (Lebesgue integral). Then \(\int g \,  d\rho \le \mathrm{KL}(\rho \|  \mu ) + \log \int e^{g} \,  d\mu \), where the left-hand side is the Bochner integral (equal to \(0\) if \(g \notin L^1(\rho )\)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000559">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: ‘e^g ∈ L¹(μ)‘, since ‘e^g‘ is measurable with finite Lebesgue integral. </p>
+<p>Step 2: the Bochner integral of ‘e^g‘ is the Lebesgue integral. </p>
+<p>Step 3: if ‘g ∈ L¹(ρ)‘, apply the Donsker–Varadhan inequality. </p>
+<p>Step 4: otherwise the left-hand side is ‘0‘, and ‘∫ e^g dμ ≥ ∫ 1 dμ = 1‘ gives ‘log ∫ e^g dμ ≥ 0‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:donsker-varadhan-bounded">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">596</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:donsker-varadhan-bounded">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000560"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.integral_le_toReal_klDiv_add_log_integral_exp_of_bound" class="lean_decl">InformationTheory.integral_le_toReal_klDiv_add_log_integral_exp_of_bound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\rho , \mu \) be probability measures with \(\mathrm{KL}(\rho \|  \mu ) {\lt} \infty \), and let \(g\) be measurable with \(|g| \le C\). Then \(\int g \,  d\rho \le \mathrm{KL}(\rho \|  \mu ) + \log \int e^{g} \,  d\mu \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000560">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: ‘g ∈ L¹(ρ)‘ and ‘e^g ∈ L¹(μ)‘ (bounded by ‘C‘ and ‘e^C‘). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:donsker-varadhan-lintegral-le">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">597</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:donsker-varadhan-lintegral-le">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000561"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.lintegral_ofReal_le_of_klDiv_ne_top" class="lean_decl">InformationTheory.lintegral_ofReal_le_of_klDiv_ne_top</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\rho ,\mu \) be probability measures with \(\operatorname {KL}(\rho \| \mu ){\lt}\infty \) and let \(g\ge 0\) be measurable with \(\int e^g\, \mathrm d\mu {\lt}\infty \). Then \(\int g\, \mathrm d\rho \le \operatorname {KL}(\rho \| \mu )+\log \int e^g\, \mathrm d\mu \) in \([0,\infty ]\), where the left-hand side is the Lebesgue integral of \(g\); in particular \(g\in L^1(\rho )\). The proof applies the bounded Donsker–Varadhan inequality to \(g\wedge n\) and lets \(n\to \infty \) by monotone convergence. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000561">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: the truncations ‘gₙ = min g n‘ are bounded by ‘n‘, so the bounded Donsker–Varadhan inequality gives ‘∫ gₙ dρ ≤ KL + log ∫ e^gₙ dμ ≤ KL + log ∫ e^g dμ‘. </p>
+<p>Step 2: ‘⨆ n, min (g x) n = g x‘, so by monotone convergence ‘∫⁻ g dρ = ⨆ n, ∫⁻ gₙ dρ = ⨆ n, ofReal (∫ gₙ dρ)‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:integrable-of-klDiv-ne-top">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">598</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:integrable-of-klDiv-ne-top">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000562"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.integrable_of_klDiv_ne_top" class="lean_decl">InformationTheory.integrable_of_klDiv_ne_top</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\rho ,\mu \) be probability measures with \(\operatorname {KL}(\rho \| \mu ){\lt}\infty \) and let \(g\ge 0\) be measurable with \(\int e^g\, \mathrm d\mu {\lt}\infty \). Then \(g\in L^1(\rho )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000562">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gaussian-exp-sq-moment-integrable">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">599</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:gaussian-exp-sq-moment-integrable">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000563"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/ProbabilityTheory.integrable_exp_mul_sq_gaussianReal" class="lean_decl">ProbabilityTheory.integrable_exp_mul_sq_gaussianReal</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(v \ge 0\) and \(2 s v {\lt} 1\), \(x \mapsto e^{s x^2}\) is integrable with respect to \(\mathcal{N}(0, v)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000563">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Case ‘v = 0‘: ‘𝒩(0, 0)‘ is the Dirac mass at ‘0‘. </p>
+<p>Case ‘v ≠ 0‘: unfold the density and complete the square in the exponent. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gaussian-exp-sq-moment">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">600</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:gaussian-exp-sq-moment">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000564"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/ProbabilityTheory.integral_exp_mul_sq_gaussianReal" class="lean_decl">ProbabilityTheory.integral_exp_mul_sq_gaussianReal</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(v \ge 0\) and \(2 s v {\lt} 1\), \(\int e^{s x^2} \,  \mathcal{N}(0, v)(dx) = (1 - 2 s v)^{-1/2}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000564">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Case ‘v = 0‘: both sides are ‘1‘. </p>
+<p>Case ‘v ≠ 0‘: unfold the density, complete the square, and use ‘integral_gaussian‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gaussian-abs-moment-zero">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">601</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:gaussian-abs-moment-zero">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000565"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/ProbabilityTheory.integral_abs_gaussianReal_zero" class="lean_decl">ProbabilityTheory.integral_abs_gaussianReal_zero</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(v \ge 0\), \(\int |x| \,  \mathcal{N}(0, v)(dx) = \sqrt{2 v / \pi }\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000565">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1: ‘|x| = max x 0 + max (-x) 0‘, both parts integrable. </p>
+<p>Step 2: by symmetry ‘x ↦ -x‘ of ‘𝒩(0, v)‘, both parts have the same integral ‘√(v / (2π))‘ (‘integral_max_zero_gaussianReal‘). </p>
+<p>Step 3: ‘2 √(v / (2π)) = √(2 v / π)‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gaussian-abs-moment">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">602</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:gaussian-abs-moment">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000566"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/ProbabilityTheory.integral_abs_gaussianReal_le" class="lean_decl">ProbabilityTheory.integral_abs_gaussianReal_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(\mu \in \mathbb {R}\) and \(v \ge 0\), \(\int |x| \,  \mathcal{N}(\mu , v)(dx) \le |\mu | + \sqrt{2 v / \pi }\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000566">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: the centered absolute moment ‘∫ |x - μ| 𝒩(μ, v)(dx) = ∫ |y| 𝒩(0, v)(dy)‘. </p>
+<p>Step 2: ‘|x| ≤ |μ| + |x - μ|‘ and integrate. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gaussian-sq-moment">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">603</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:gaussian-sq-moment">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000567"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/ProbabilityTheory.integral_sq_gaussianReal" class="lean_decl">ProbabilityTheory.integral_sq_gaussianReal</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(\mu \in \mathbb {R}\) and \(v \ge 0\), \(\int x^2 \,  \mathcal{N}(\mu , v)(dx) = \mu ^2 + v\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000567">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>‘Var = ∫ x² - (∫ x)²‘ with ‘Var = v‘ and ‘∫ x = μ‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gaussian-complete-square-integral">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">604</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:gaussian-complete-square-integral">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000568"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/ProbabilityTheory.integral_exp_neg_linear_add_quadratic_div" class="lean_decl">ProbabilityTheory.integral_exp_neg_linear_add_quadratic_div</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(\lambda {\gt} 0\), \(\beta {\gt} 0\) and \(s \in \mathbb {R}\), \(\int _{\mathbb {R}} e^{-(a s + \lambda a^2/2)/\beta } \,  da = \sqrt{2\pi \beta /\lambda } \,  e^{s^2/(2\lambda \beta )}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000568">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1: complete the square and pull out the constant. </p>
+<p>Step 2: translation invariance of Lebesgue measure and ‘integral_gaussian‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gaussian-complete-square">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">605</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:gaussian-complete-square">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000569"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/ProbabilityTheory.withDensity_exp_neg_linear_add_quadratic_div" class="lean_decl">ProbabilityTheory.withDensity_exp_neg_linear_add_quadratic_div</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(\lambda {\gt} 0\), \(\beta {\gt} 0\) and \(s \in \mathbb {R}\), as measures on \(\mathbb {R}\), \(e^{-(a s + \lambda a^2/2)/\beta } \,  da = \sqrt{2\pi \beta /\lambda } \,  e^{s^2/(2\lambda \beta )} \,  \mathcal{N}(-s/\lambda , \beta /\lambda )(da)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000569">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1: the variance ‘β/λ‘ is positive, so ‘𝒩(-s/λ, β/λ)‘ has the Gaussian density. </p>
+<p>Step 2: compare the densities pointwise. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gaussian-tilt-complete-square">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">606</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:gaussian-tilt-complete-square">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000570"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/ProbabilityTheory.gaussianReal_withDensity_exp_neg_mul" class="lean_decl">ProbabilityTheory.gaussianReal_withDensity_exp_neg_mul</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(\lambda ,\beta {\gt}0\) and \(c\in {\mathbb R}\), as measures on \({\mathbb R}\), \(e^{-ac/\beta }\, {\mathcal N}(0,\beta /\lambda )(\, \mathrm da) =e^{c^2/(2\lambda \beta )}\, {\mathcal N}(-c/\lambda ,\beta /\lambda )(\, \mathrm da)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000570">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: the product of the densities is ‘(√(2πβ/λ))⁻¹ e^−(a c + λ a²/2)/β‘. </p>
+<p>Step 2: ‘lem:gaussian-complete-square‘ and the cancellation of the constants. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gaussian-shift-density">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">607</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:gaussian-shift-density">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000571"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/ProbabilityTheory.gaussianReal_withDensity_exp_shift" class="lean_decl">ProbabilityTheory.gaussianReal_withDensity_exp_shift</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(v{\gt}0\) and \(m,m'\in {\mathbb R}\), as measures on \({\mathbb R}\), \({\mathcal N}(m,v)(\, \mathrm da)=\exp \Bigl(\frac{a(m-m')-(m^2-m'{}^2)/2}{v}\Bigr){\mathcal N}(m',v)(\, \mathrm da)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000571">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:tv-distance">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">608</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def:tv-distance">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.tvDist" class="lean_decl">InformationTheory.tvDist</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  The total variation distance of two (finite) measures \(\mu , \nu \) is \(\| \mu - \nu \| _{\mathrm{TV}} := \sup _{A} |\mu (A) - \nu (A)|\), the supremum over measurable sets \(A\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:tv-integral-bound">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">609</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:tv-integral-bound">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000572"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:tv-distance">Definition 608</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.abs_integral_sub_integral_le_tvDist" class="lean_decl">InformationTheory.abs_integral_sub_integral_le_tvDist</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\mu , \nu \) be finite measures and \(g\) a measurable function with \(|g| \le C\). Then \(\left|\int g \,  d\mu - \int g \,  d\nu \right| \le 2 C \,  \| \mu - \nu \| _{\mathrm{TV}}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000572">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1: the Hahn decomposition ‘P‘ of ‘μ - ν‘. </p>
+<p>Step 2: ‘∫ g dμ - ∫ g dν = ∫ g d(μ - ν)|_P - ∫ g d(ν - μ)|_Pᶜ‘. </p>
+<p>Step 3: each of the two integrals is bounded by ‘C ‖μ - ν‖_TV‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:tv-map-le">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">610</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:tv-map-le">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000573"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:tv-distance">Definition 608</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.tvDist_map_le" class="lean_decl">InformationTheory.tvDist_map_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For finite measures \(\mu ,\nu \) and a measurable map \(g\), \(\| g_*\mu -g_*\nu \| _{\mathrm{TV}}\le \| \mu -\nu \| _{\mathrm{TV}}\), since \(g_*\mu (A)-g_*\nu (A) =\mu (g^{-1}A)-\nu (g^{-1}A)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000573">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:signed-tv-norm">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">611</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def:signed-tv-norm">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.signedTV" class="lean_decl">InformationTheory.signedTV</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For a finite signed measure \(\mu \) on \(Z\), \(\| \mu \| _{\mathrm{TV}}:=\tfrac 12|\mu |(Z)\), where \(|\mu |=\mu ^++\mu ^-\) is the total variation measure. For \(\mu =\rho -\rho '\) with \(\rho ,\rho '\) probability measures this is \(\sup _A|\rho (A)-\rho '(A)|\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:signed-tv-le">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">612</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:signed-tv-le">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000574"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:signed-tv-norm">Definition 611</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.signedTV_le" class="lean_decl">InformationTheory.signedTV_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(\mu (A)-\mu (A^c)\le 2C\) for every measurable \(A\) then \(\| \mu \| _{\mathrm{TV}}\le C\): on a Hahn set \(S\) of \(\mu \), \(|\mu |(Z)=\mu (S^c)-\mu (S)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000574">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:total-variation-with-density">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">613</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:total-variation-with-density">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000575"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.totalVariation_withDensityᵥ_real_univ" class="lean_decl">InformationTheory.totalVariation_withDensityᵥ_real_univ</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For a finite measure \(\mu \) and \(\varphi \in L^1(\mu )\) measurable, the total variation of the signed measure \(\varphi \, \mu \) is \(\int |\varphi |\, \mathrm d\mu \) (its Jordan decomposition is \((\varphi ^+\mu ,\varphi ^-\mu )\)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000575">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:rn-deriv-sub-tv">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">614</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:rn-deriv-sub-tv">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000576"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:tv-distance">Definition 608</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.integral_abs_toReal_rnDeriv_sub_le" class="lean_decl">InformationTheory.integral_abs_toReal_rnDeriv_sub_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   With \(w_i=\, \mathrm d\nu _i/\, \mathrm d(\nu _1+\nu _2)\), \(\int |w_1-w_2|\, \mathrm d(\nu _1+\nu _2)\le 2\| \nu _1-\nu _2\| _{\mathrm{TV}}\) (split on \(\{ w_1\ge w_2\} \)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000576">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1: ‘∫ |w₁ − w₂| = ∫_A (w₁ − w₂) + ∫_Aᶜ (w₂ − w₁)‘. </p>
+<p>Step 2: each piece is a difference of masses, bounded by the total variation distance. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:binary-kl-lower-bound">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">615</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:binary-kl-lower-bound">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000577"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.two_mul_sq_sub_le_binaryKL" class="lean_decl">InformationTheory.two_mul_sq_sub_le_binaryKL</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(p \in [0,1]\) and \(q \in (0,1)\), \(p \log \frac{p}{q} + (1-p) \log \frac{1-p}{1-q} \ge 2 (p - q)^2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000577">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1: the difference ‘h p‘ of the two sides, in a form continuous on ‘[0, 1]‘. </p>
+<p>Step 2: ‘h‘ is continuous on ‘[0, 1]‘, differentiable on ‘(0, 1)‘ with derivative ‘h’(p) = log p - log q - log (1 - p) + log (1 - q) - 4 (p - q)‘, which is monotone on ‘(0, 1)‘ and vanishes at ‘q‘. </p>
+<p>Step 3: ‘h‘ is antitone on ‘[0, q]‘ and monotone on ‘[q, 1]‘, hence ‘h p ≥ h q = 0‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:pinsker-set">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">616</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:pinsker-set">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000578"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.abs_measureReal_sub_le_sqrt_klDiv" class="lean_decl">InformationTheory.abs_measureReal_sub_le_sqrt_klDiv</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\rho , \mu \) be probability measures with \(\mathrm{KL}(\rho \|  \mu ) {\lt} \infty \). Then for every measurable set \(A\), \(|\rho (A) - \mu (A)| \le \sqrt{\mathrm{KL}(\rho \|  \mu ) / 2}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000578">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: ‘ρ ≪ μ‘, ‘llr ρ μ‘ is ‘ρ‘-integrable and ‘KL(ρ ‖ μ) = ∫ klFun (dρ/dμ) dμ‘. </p>
+<p>Step 2: Jensen’s inequality on ‘A‘ and on ‘Aᶜ‘ (data processing along the indicator of ‘A‘): ‘∫ klFun (dρ/dμ) dμ ≥ q klFun (p/q) + (1 - q) klFun ((1 - p)/(1 - q))‘. </p>
+<p>Step 3: the edge cases ‘q = 0‘ (then ‘p = 0‘) and ‘q = 1‘ (then ‘p = 1‘) are trivial; otherwise the binary Pinsker inequality applies. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:pinsker">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">617</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:pinsker">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000579"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:tv-distance">Definition 608</a></li>
+          
+          <li><a href="sect0011.html#lem:pinsker-set">Theorem 616</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.tvDist_le_sqrt_klDiv" class="lean_decl">InformationTheory.tvDist_le_sqrt_klDiv</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\rho , \mu \) be probability measures with \(\mathrm{KL}(\rho \|  \mu ) {\lt} \infty \). Then \(\| \rho - \mu \| _{\mathrm{TV}} \le \sqrt{\mathrm{KL}(\rho \|  \mu ) / 2}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000579">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:pinsker-integral">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">618</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:pinsker-integral">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000580"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.abs_integral_sub_integral_le_sqrt_klDiv" class="lean_decl">InformationTheory.abs_integral_sub_integral_le_sqrt_klDiv</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\rho , \mu \) be probability measures with \(\mathrm{KL}(\rho \|  \mu ) {\lt} \infty \) and \(g\) a measurable function with \(|g| \le C\). Then \(\left|\int g \,  d\rho - \int g \,  d\mu \right| \le 2 C \sqrt{\mathrm{KL}(\rho \|  \mu ) / 2}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000580">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:pinsker-both">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">619</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:pinsker-both">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000581"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:tv-distance">Definition 608</a></li>
+          
+          <li><a href="sect0011.html#lem:pinsker">Theorem 617</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.two_mul_tvDist_le_sqrt_add_klDiv" class="lean_decl">InformationTheory.two_mul_tvDist_le_sqrt_add_klDiv</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For probability measures \(\rho ,\rho '\) with \(\operatorname {KL}(\rho \| \rho ')\) and \(\operatorname {KL}(\rho '\| \rho )\) finite, \(\| \rho -\rho '\| _{\mathrm{TV}}^2 \le \frac12\min \{ \operatorname {KL}(\rho \| \rho '),\operatorname {KL}(\rho '\| \rho )\} \), hence \(2\| \rho -\rho '\| _{\mathrm{TV}}\le \sqrt{\operatorname {KL}(\rho \| \rho ')+\operatorname {KL}(\rho '\| \rho )}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000581">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:signed-integral">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">620</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def:signed-integral">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/MeasureTheory.SignedMeasure.integral" class="lean_decl">MeasureTheory.SignedMeasure.integral</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For a finite signed measure \(\gamma =\gamma ^+-\gamma ^-\) (Jordan decomposition) and \(f\) integrable for \(|\gamma |=\gamma ^++\gamma ^-\), \(\int f\, \, \mathrm d\gamma :=\int f\, \, \mathrm d\gamma ^+-\int f\, \, \mathrm d\gamma ^-\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:mass-norm">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">621</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def:mass-norm">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/MeasureTheory.SignedMeasure.massNorm" class="lean_decl">MeasureTheory.SignedMeasure.massNorm</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  The total mass of a finite signed measure is \(\| \gamma \| _{{\mathcal M}}:=|\gamma |(Z)=\gamma ^+(Z)+\gamma ^-(Z)\); it equals \(2\| \gamma \| _{TV}\) for the convention \(\| \gamma \| _{TV}=\sup _A|\gamma (A)|\) when \(\gamma (Z)=0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:signed-integral-sub">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">622</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:signed-integral-sub">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000582"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:signed-integral">Definition 620</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/MeasureTheory.SignedMeasure.integral_eq_of_eq_sub" class="lean_decl">MeasureTheory.SignedMeasure.integral_eq_of_eq_sub</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(\gamma =\mu _1-\mu _2\) with \(\mu _1,\mu _2\) finite measures and \(f\) is integrable for \(\mu _1\) and \(\mu _2\), then \(\int f\, \, \mathrm d\gamma =\int f\, \, \mathrm d\mu _1-\int f\, \, \mathrm d\mu _2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000582">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1: ‘γ⁺ + μ₂ = γ⁻ + μ₁‘ as (finite) measures. </p>
+<p>Step 2: integrate ‘f‘ against both sides and rearrange. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:signed-integral-withDensity">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">623</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:signed-integral-withDensity">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000583"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:signed-integral">Definition 620</a></li>
+          
+          <li><a href="sect0011.html#lem:signed-integral-sub">Theorem 622</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/MeasureTheory.SignedMeasure.integral_withDensityᵥ" class="lean_decl">MeasureTheory.SignedMeasure.integral_withDensityᵥ</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(h\in L^1(\nu )\) and \(g\) measurable with \(gh\in L^1(\nu )\), \(\int g\, \, \mathrm d(h\nu )=\int gh\, \, \mathrm d\nu \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000583">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:signed-ext-bounded-continuous">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">624</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:signed-ext-bounded-continuous">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000584"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:signed-integral">Definition 620</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/MeasureTheory.SignedMeasure.ext_of_forall_integral_eq" class="lean_decl">MeasureTheory.SignedMeasure.ext_of_forall_integral_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   On a metrizable space, two finite signed measures with the same integrals \(\int g\, \, \mathrm d\gamma =\int g\, \, \mathrm d\gamma '\) for every \(g\in C_b\) are equal. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000584">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1: the finite measures ‘γ⁺ + γ’⁻‘ and ‘γ’⁺ + γ⁻‘ have the same integrals of bounded continuous functions, hence are equal. </p>
+<p>Step 2: evaluate on a measurable set. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:kl-set-bound">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">625</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:kl-set-bound">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000585"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.mul_measureReal_le_toReal_klDiv_add_log" class="lean_decl">InformationTheory.mul_measureReal_le_toReal_klDiv_add_log</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\rho ,\mu \) be probability measures with \(\operatorname {KL}(\rho \| \mu ){\lt}\infty \), let \(A\) be measurable and \(t\ge 0\). Then \(t\, \rho (A)\le \operatorname {KL}(\rho \| \mu )+\log \bigl(1+(e^t-1)\mu (A)\bigr)\). (Donsker–Varadhan with \(g=t\, \mathbf1_A\), for which \(\int e^g\, \mathrm d\mu =1+(e^t-1)\mu (A)\).) With \(t=\log (1+1/\mu (A))\) this is \(\rho (A)\le [\operatorname {KL}(\rho \| \mu )+\log 2]/\log (1+1/\mu (A))\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000585">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: the bounded Donsker–Varadhan inequality for ‘g = t 1_A‘, ‘|g| ≤ t‘. </p>
+<p>Step 2: ‘∫ g dρ = t ρ(A)‘ and ‘e^g = 1 + (e^t − 1) 1_A‘, so ‘∫ e^g dμ = 1 + (e^t − 1) μ(A)‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:kl-sublevel-tight">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">626</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:kl-sublevel-tight">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000586"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.isTightMeasureSet_of_klDiv_le" class="lean_decl">InformationTheory.isTightMeasureSet_of_klDiv_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\mu \) be a probability measure on a Hausdorff space such that \(\{ \mu \} \) is tight (e.g. any probability measure on a Polish space), and let \(C\in {\mathbb R}\). Then the sublevel set \(\{ \rho \in {\mathcal P}:\operatorname {KL}(\rho \| \mu )\le C\} \) is tight. Indeed, given \({\varepsilon }{\gt}0\) let \(t:=(\max (C,0)+\log 2)/{\varepsilon }\) and let \(K\) be compact with \(\mu (K^c)\le e^{-t}\); by Lemma&#160;<a href="sect0011.html#lem:kl-set-bound">625</a>, \(t\rho (K^c)\le C+\log (1+(e^t-1)e^{-t})\le C+\log 2\), so \(\rho (K^c)\le {\varepsilon }\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000586">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: the case ‘ε = ∞‘ is trivial; otherwise ‘ε’ = ε.toReal &gt; 0‘. </p>
+<p>Step 2: ‘t = (max C 0 + log 2)/ε’‘ and a compact ‘K‘ with ‘μ(Kᶜ) ≤ e^−t‘. </p>
+<p>Step 3: for ‘ρ‘ in the sublevel set, ‘t ρ(Kᶜ) ≤ C + log 2‘, hence ‘ρ(Kᶜ) ≤ ε’‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:kl-sublevel-tight-polish">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">627</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:kl-sublevel-tight-polish">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000587"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.isTightMeasureSet_of_klDiv_le_of_polishSpace" class="lean_decl">InformationTheory.isTightMeasureSet_of_klDiv_le_of_polishSpace</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\mu \) be a probability measure on a Polish space and \(C\in {\mathbb R}\). Then \(\{ \rho \in {\mathcal P}:\operatorname {KL}(\rho \| \mu )\le C\} \) is tight (Lemma&#160;<a href="sect0011.html#lem:kl-sublevel-tight">626</a>, since \(\{ \mu \} \) is tight on a Polish space). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000587">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:dv-functional">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">628</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def:dv-functional">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.dvGap" class="lean_decl">InformationTheory.dvGap</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For measures \(\rho ,\mu \) and \(g\colon \alpha \to {\mathbb R}\) the <em>Donsker–Varadhan functional</em> is \(\mathrm{DV}_{\rho ,\mu }(g):=\int g\, \mathrm d\rho -\log \int e^g\, \mathrm d\mu \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:dv-le-klDiv">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">629</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:dv-le-klDiv">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000588"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:dv-functional">Definition 628</a></li>
+          
+          <li><a href="sect0011.html#lem:donsker-varadhan-bounded">Theorem 596</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.ofReal_dvGap_le_klDiv" class="lean_decl">InformationTheory.ofReal_dvGap_le_klDiv</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For probability measures \(\rho ,\mu \) and bounded measurable \(g\), \(\mathrm{DV}_{\rho ,\mu }(g)\le \operatorname {KL}(\rho \| \mu )\) in \([0,\infty ]\) (Lemma&#160;<a href="sect0011.html#lem:donsker-varadhan-bounded">596</a>). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000588">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:dv-le-klDiv-continuous">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">630</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:dv-le-klDiv-continuous">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000589"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:dv-functional">Definition 628</a></li>
+          
+          <li><a href="sect0011.html#lem:dv-le-klDiv">Theorem 629</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.ofReal_dvGap_le_klDiv_of_boundedContinuous" class="lean_decl">InformationTheory.ofReal_dvGap_le_klDiv_of_boundedContinuous</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For probability measures \(\rho ,\mu \) on a topological space with its Borel \(\sigma \)-algebra and \(g\in C_b\), \(\mathrm{DV}_{\rho ,\mu }(g)\le \operatorname {KL}(\rho \| \mu )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000589">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:llr-neg-part-integrable">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">631</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:llr-neg-part-integrable">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000590"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.integrable_neg_llr_pos" class="lean_decl">InformationTheory.integrable_neg_llr_pos</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\rho \ll \mu \) be finite measures. Then \((\log \frac{d\rho }{d\mu })^-\) is \(\rho \)-integrable: \(\int (\log \frac{d\rho }{d\mu })^-\, \mathrm d\rho =\int r\, (\log r)^-\, \mathrm d\mu \le \mu (\alpha )\) with \(r=\frac{d\rho }{d\mu }\), since \(r(\log r)^-\le 1-r\le 1\) on \((0,1)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000590">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1: ‘r (−log r)⁺ ≤ 1‘ for ‘r ≥ 0‘, from ‘log (1/r) ≤ 1/r − 1‘. </p>
+<p>Step 2: transfer to ‘μ‘ through the density and bound the integrand by ‘1‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:klDiv-le-of-dv-bounded">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">632</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:klDiv-le-of-dv-bounded">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000591"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:dv-functional">Definition 628</a></li>
+          
+          <li><a href="sect0011.html#lem:llr-neg-part-integrable">Theorem 631</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.klDiv_le_of_forall_measurable_bounded" class="lean_decl">InformationTheory.klDiv_le_of_forall_measurable_bounded</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\rho ,\mu \) be probability measures and \(K\in [0,\infty ]\) with \(\mathrm{DV}_{\rho ,\mu }(g)\le K\) for every bounded measurable \(g\). Then \(\operatorname {KL}(\rho \| \mu )\le K\). Proof: if \(\rho \not\ll \mu \), the functions \(t\mathbf1_A\) with \(\mu (A)=0{\lt}\rho (A)\) give \(\mathrm{DV}=t\rho (A)\to \infty \). Otherwise let \(r=d\rho /d\mu \) and \(g_n:=\min (n,\log \max (r,e^{-n}))\), so that \(|g_n|\le n\) and \(\int e^{g_n}\, \mathrm d\mu \le \int (r+e^{-n})\, \mathrm d\mu =1+e^{-n}\); hence \(\int g_n\, \mathrm d\rho \le K+\log (1+e^{-n})\). Since \(\min (n,(\log r)^+)\le g_n+(\log r)^-\) and \((\log r)^-\in L^1(\rho )\) (Lemma&#160;<a href="sect0011.html#lem:llr-neg-part-integrable">631</a>), monotone convergence gives \((\log r)^+\in L^1(\rho )\), so \(\operatorname {KL}(\rho \| \mu )=\int \log r\, \mathrm d\rho =\lim \int g_n\, \mathrm d\rho \le K\) by dominated convergence. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000591">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 0: the case ‘K = ∞‘ is trivial. </p>
+<p>Step 1: ‘ρ ≪ μ‘; otherwise a ‘μ‘-null set ‘A‘ with ‘ρ(A) &gt; 0‘ and the test functions ‘t 1_A‘, for which ‘DV = t ρ(A)‘, show that ‘K = ∞‘. </p>
+<p>Step 2: the truncations ‘gₙ = min n (log (max r e^−n))‘ of the log-likelihood ratio, with ‘|gₙ| ≤ n‘ and ‘e^gₙ ≤ r + e^−n‘, so that ‘∫ e^gₙ dμ ≤ 1 + e^−n‘. </p>
+<p>Step 3: the bound ‘∫ gₙ dρ ≤ K + log (1 + e^−n)‘. </p>
+<p>Step 4: ‘ρ‘-a.e. ‘r &gt; 0‘, and there ‘gₙ = min n (max (log r) (−n))‘ is the clamped log-likelihood ratio: ‘|gₙ| ≤ |log r|‘, ‘gₙ → log r‘, ‘min n (log r)⁺ ≤ gₙ + (log r)⁻‘. </p>
+<p>Step 5: the negative part of ‘log r‘ is ‘ρ‘-integrable, and the uniform bound of Step 3 gives, by monotone convergence, that the positive part is ‘ρ‘-integrable too. </p>
+<p>Step 6: ‘KL(ρ‖μ) = ∫ log r dρ = lim ∫ gₙ dρ ≤ K‘ by dominated convergence (with the bound ‘|log r|‘), since ‘∫ gₙ dρ ≤ K + log (1 + e^−n) → K‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:dv-bounded-measurable-of-continuous">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">633</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:dv-bounded-measurable-of-continuous">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000592"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:dv-functional">Definition 628</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.ofReal_dvGap_le_of_forall_boundedContinuous" class="lean_decl">InformationTheory.ofReal_dvGap_le_of_forall_boundedContinuous</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\rho ,\mu \) be probability measures on a metrizable space with its Borel \(\sigma \)-algebra, and \(K\in [0,\infty ]\) with \(\mathrm{DV}_{\rho ,\mu }(g)\le K\) for every \(g\in C_b\). Then \(\mathrm{DV}_{\rho ,\mu }(g)\le K\) for every bounded measurable \(g\). Proof: given \(|g|\le C\) and \({\varepsilon }{\gt}0\), choose \(g_1\in C_b\) with \(\int |g-g_1|\, \mathrm d(\rho +\mu )\le {\varepsilon }\) (density of \(C_b\) in \(L^1\) of a finite measure on a metrizable space) and clamp it to \(g_2:=\max (-C,\min (C,g_1))\in C_b\), which still satisfies \(\int |g-g_2|\, \mathrm d(\rho +\mu )\le {\varepsilon }\). Then \(|\int g\, \mathrm d\rho -\int g_2\, \mathrm d\rho |\le {\varepsilon }\) and \(|\int e^g\, \mathrm d\mu -\int e^{g_2}\, \mathrm d\mu |\le e^C{\varepsilon }\), so \(\mathrm{DV}(g)\le \mathrm{DV}(g_2)+{\varepsilon }+\log (\int e^g\, \mathrm d\mu +e^C{\varepsilon })-\log \int e^g\, \mathrm d\mu \), and the error tends to \(0\) as \({\varepsilon }\to 0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000592">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 0: the case ‘K = ∞‘ is trivial; otherwise it suffices to show ‘DV(g) ≤ K + δ‘ for every ‘δ &gt; 0‘. </p>
+<p>Step 1: choose ‘ε &gt; 0‘ with ‘ε + log (I + e^C ε) &lt; log I + δ‘, ‘I = ∫ e^g dμ‘. </p>
+<p>Step 2: a bounded continuous ‘g₁‘ with ‘∫ |g − g₁| d(ρ + μ) ≤ ε‘, clamped to ‘[−C, C]‘ as ‘g₂‘; then ‘∫ |g − g₂| dρ ≤ ε‘ and ‘∫ |g − g₂| dμ ≤ ε‘. </p>
+<p>Step 3: ‘∫ g₂ dρ ≥ ∫ g dρ − ε‘ and ‘∫ e^g₂ dμ ≤ I + e^C ε‘. </p>
+<p>Step 4: combine with ‘DV(g₂) ≤ K‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:klDiv-le-of-dv-continuous-bounded">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">634</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:klDiv-le-of-dv-continuous-bounded">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000593"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:dv-functional">Definition 628</a></li>
+          
+          <li><a href="sect0011.html#lem:klDiv-le-of-dv-bounded">Theorem 632</a></li>
+          
+          <li><a href="sect0011.html#lem:dv-bounded-measurable-of-continuous">Theorem 633</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.klDiv_le_of_forall_boundedContinuous" class="lean_decl">InformationTheory.klDiv_le_of_forall_boundedContinuous</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\rho ,\mu \) be probability measures on a metrizable space with its Borel \(\sigma \)-algebra and \(K\in [0,\infty ]\) with \(\mathrm{DV}_{\rho ,\mu }(g)\le K\) for every \(g\in C_b\). Then \(\operatorname {KL}(\rho \| \mu )\le K\) (Lemmas&#160;<a href="sect0011.html#lem:dv-bounded-measurable-of-continuous">633</a> and&#160;<a href="sect0011.html#lem:klDiv-le-of-dv-bounded">632</a>). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000593">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:donsker-varadhan-sup">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">635</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:donsker-varadhan-sup">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000594"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:dv-functional">Definition 628</a></li>
+          
+          <li><a href="sect0011.html#lem:klDiv-le-of-dv-continuous-bounded">Theorem 634</a></li>
+          
+          <li><a href="sect0011.html#lem:dv-le-klDiv-continuous">Theorem 630</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.klDiv_eq_iSup_boundedContinuous" class="lean_decl">InformationTheory.klDiv_eq_iSup_boundedContinuous</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\rho ,\mu \) be probability measures on a metrizable space with its Borel \(\sigma \)-algebra. Then \(\operatorname {KL}(\rho \| \mu )=\sup _{g\in C_b}\Bigl[\int g\, \mathrm d\rho -\log \int e^g\, \mathrm d\mu \Bigr]\) in \([0,\infty ]\) (the supremum of the nonnegative parts; the inequality \(\ge \) is the Donsker–Varadhan inequality, and \(\le \) is Lemma&#160;<a href="sect0011.html#lem:klDiv-le-of-dv-continuous-bounded">634</a>). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000594">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:kl-lsc">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">636</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:kl-lsc">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000595"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.klDiv_le_liminf_of_tendsto" class="lean_decl">InformationTheory.klDiv_le_liminf_of_tendsto</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\mu \) be a probability measure on a metrizable space with its Borel \(\sigma \)-algebra, and let \(\rho _i\to \rho \) weakly (along a filter) in \({\mathcal P}\). Then \(\operatorname {KL}(\rho \| \mu )\le \liminf _i\operatorname {KL}(\rho _i\| \mu )\). Proof: for \(g\in C_b\), \(\mathrm{DV}_{\rho ,\mu }(g)=\lim _i\mathrm{DV}_{\rho _i,\mu }(g)\le \liminf _i\operatorname {KL}(\rho _i\| \mu )\) by the Donsker–Varadhan inequality and the weak convergence, and the supremum over \(g\) is \(\operatorname {KL}(\rho \| \mu )\) by Lemma&#160;<a href="sect0011.html#lem:donsker-varadhan-sup">635</a>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000595">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> ‘DV_ρᵢ(g) → DV_ρ(g)‘ by weak convergence, and ‘DV_ρᵢ(g) ≤ KL(ρᵢ‖μ)‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:pi-withDensity">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">637</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:pi-withDensity">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000596"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/MeasureTheory.Measure.pi_withDensity_ofReal" class="lean_decl">MeasureTheory.Measure.pi_withDensity_ofReal</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\mu _i\) be \(\sigma \)-finite measures and \(f_i\ge 0\) be \(\mu _i\)-integrable. Then \(\bigotimes _i(f_i\mu _i)=\bigl(\prod _if_i(x_i)\bigr)\bigotimes _i\mu _i\). (Both sides agree on measurable boxes by Fubini.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000596">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:pi-map-perm">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">638</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:pi-map-perm">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000597"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/MeasureTheory.Measure.pi_map_comp_perm" class="lean_decl">MeasureTheory.Measure.pi_map_comp_perm</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For a \(\sigma \)-finite \(\mu \) and a permutation \(\sigma \) of the finite index set, the image of \(\mu ^{\otimes \iota }\) under \(\theta \mapsto \theta \circ \sigma \) is \(\mu ^{\otimes \iota }\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000597">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:map-withDensity-invariant">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">639</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:map-withDensity-invariant">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000598"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/MeasureTheory.Measure.map_withDensity_of_map_eq" class="lean_decl">MeasureTheory.Measure.map_withDensity_of_map_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  If \(T\) is measurable with \(T_*\nu =\nu \) and \(D\circ T=D\) for a measurable \(D\ge 0\), then \(T_*(D\nu )=D\nu \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000598">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:integral-exp-sum-pi">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">640</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:integral-exp-sum-pi">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000599"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/MeasureTheory.integral_exp_mul_sum_pi" class="lean_decl">MeasureTheory.integral_exp_mul_sum_pi</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For a \(\sigma \)-finite \(\rho \), measurable \(Y\) and \(t\in {\mathbb R}\), \(\int e^{t\sum _iY(x_i)}\, \rho ^{\otimes \iota }(\, \mathrm dx)=\bigl(\int e^{tY}\, \mathrm d\rho \bigr)^{|\iota |}\) (Fubini; no integrability is needed, both sides being \(0\) when the right-hand factor is not integrable). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000599">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:exp-le-one-add-add-sq">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">641</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:exp-le-one-add-add-sq">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000600"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/Real.exp_le_one_add_add_sq_mul_exp_abs" class="lean_decl">Real.exp_le_one_add_add_sq_mul_exp_abs</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For all \(x\in {\mathbb R}\), \(e^x\le 1+x+x^2e^{|x|}\). (For \(|x|\le 1\) this is the Taylor bound \(|e^x-1-x|\le x^2\); for \(x\ge 1\), \(e^x\le x^2e^x\); for \(x\le -1\), \(e^x\le 1\le 1+x+x^2\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000600">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:centered-exp-moment">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">642</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:centered-exp-moment">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000601"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/MeasureTheory.integral_exp_mul_le_one_add_sq_mul" class="lean_decl">MeasureTheory.integral_exp_mul_le_one_add_sq_mul</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\rho \in {\mathcal P}(\Omega )\) and \(Y\) be measurable with \({\mathbb E}_\rho Y=0\) and \(K:={\mathbb E}_\rho [Y^2e^{|Y|}]{\lt}\infty \). Then for \(|u|\le 1\), \({\mathbb E}_\rho e^{uY}\le 1+Ku^2\), hence \(\log {\mathbb E}_\rho e^{uY}\le Ku^2\). (Integrate \(e^{uY}\le 1+uY+u^2Y^2e^{|Y|}\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000601">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> ‘|Y| ≤ 1 + Y² ≤ 1 + Y² e^|Y|‘, so ‘Y ∈ L¹(ρ)‘. </p>
+<p>The pointwise bound ‘e^uY ≤ 1 + uY + u² Y² e^|Y|‘ for ‘|u| ≤ 1‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:klDiv-map-equiv">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">643</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:klDiv-map-equiv">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000602"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.klDiv_map_measurableEquiv" class="lean_decl">InformationTheory.klDiv_map_measurableEquiv</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(\sigma \)-finite \(\mu ,\nu \) and a measurable isomorphism \(e\), \(\operatorname {KL}(e_*\mu \| e_*\nu )=\operatorname {KL}(\mu \| \nu )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000602">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:klDiv-fst-le">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">644</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:klDiv-fst-le">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000603"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.klDiv_fst_le_klDiv_prod" class="lean_decl">InformationTheory.klDiv_fst_le_klDiv_prod</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\rho \) be a finite measure on \(\alpha \times \Omega \) with \(\Omega \) standard Borel, \(\nu _1\) finite and \(\nu _2\) a probability measure. Then \(\operatorname {KL}(\rho ^{(1)}\| \nu _1)\le \operatorname {KL}(\rho \| \nu _1\otimes \nu _2)\), where \(\rho ^{(1)}\) is the first marginal. (Chain rule: \(\operatorname {KL}(\rho \| \nu _1\otimes \nu _2)=\operatorname {KL}(\rho ^{(1)}\| \nu _1) +\operatorname {KL}(\rho \| \rho ^{(1)}\otimes \nu _2)\) with \(\rho =\rho ^{(1)}\otimes _{\mathrm m}\kappa \) its disintegration.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000603">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:klDiv-snd-le">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">645</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:klDiv-snd-le">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000604"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.klDiv_snd_le_klDiv_prod" class="lean_decl">InformationTheory.klDiv_snd_le_klDiv_prod</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Under the hypotheses of Lemma&#160;<a href="sect0011.html#lem:klDiv-fst-le">644</a> with the roles of the factors exchanged (\(\alpha \) standard Borel, \(\nu _1\) a probability measure), \(\operatorname {KL}(\rho ^{(2)}\| \nu _2)\le \operatorname {KL}(\rho \| \nu _1\otimes \nu _2)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000604">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:klDiv-superadditive">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">646</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:klDiv-superadditive">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000605"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.sum_klDiv_map_eval_le_klDiv_pi" class="lean_decl">InformationTheory.sum_klDiv_map_eval_le_klDiv_pi</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\Omega \) be standard Borel, \(\nu \in {\mathcal P}(\Omega )\) and \(\mu \in {\mathcal P}(\Omega ^n)\) with marginals \(\mu ^{(i)}\). Then \(\sum _{i=1}^n\operatorname {KL}(\mu ^{(i)}\| \nu )\le \operatorname {KL}(\mu \| \nu ^{\otimes n})\). (Induction on \(n\) with the chain rule and Lemmas&#160;<a href="sect0011.html#lem:klDiv-fst-le">644</a>, <a href="sect0011.html#lem:klDiv-snd-le">645</a>.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000605">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:pdim-affine">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">647</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:pdim-affine">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000606"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/not_pseudoShatters_affine" class="lean_decl">not_pseudoShatters_affine</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(E\) be a real inner product space of dimension \(d\) and let \(n\ge d+2\). For all points \((x_i,s_i)\in E\times {\mathbb R}\), \(i=1,\dots ,n\), there is a pattern \(T\subseteq [n]\) such that no \((w,b)\in E\times {\mathbb R}\) satisfies \(s_i\le \langle w,x_i\rangle -b\iff i\in T\) for all \(i\). In other words, the affine class \(\{ x\mapsto \langle w,x\rangle -b\} \) has pseudo-dimension at most \(d+1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000606">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The \(n{\gt}d+1\) vectors \((x_i,1)\in E\times {\mathbb R}\) are linearly dependent: there is \(c\ne 0\) with \(\sum _ic_ix_i=0\) and \(\sum _ic_i=0\), hence \(\sum _ic_i(\langle w,x_i\rangle -b-s_i)=-\kappa \) with \(\kappa :=\sum _ic_is_i\) for all \((w,b)\). Replacing \(c\) by \(-c\) we may assume \(\kappa \ge 0\). Since \(c\ne 0\) sums to zero, some \(c_{i_0}\) is negative. If \((w,b)\) realized the pattern \(T=\{ i:c_i\ge 0\} \), every term \(c_i(\langle w,x_i\rangle -b-s_i)\) would be nonnegative and the term \(i_0\) positive, so the sum would be positive, contradicting \(-\kappa \le 0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:vc-halfspace">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">648</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:vc-halfspace">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000607"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/exists_not_halfspace_pattern" class="lean_decl">exists_not_halfspace_pattern</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(E\) be a real inner product space of dimension \(d\) and let \(S\subset E\) have \(d+2\) points. There is \(T\subseteq S\) such that for no \((w,c)\in E\times {\mathbb R}\) one has \(\{ v\in S:\langle w,v\rangle +c{\gt}0\} =T\). Hence the VC dimension of the class of affine halfspaces of \(E\) is at most \(d+1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000607">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Enumerate \(S=\{ x_1,\dots ,x_{d+2}\} \). A halfspace pattern \(\langle w,x_i\rangle +c{\gt}0\iff i\in T\) is the complementary affine pattern \(0\le \langle -w,x_i\rangle -c\iff i\notin T\), so shattering \(S\) by halfspaces would pseudo-shatter the points \((x_i,0)\) by the affine class, contradicting Lemma&#160;<a href="sect0011.html#lem:pdim-affine">647</a>. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lsi-ent">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">649</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def:lsi-ent">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.ent" class="lean_decl">LeanTends2Ridgelet.LogSobolev.ent</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For a measure \(\mu \) and \(f\ge 0\) with \(f,\  f\log f\in L^1(\mu )\), </p>
+<div class="displaymath" id="a0000000608">
+  \[  \operatorname {Ent}_\mu (f):=\int f\log f\, \mathrm d\mu -\Bigl(\int f\, \mathrm d\mu \Bigr)\log \Bigl(\int f\, \mathrm d\mu \Bigr)  \]
+</div>
+<p> (with \(0\log 0=0\)). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-ent-iff">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">650</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-ent-iff">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000609"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:lsi">Definition 115</a></li>
+          
+          <li><a href="sect0011.html#def:lsi-ent">Definition 649</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.satisfiesLSI_iff" class="lean_decl">LeanTends2Ridgelet.LogSobolev.satisfiesLSI_iff</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(\mu \) satisfies \(\mathrm{LSI}(\alpha )\) if and only if \(\operatorname {Ent}_\mu (g^2)\le \frac2\alpha \int |\nabla g|^2\, \mathrm d\mu \) for all \(g\in C^1_c\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000609">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-young">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">651</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-young">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000610"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.mul_le_mul_log_sub_add_exp" class="lean_decl">LeanTends2Ridgelet.LogSobolev.mul_le_mul_log_sub_add_exp</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(u\ge 0\) and \(v\in {\mathbb R}\), \(uv\le u\log u-u+e^v\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000610">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-phi-nonneg">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">652</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-phi-nonneg">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000611"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.phi_nonneg" class="lean_decl">LeanTends2Ridgelet.LogSobolev.phi_nonneg</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(u\ge 0\) and \(t{\gt}0\), \(u\log u-u\log t-u+t\ge 0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000611">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-mul-log-bound">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">653</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-mul-log-bound">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000612"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.abs_mul_log_le_of_le" class="lean_decl">LeanTends2Ridgelet.LogSobolev.abs_mul_log_le_of_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(0\le u\le v\), \(|u\log u|\le 1+|v\log v|\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000612">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-ent-le-inf">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">654</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-ent-le-inf">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000613"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:lsi-ent">Definition 649</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-phi-nonneg">Theorem 652</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.ent_le_of_pos" class="lean_decl">LeanTends2Ridgelet.LogSobolev.ent_le_of_pos</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(f\ge 0\) and every \(t{\gt}0\), \(\operatorname {Ent}_\mu (f)\le \int f\log f\, \mathrm d\mu -\bigl(\int f\, \mathrm d\mu \bigr)\log t-\int f\, \mathrm d\mu +t\); for a probability measure this is \(\operatorname {Ent}_\mu (f)\le \int \bigl(f\log \tfrac ft-f+t\bigr)\, \mathrm d\mu \), with equality for \(t=\int f\, \mathrm d\mu \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000613">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-ent-ge-sup">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">655</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-ent-ge-sup">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000614"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:lsi-ent">Definition 649</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-young">Theorem 651</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.integral_mul_le_ent" class="lean_decl">LeanTends2Ridgelet.LogSobolev.integral_mul_le_ent</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For a probability measure \(\mu \), \(f\ge 0\) and \(h\) with \(f,\  f\log f,\  fh,\  e^h \in L^1(\mu )\), \(\int fh\, \mathrm d\mu \le \operatorname {Ent}_\mu (f)+\bigl(\int f\, \mathrm d\mu \bigr)\bigl(\int e^h\, \mathrm d\mu -1\bigr)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000614">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: if ‘∫ f dμ = 0‘ then ‘f = 0‘ a.e. and both sides vanish. </p>
+<p>Step 2: Young’s inequality with ‘v = h + log ∫ f dμ‘, integrated. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-ent-nonneg">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">656</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-ent-nonneg">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000615"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:lsi-ent">Definition 649</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-ent-ge-sup">Theorem 655</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.ent_nonneg" class="lean_decl">LeanTends2Ridgelet.LogSobolev.ent_nonneg</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For a probability measure \(\mu \) and \(f\ge 0\) with \(f,\  f\log f\in L^1(\mu )\), \(\operatorname {Ent}_\mu (f)\ge 0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000615">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-ent-comparison">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">657</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-ent-comparison">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000616"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:lsi-ent">Definition 649</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-phi-nonneg">Theorem 652</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-ent-le-inf">Theorem 654</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.ent_le_mul_ent" class="lean_decl">LeanTends2Ridgelet.LogSobolev.ent_le_mul_ent</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\mu ,\nu \) be probability measures with \(\, \mathrm d\nu =h\, \mathrm d\mu \), \(0\le h\le K\). Then \(\operatorname {Ent}_\nu (f)\le K\, \operatorname {Ent}_\mu (f)\) for every \(f\ge 0\) with \(f,\  f\log f\in L^1(\mu )\cap L^1(\nu )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000616">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> With \(t=\int f\, \mathrm d\mu {\gt}0\) and \(\varphi _t(u)=u\log u-u\log t-u+t\ge 0\), \(\operatorname {Ent}_\nu (f)\le \int \varphi _t(f)\, \mathrm d\nu =\int h\, \varphi _t(f)\, \mathrm d\mu \le K\int \varphi _t(f)\, \mathrm d\mu =K\, \operatorname {Ent}_\mu (f)\). If \(\int f\, \mathrm d\mu =0\) both entropies vanish. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-dirichlet-comparison">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">658</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-dirichlet-comparison">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000617"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.integral_le_mul_integral" class="lean_decl">LeanTends2Ridgelet.LogSobolev.integral_le_mul_integral</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\, \mathrm d\nu =h\, \mathrm d\mu \) with \(0{\lt}c\le h\le K\). Then \(\int \psi \, \mathrm d\mu \le c^{-1}\int \psi \, \mathrm d\nu \) for every integrable \(\psi \ge 0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000617">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-holley-stroock">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">659</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-holley-stroock">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000618"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0002.html#def:lsi">Definition 115</a></li>
+          
+          <li><a href="sect0011.html#def:lsi-ent">Definition 649</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-ent-comparison">Theorem 657</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-dirichlet-comparison">Theorem 658</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.satisfiesLSI_gibbs_of_bounded" class="lean_decl">LeanTends2Ridgelet.LogSobolev.satisfiesLSI_gibbs_of_bounded</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>(F3, Holley–Stroock.)</em> If \(\mu \) satisfies \(\mathrm{LSI}(\alpha )\), \(\psi \) is measurable with \(m\le \psi \le M\) and \(\nu :=Z^{-1}e^{-\psi }\mu \), then \(\nu \) satisfies \(\mathrm{LSI}(\alpha e^{-(M-m)})\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000618">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The density \(h=e^{-\psi }/Z\) of \(\nu \) satisfies \(e^{-M}/Z\le h\le e^{-m}/Z\). By Lemma&#160;<a href="sect0011.html#lem:lsi-ent-comparison">657</a>, \(\operatorname {Ent}_\nu (g^2)\le \frac{e^{-m}}Z\operatorname {Ent}_\mu (g^2) \le \frac{e^{-m}}Z\frac2\alpha \int |\nabla g|^2\, \mathrm d\mu \), and by Lemma&#160;<a href="sect0011.html#lem:lsi-dirichlet-comparison">658</a>, \(\int |\nabla g|^2\, \mathrm d\mu \le Ze^{M}\int |\nabla g|^2 \, \mathrm d\nu \); the normalization cancels and the constants multiply to \(e^{M-m}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-gradient-comp">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">660</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-gradient-comp">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000619"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.norm_gradient_comp_le" class="lean_decl">LeanTends2Ridgelet.LogSobolev.norm_gradient_comp_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  If \(g\) and \(T\) are differentiable and \(\| DT(x)\| \le L\) for all \(x\), then \(|\nabla (g\circ T)(x)|\le L\, |\nabla g(T(x))|\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000619">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-transport-contdiff">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">661</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-transport-contdiff">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000620"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:lsi">Definition 115</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-gradient-comp">Theorem 660</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.SatisfiesLSI.map_contDiff" class="lean_decl">LeanTends2Ridgelet.LogSobolev.SatisfiesLSI.map_contDiff</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>(F4, transport.)</em> If \(\mu \) satisfies \(\mathrm{LSI}(\alpha )\) and \(T\) is a proper \(C^1\) map with \(\| DT\| \le L\), then \(T_\# \mu \) satisfies \(\mathrm{LSI}(\alpha /L^2)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000620">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> For \(g\in C^1_c\) on the target, \(g\circ T\in C^1_c\) and \(|\nabla (g\circ T)|\le L\, |\nabla g|\circ T\) (Lemma&#160;<a href="sect0011.html#lem:lsi-gradient-comp">660</a>), so \(\operatorname {Ent}_{T_\# \mu }(g^2)=\operatorname {Ent}_\mu ((g\circ T)^2)\le \frac2\alpha \int |\nabla (g\circ T)|^2\, \mathrm d\mu \le \frac{2L^2}\alpha \int |\nabla g|^2\, \mathrm dT_\# \mu \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-transport-lipschitz-contdiff">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">662</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-transport-lipschitz-contdiff">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000621"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:lsi">Definition 115</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-transport-contdiff">Theorem 661</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.SatisfiesLSI.map_lipschitz_contDiff" class="lean_decl">LeanTends2Ridgelet.LogSobolev.SatisfiesLSI.map_lipschitz_contDiff</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>(F4, transport.)</em> If \(\mu \) satisfies \(\mathrm{LSI}(\alpha )\) and \(T\) is a proper \(C^1\) map which is Lipschitz with constant \(L\), then \(T_\# \mu \) satisfies \(\mathrm{LSI}(\alpha /L^2)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000621">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-ent-subadditive">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">663</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-ent-subadditive">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000622"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:lsi-ent">Definition 649</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-ent-nonneg">Theorem 656</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-ent-ge-sup">Theorem 655</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-mul-log-bound">Theorem 653</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.ent_prod_le" class="lean_decl">LeanTends2Ridgelet.LogSobolev.ent_prod_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For probability measures \(\mu ,\nu \) and a bounded measurable \(f\ge 0\) on \(X\times Y\), </p>
+<div class="displaymath" id="a0000000623">
+  \[  \operatorname {Ent}_{\mu \otimes \nu }(f)\le \int \operatorname {Ent}_\mu (f(\cdot ,y))\, \mathrm d\nu (y)+\int \operatorname {Ent}_\nu (f(x,\cdot ))\, \mathrm d\mu (x).  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000622">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> With \(F(y)=\int f(x,y)\, \mathrm d\mu (x)\) and \(a=\int f\, \mathrm d\mu \otimes \nu \), Fubini gives \(\operatorname {Ent}_{\mu \otimes \nu }(f)=\int \operatorname {Ent}_\mu (f(\cdot ,y))\, \mathrm d\nu (y)+\operatorname {Ent}_\nu (F)\). For \(M{\gt}0\) let \(h=\log \max \{ F/a,e^{-M}\} \), so that \(\int e^h\, \mathrm d\nu \le 1+e^{-M}\) and \(\operatorname {Ent}_\nu (F)\le \int Fh\, \mathrm d\nu =\int \! \! \int f(x,y)h(y)\, \mathrm d\nu (y)\, \mathrm d\mu (x)\). By the variational inequality \(\int f(x,\cdot )h\, \mathrm d\nu \le \operatorname {Ent}_\nu (f(x,\cdot ))+e^{-M}\int f(x,\cdot )\, \mathrm d\nu \) (Lemma&#160;<a href="sect0011.html#lem:lsi-ent-ge-sup">655</a>), hence \(\operatorname {Ent}_\nu (F)\le \int \operatorname {Ent}_\nu (f(x,\cdot ))\, \mathrm d\mu (x) +ae^{-M}\); let \(M\to \infty \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-gradient-split">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">664</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-gradient-split">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000624"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.norm_gradient_sq_eq_add" class="lean_decl">LeanTends2Ridgelet.LogSobolev.norm_gradient_sq_eq_add</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For a differentiable \(g\) on the Euclidean product \(E_1\times E_2\), \(|\nabla g(x,y)|^2=|\nabla _xg(\cdot ,y)(x)|^2+|\nabla _yg(x,\cdot )(y)|^2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000624">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-tensorization-euclidean">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">665</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-tensorization-euclidean">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000625"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:lsi">Definition 115</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-ent-nonneg">Theorem 656</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-ent-subadditive">Theorem 663</a></li>
+          
+          <li><a href="sect0011.html#def:lsi-ent">Definition 649</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-mul-log-bound">Theorem 653</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.satisfiesLSI_map_toLp_prod" class="lean_decl">LeanTends2Ridgelet.LogSobolev.satisfiesLSI_map_toLp_prod</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>(F2, tensorization.)</em> If \(\mu _1\) satisfies \(\mathrm{LSI}(\alpha _1)\) on \(E_1\) and \(\mu _2\) satisfies \(\mathrm{LSI}(\alpha _2)\) on \(E_2\), then \(\mu _1\otimes \mu _2\) satisfies \(\mathrm{LSI}(\min \{ \alpha _1,\alpha _2\} )\) on the Euclidean product \(E_1\times E_2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000625">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> For \(g\in C^1_c(E_1\times E_2)\), Lemma&#160;<a href="sect0011.html#lem:lsi-ent-subadditive">663</a> with \(f=g^2\), the LSI of \(\mu _1\) and \(\mu _2\) applied to the slices \(g(\cdot ,y)\), \(g(x,\cdot )\), Fubini and Lemma&#160;<a href="sect0011.html#lem:lsi-gradient-split">664</a> give \(\operatorname {Ent}_{\mu _1\otimes \mu _2}(g^2)\le \frac2{\alpha _1}\int |\nabla _xg|^2+\frac2{\alpha _2}\int |\nabla _yg|^2\le \frac2{\min \{ \alpha _1,\alpha _2\} }\int |\nabla g|^2\, \mathrm d\mu _1\otimes \mu _2\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-tensorization-param">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">666</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-tensorization-param">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000626"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:lsi">Definition 115</a></li>
+          
+          <li><a href="sect0002.html#def:to-euclidean">Definition 120</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-tensorization-euclidean">Theorem 665</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.satisfiesLSI_prod" class="lean_decl">LeanTends2Ridgelet.LogSobolev.satisfiesLSI_prod</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>(F2, tensorization.)</em> If \(\mu _1\) satisfies \(\mathrm{LSI}(\alpha _1)\) and \(\mu _2\) satisfies \(\mathrm{LSI}(\alpha _2)\), then \(\mu _1\otimes \mu _2\) satisfies \(\mathrm{LSI}(\min \{ \alpha _1,\alpha _2\} )\) on \(\Theta ={\mathbb R}\times Z\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000626">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lsi-cutoff">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">667</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def:lsi-cutoff">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.cutoff" class="lean_decl">LeanTends2Ridgelet.LogSobolev.cutoff</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For \(R{\gt}0\) let \(\chi _R(x):=\phi (2-|x|^2/R^2)\), where \(\phi \in C^\infty ({\mathbb R})\) is nondecreasing with \(\phi =0\) on \((-\infty ,0]\) and \(\phi =1\) on \([1,\infty )\). Then \(0\le \chi _R\le 1\), \(\chi _R=1\) on \(\{ |x|\le R\} \), \(\chi _R=0\) on \(\{ |x|\ge \sqrt2R\} \) and \(|\nabla \chi _R|\le C/R\) with \(C=4\sup |\phi '|\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-cutoff-gradient">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">668</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-cutoff-gradient">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000627"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:lsi-cutoff">Definition 667</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.exists_norm_fderiv_cutoff_le" class="lean_decl">LeanTends2Ridgelet.LogSobolev.exists_norm_fderiv_cutoff_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   There is \(C\ge 0\) such that \(|\nabla \chi _R(x)|\le C/R\) for all \(R{\gt}0\) and \(x\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000627">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>\(\nabla \chi _R(x)=-\phi '(2-|x|^2/R^2)\, 2x/R^2\) vanishes for \(|x|{\gt}2R\) (where the argument of \(\phi '\) is negative) and is bounded by \(\sup |\phi '|\cdot 4R/R^2\) otherwise. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-kl-form-density">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">669</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-kl-form-density">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000628"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:lsi">Definition 115</a></li>
+          
+          <li><a href="sect0011.html#def:lsi-cutoff">Definition 667</a></li>
+          
+          <li><a href="sect0011.html#def:lsi-ent">Definition 649</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-mul-log-bound">Theorem 653</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-cutoff-gradient">Theorem 668</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.toReal_klDiv_withDensity_le" class="lean_decl">LeanTends2Ridgelet.LogSobolev.toReal_klDiv_withDensity_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\mu \) satisfy \(\mathrm{LSI}(\alpha )\) on a finite-dimensional space, and let \(\rho =p\, \mu \) be a probability measure with \(p{\gt}0\) of class \(C^1\), \(\nabla \log p\in L^2(\rho )\) and \(\operatorname {KL}(\rho \| \mu ){\lt}\infty \). Then \(\operatorname {KL}(\rho \| \mu )\le \frac1{2\alpha }\int |\nabla \log p|^2\, \mathrm d\rho \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000628">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Apply the LSI to \(g_n=\chi _n\sqrt p\) with the cutoffs \(\chi _n=\chi _{n+1}\) of Definition&#160;<a href="sect0011.html#def:lsi-cutoff">667</a>. By dominated convergence (\(|u\log u|\le 1+|p\log p|\) for \(0\le u\le p\), and \(p\log p\in L^1(\mu )\) since \(\operatorname {KL}(\rho \| \mu ){\lt}\infty \)), \(\operatorname {Ent}_\mu (g_n^2)\to \int p\log p\, \mathrm d\mu =\operatorname {KL}(\rho \| \mu )\). Since \(\nabla g_n=\chi _n\nabla \sqrt p+\sqrt p\, \nabla \chi _n\) and \(|\nabla \chi _n|\le C/(n+1)\) (Lemma&#160;<a href="sect0011.html#lem:lsi-cutoff-gradient">668</a>), \(|\nabla g_n|^2\le |\nabla \sqrt p|^2+\frac C{n+1}(p+|\nabla \sqrt p|^2)+\frac{C^2}{(n+1)^2}p\), whose integral tends to \(\int |\nabla \sqrt p|^2\, \mathrm d\mu =\frac14\int |\nabla \log p|^2\, \mathrm d\rho \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lsi-kl-form-proof">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">670</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:lsi-kl-form-proof">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000629"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:lsi-kl-form">Definition 118</a></li>
+          
+          <li><a href="sect0002.html#def:lsi">Definition 115</a></li>
+          
+          <li><a href="sect0002.html#def:relative-fisher">Definition 117</a></li>
+          
+          <li><a href="sect0011.html#lem:lsi-kl-form-density">Theorem 669</a></li>
+          
+          <li><a href="sect0002.html#def:smooth-density">Definition 116</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.LogSobolev.SatisfiesLSI.satisfiesLSIKL" class="lean_decl">LeanTends2Ridgelet.LogSobolev.SatisfiesLSI.satisfiesLSIKL</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <em>(L1.)</em> If \(\mu \) satisfies \(\mathrm{LSI}(\alpha )\) on a finite-dimensional space and \(\rho \ll \mu \) is a probability measure with a smooth density and \(\operatorname {KL}(\rho \| \mu ){\lt}\infty \), then \(\operatorname {KL}(\rho \| \mu )\le \frac1{2\alpha }I(\rho |\mu )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000629">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Lemma&#160;<a href="sect0011.html#lem:lsi-kl-form-density">669</a> applied to the density defining \(I(\rho |\mu )\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:klDiv-mixture">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">671</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:klDiv-mixture">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000630"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.toReal_klDiv_mixture_le" class="lean_decl">InformationTheory.toReal_klDiv_mixture_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\rho ,\rho ',\mu \) be probability measures with \(\operatorname {KL}(\rho \| \mu ){\lt}\infty \) and \(\operatorname {KL}(\rho '\| \mu ){\lt}\infty \), and let \({\varepsilon }\in [0,1]\). Then \(\operatorname {KL}((1-{\varepsilon })\rho +{\varepsilon }\rho '\| \mu )\le (1-{\varepsilon })\operatorname {KL}(\rho \| \mu )+{\varepsilon }\operatorname {KL}(\rho '\| \mu ){\lt}\infty \). (Proof: \(\frac{\, \mathrm d\rho _{\varepsilon }}{\, \mathrm d\mu }=(1-{\varepsilon })\frac{\, \mathrm d\rho }{\, \mathrm d\mu }+{\varepsilon }\frac{\, \mathrm d\rho '}{\, \mathrm d\mu }\) and \(\operatorname {KL}(\rho \| \mu )=\int \phi (\frac{\, \mathrm d\rho }{\, \mathrm d\mu })\, \mathrm d\mu \) with \(\phi (x)=x\log x+1-x\) convex.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000630">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1: the density of the mixture is the mixture of the densities. </p>
+<p>Step 2: pointwise convexity of ‘klFun‘. </p>
+<p>Step 3: integrability of both sides. </p>
+<p>Step 4: integrate. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:kl-le-chi-sq">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">672</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:kl-le-chi-sq">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000631"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/InformationTheory.toReal_klDiv_le_integral_sq" class="lean_decl">InformationTheory.toReal_klDiv_le_integral_sq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(\nu =w\, \nu _0\) with \(w{\gt}0\), \(\operatorname {KL}(\nu \| \nu _0)=\int (w\log w+1-w)\, \mathrm d\nu _0\le \int (w-1)^2\, \mathrm d\nu _0=\chi ^2(\nu \| \nu _0)\), since \(\log w\le w-1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000631">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gaussian-tail">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">673</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:gaussian-tail">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000632"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/ProbabilityTheory.gaussianReal_zero_abs_gt_le" class="lean_decl">ProbabilityTheory.gaussianReal_zero_abs_gt_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(v{\gt}0\) and \(t\ge 0\), \({\mathcal N}(0,v)(\{ |x|{\gt}t\} )=2\bar\Phi (t/\sqrt v) \le e^{-t^2/(2v)}\). (For \(x\ge t\ge 0\), \(x^2\ge t^2+(x-t)^2\), so \(\phi _v(x)\le e^{-t^2/(2v)}\phi _v(x-t)\); integrate over \(x{\gt}t\) and use \({\mathcal N}(0,v)(0,\infty )\le \tfrac 12\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000632">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gaussian-partial-moment">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">674</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:gaussian-partial-moment">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000633"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/ProbabilityTheory.setIntegral_id_Ioi_gaussianReal_zero" class="lean_decl">ProbabilityTheory.setIntegral_id_Ioi_gaussianReal_zero</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(v{\gt}0\) and \(t\ge 0\), \(\int _t^\infty x\, {\mathcal N}(0,v)(\, \mathrm dx)=\sqrt{v/(2\pi )}\, e^{-t^2/(2v)}=v\, \phi _v(t)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000633">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gaussian-truncated-moment">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">675</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:gaussian-truncated-moment">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000634"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/ProbabilityTheory.integral_abs_indicator_gaussianReal_le" class="lean_decl">ProbabilityTheory.integral_abs_indicator_gaussianReal_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(v{\gt}0\), \(|m|\le m_0\le T\) and \(X\sim {\mathcal N}(m,v)\). Then \({\mathbb E}\bigl[|X|\, 1_{\{ |X|{\gt}T\} }\bigr]\le \bigl(m_0+\sqrt{2v/\pi }\bigr)e^{-(T-m_0)^2/(2v)}\). (Write \(X=m+W\) with \(W\sim {\mathcal N}(0,v)\): \(|X|{\gt}T\) forces \(|W|{\gt}t:=T-m_0\) and \(|X|\le m_0+|W|\), so the left side is at most \(m_0{\mathbb P}(|W|{\gt}t)+{\mathbb E}[|W|1_{\{ |W|{\gt}t\} }]\), and Lemmas&#160;<a href="sect0011.html#lem:gaussian-tail">673</a> and&#160;<a href="sect0011.html#lem:gaussian-partial-moment">674</a> bound the two terms.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000634">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:discrete-gronwall">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">676</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:discrete-gronwall">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000635"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/le_exp_neg_mul_of_forall_mul_le" class="lean_decl">le_exp_neg_mul_of_forall_mul_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(K\ge 0\) and \(\Phi \colon [0,\infty )\to {\mathbb R}\) with \(\Phi (t)\, (1+K(t-s))\le \Phi (s)\) for all \(0\le s\le t\). Then \(\Phi (t)\le e^{-Kt}\Phi (0)\) for all \(t\ge 0\). (Iterating on the partition \(kt/n\) gives \(\Phi (t)(1+Kt/n)^n\le \Phi (0)\); let \(n\to \infty \).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000635">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1: iterate on the partition ‘k t / n‘: ‘Φ(k t/n) (1 + K t/n)^k ≤ Φ(0)‘. </p>
+<p>Step 2: ‘Φ t ≤ Φ 0 / (1 + K t / n)^n‘ for every ‘n ≥ 1‘. </p>
+<p>Step 3: let ‘n → ∞‘, using ‘(1 + x/n)^n → e^x‘. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0010.html" title="Material for FoML"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Shallow Learning Tends to Ridgelet Transform"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

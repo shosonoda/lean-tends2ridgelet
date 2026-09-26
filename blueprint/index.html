@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shallow Learning Tends to Ridgelet Transform</title>
+<link rel="next" href="sect0001.html" title="Introduction" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Setting</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0002.html#a0000000013"><span class="toc_ref">2.1</span> <span class="toc_entry">Feature maps</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000014"><span class="toc_ref">2.2</span> <span class="toc_entry">Particle measures</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000015"><span class="toc_ref">2.3</span> <span class="toc_entry">Synthesis, analysis, kernel operator and regularized ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000016"><span class="toc_ref">2.4</span> <span class="toc_entry">Risks, Gibbs reference measure and free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000017"><span class="toc_ref">2.5</span> <span class="toc_entry">Finite width and finite sample</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000018"><span class="toc_ref">2.6</span> <span class="toc_entry">Samples, empirical features and the risk with labels</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000019"><span class="toc_ref">2.7</span> <span class="toc_entry">Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000020"><span class="toc_ref">2.8</span> <span class="toc_entry">Synthesis of a signed measure</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000021"><span class="toc_ref">2.9</span> <span class="toc_entry">Dynamics: log-Sobolev inequality, proximal Gibbs measure, mean-field Langevin flow</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000022"><span class="toc_ref">2.10</span> <span class="toc_entry">The finite particle system: Gibbs measure and free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000023"><span class="toc_ref">2.11</span> <span class="toc_entry">Convergence rates: the weighted Tikhonov problem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Basic lemmas of the setting</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0003.html#a0000000024"><span class="toc_ref">3.1</span> <span class="toc_entry">Second moments on the domain</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000025"><span class="toc_ref">3.2</span> <span class="toc_entry">Gibbs variational principle</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000026"><span class="toc_ref">3.3</span> <span class="toc_entry">Synthesis operator, adjoint, kernel and regularized ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000027"><span class="toc_ref">3.4</span> <span class="toc_entry">Characterization of the minimizer of the free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000028"><span class="toc_ref">3.5</span> <span class="toc_entry">Existence of the minimizer</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Structure of the minimizers: the null-space effect</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0004.html#a0000000029"><span class="toc_ref">4.1</span> <span class="toc_entry">Gibbs minimizer of the free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000030"><span class="toc_ref">4.2</span> <span class="toc_entry">Stationary points of the gradient flow with weight decay</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000031"><span class="toc_ref">4.3</span> <span class="toc_entry">Without amplitude regularization the null-space component survives</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">Sample-size threshold: from the empirical to the population Gibbs minimizer</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0005.html#a0000000032"><span class="toc_ref">5.1</span> <span class="toc_entry">Empirical Gibbs structure, moment bounds and tails</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000033"><span class="toc_ref">5.2</span> <span class="toc_entry">Uniform deviation over the class of bounded first amplitude moment</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000034"><span class="toc_ref">5.3</span> <span class="toc_entry">Complexity of the class of tanh ridge functions</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000035"><span class="toc_ref">5.4</span> <span class="toc_entry">The main estimate, the sample-size threshold and the convergence of the learned quantities</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000036"><span class="toc_ref">5.5</span> <span class="toc_entry">Improved rate via linearization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">Regularization limits and the geometry of the limit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0006.html#a0000000037"><span class="toc_ref">6.1</span> <span class="toc_entry">Reference measure and representability</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000038"><span class="toc_ref">6.2</span> <span class="toc_entry">Energy comparison</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000039"><span class="toc_ref">6.3</span> <span class="toc_entry">Convergence to the canonical ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000040"><span class="toc_ref">6.4</span> <span class="toc_entry">Order of the limits</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000041"><span class="toc_ref">6.5</span> <span class="toc_entry">The zero-temperature limit: total-variation regularization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">Convergence rates for the regularization limit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0007.html#a0000000042"><span class="toc_ref">7.1</span> <span class="toc_entry">Rewriting as a weighted Tikhonov problem</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000043"><span class="toc_ref">7.2</span> <span class="toc_entry">The rate theorem and its corollaries</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000044"><span class="toc_ref">7.3</span> <span class="toc_entry">Spectral powers of \(T_0\) and the source condition of general order</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000045"><span class="toc_ref">7.4</span> <span class="toc_entry">Joint schedule of the sample size and the regularization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Dynamics: mean-field Langevin, log-Sobolev inequalities</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0008.html#a0000000046"><span class="toc_ref">8.1</span> <span class="toc_entry">Entropy sandwich</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000047"><span class="toc_ref">8.2</span> <span class="toc_entry">Log-Sobolev inequality of the proximal Gibbs measures</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000048"><span class="toc_ref">8.3</span> <span class="toc_entry">Exponential convergence of the mean-field Langevin dynamics</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000049"><span class="toc_ref">8.4</span> <span class="toc_entry">Static chaos of the finite-particle Gibbs measure</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000050"><span class="toc_ref">8.5</span> <span class="toc_entry">The third stage of the order of the limits: \(t\to \infty \) at fixed \(M\) first</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">Material for lean-operator-ridgelet</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Material for FoML</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Material for Mathlib</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<div class="titlepage">
+<h1>Shallow Learning Tends to Ridgelet Transform</h1>
+<p class="authors">
+<span class="author">Sho Sonoda</span>
+</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div> <!--main-text -->
+<nav class=local_toc>
+<ul>
+  <li>	
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+  </li>
+  <li>	
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Setting</span></a>
+	<ul>
+		   <li>	
+  <a href="sect0002.html#a0000000013"><span class="toc_ref">2.1</span> <span class="toc_entry">Feature maps</span></a>
+  </li>
+  <li>	
+  <a href="sect0002.html#a0000000014"><span class="toc_ref">2.2</span> <span class="toc_entry">Particle measures</span></a>
+  </li>
+  <li>	
+  <a href="sect0002.html#a0000000015"><span class="toc_ref">2.3</span> <span class="toc_entry">Synthesis, analysis, kernel operator and regularized ridgelet transform</span></a>
+  </li>
+  <li>	
+  <a href="sect0002.html#a0000000016"><span class="toc_ref">2.4</span> <span class="toc_entry">Risks, Gibbs reference measure and free energy</span></a>
+  </li>
+  <li>	
+  <a href="sect0002.html#a0000000017"><span class="toc_ref">2.5</span> <span class="toc_entry">Finite width and finite sample</span></a>
+  </li>
+  <li>	
+  <a href="sect0002.html#a0000000018"><span class="toc_ref">2.6</span> <span class="toc_entry">Samples, empirical features and the risk with labels</span></a>
+  </li>
+  <li>	
+  <a href="sect0002.html#a0000000019"><span class="toc_ref">2.7</span> <span class="toc_entry">Rademacher complexity</span></a>
+  </li>
+  <li>	
+  <a href="sect0002.html#a0000000020"><span class="toc_ref">2.8</span> <span class="toc_entry">Synthesis of a signed measure</span></a>
+  </li>
+  <li>	
+  <a href="sect0002.html#a0000000021"><span class="toc_ref">2.9</span> <span class="toc_entry">Dynamics: log-Sobolev inequality, proximal Gibbs measure, mean-field Langevin flow</span></a>
+  </li>
+  <li>	
+  <a href="sect0002.html#a0000000022"><span class="toc_ref">2.10</span> <span class="toc_entry">The finite particle system: Gibbs measure and free energy</span></a>
+  </li>
+  <li>	
+  <a href="sect0002.html#a0000000023"><span class="toc_ref">2.11</span> <span class="toc_entry">Convergence rates: the weighted Tikhonov problem</span></a>
+  </li>
+
+	</ul>
+  </li>
+  <li>	
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Basic lemmas of the setting</span></a>
+	<ul>
+		   <li>	
+  <a href="sect0003.html#a0000000024"><span class="toc_ref">3.1</span> <span class="toc_entry">Second moments on the domain</span></a>
+  </li>
+  <li>	
+  <a href="sect0003.html#a0000000025"><span class="toc_ref">3.2</span> <span class="toc_entry">Gibbs variational principle</span></a>
+  </li>
+  <li>	
+  <a href="sect0003.html#a0000000026"><span class="toc_ref">3.3</span> <span class="toc_entry">Synthesis operator, adjoint, kernel and regularized ridgelet transform</span></a>
+  </li>
+  <li>	
+  <a href="sect0003.html#a0000000027"><span class="toc_ref">3.4</span> <span class="toc_entry">Characterization of the minimizer of the free energy</span></a>
+  </li>
+  <li>	
+  <a href="sect0003.html#a0000000028"><span class="toc_ref">3.5</span> <span class="toc_entry">Existence of the minimizer</span></a>
+  </li>
+
+	</ul>
+  </li>
+  <li>	
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Structure of the minimizers: the null-space effect</span></a>
+	<ul>
+		   <li>	
+  <a href="sect0004.html#a0000000029"><span class="toc_ref">4.1</span> <span class="toc_entry">Gibbs minimizer of the free energy</span></a>
+  </li>
+  <li>	
+  <a href="sect0004.html#a0000000030"><span class="toc_ref">4.2</span> <span class="toc_entry">Stationary points of the gradient flow with weight decay</span></a>
+  </li>
+  <li>	
+  <a href="sect0004.html#a0000000031"><span class="toc_ref">4.3</span> <span class="toc_entry">Without amplitude regularization the null-space component survives</span></a>
+  </li>
+
+	</ul>
+  </li>
+  <li>	
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">Sample-size threshold: from the empirical to the population Gibbs minimizer</span></a>
+	<ul>
+		   <li>	
+  <a href="sect0005.html#a0000000032"><span class="toc_ref">5.1</span> <span class="toc_entry">Empirical Gibbs structure, moment bounds and tails</span></a>
+  </li>
+  <li>	
+  <a href="sect0005.html#a0000000033"><span class="toc_ref">5.2</span> <span class="toc_entry">Uniform deviation over the class of bounded first amplitude moment</span></a>
+  </li>
+  <li>	
+  <a href="sect0005.html#a0000000034"><span class="toc_ref">5.3</span> <span class="toc_entry">Complexity of the class of tanh ridge functions</span></a>
+  </li>
+  <li>	
+  <a href="sect0005.html#a0000000035"><span class="toc_ref">5.4</span> <span class="toc_entry">The main estimate, the sample-size threshold and the convergence of the learned quantities</span></a>
+  </li>
+  <li>	
+  <a href="sect0005.html#a0000000036"><span class="toc_ref">5.5</span> <span class="toc_entry">Improved rate via linearization</span></a>
+  </li>
+
+	</ul>
+  </li>
+  <li>	
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">Regularization limits and the geometry of the limit</span></a>
+	<ul>
+		   <li>	
+  <a href="sect0006.html#a0000000037"><span class="toc_ref">6.1</span> <span class="toc_entry">Reference measure and representability</span></a>
+  </li>
+  <li>	
+  <a href="sect0006.html#a0000000038"><span class="toc_ref">6.2</span> <span class="toc_entry">Energy comparison</span></a>
+  </li>
+  <li>	
+  <a href="sect0006.html#a0000000039"><span class="toc_ref">6.3</span> <span class="toc_entry">Convergence to the canonical ridgelet transform</span></a>
+  </li>
+  <li>	
+  <a href="sect0006.html#a0000000040"><span class="toc_ref">6.4</span> <span class="toc_entry">Order of the limits</span></a>
+  </li>
+  <li>	
+  <a href="sect0006.html#a0000000041"><span class="toc_ref">6.5</span> <span class="toc_entry">The zero-temperature limit: total-variation regularization</span></a>
+  </li>
+
+	</ul>
+  </li>
+  <li>	
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">Convergence rates for the regularization limit</span></a>
+	<ul>
+		   <li>	
+  <a href="sect0007.html#a0000000042"><span class="toc_ref">7.1</span> <span class="toc_entry">Rewriting as a weighted Tikhonov problem</span></a>
+  </li>
+  <li>	
+  <a href="sect0007.html#a0000000043"><span class="toc_ref">7.2</span> <span class="toc_entry">The rate theorem and its corollaries</span></a>
+  </li>
+  <li>	
+  <a href="sect0007.html#a0000000044"><span class="toc_ref">7.3</span> <span class="toc_entry">Spectral powers of \(T_0\) and the source condition of general order</span></a>
+  </li>
+  <li>	
+  <a href="sect0007.html#a0000000045"><span class="toc_ref">7.4</span> <span class="toc_entry">Joint schedule of the sample size and the regularization</span></a>
+  </li>
+
+	</ul>
+  </li>
+  <li>	
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Dynamics: mean-field Langevin, log-Sobolev inequalities</span></a>
+	<ul>
+		   <li>	
+  <a href="sect0008.html#a0000000046"><span class="toc_ref">8.1</span> <span class="toc_entry">Entropy sandwich</span></a>
+  </li>
+  <li>	
+  <a href="sect0008.html#a0000000047"><span class="toc_ref">8.2</span> <span class="toc_entry">Log-Sobolev inequality of the proximal Gibbs measures</span></a>
+  </li>
+  <li>	
+  <a href="sect0008.html#a0000000048"><span class="toc_ref">8.3</span> <span class="toc_entry">Exponential convergence of the mean-field Langevin dynamics</span></a>
+  </li>
+  <li>	
+  <a href="sect0008.html#a0000000049"><span class="toc_ref">8.4</span> <span class="toc_entry">Static chaos of the finite-particle Gibbs measure</span></a>
+  </li>
+  <li>	
+  <a href="sect0008.html#a0000000050"><span class="toc_ref">8.5</span> <span class="toc_entry">The third stage of the order of the limits: \(t\to \infty \) at fixed \(M\) first</span></a>
+  </li>
+
+	</ul>
+  </li>
+  <li>	
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">Material for lean-operator-ridgelet</span></a>
+  </li>
+  <li>	
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Material for FoML</span></a>
+  </li>
+  <li>	
+  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Material for Mathlib</span></a>
+  </li>
+</ul>
+</nav>
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0001.html" title="Introduction"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

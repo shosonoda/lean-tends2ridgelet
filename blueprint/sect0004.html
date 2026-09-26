@@ -1,0 +1,5004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Structure of the minimizers: the null-space effect</title>
+<link rel="next" href="sect0005.html" title="Sample-size threshold: from the empirical to the population Gibbs minimizer" />
+<link rel="prev" href="sect0003.html" title="Basic lemmas of the setting" />
+<link rel="up" href="index.html" title="Shallow Learning Tends to Ridgelet Transform" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Shallow Learning Tends to Ridgelet Transform</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Setting</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0002.html#a0000000013"><span class="toc_ref">2.1</span> <span class="toc_entry">Feature maps</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000014"><span class="toc_ref">2.2</span> <span class="toc_entry">Particle measures</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000015"><span class="toc_ref">2.3</span> <span class="toc_entry">Synthesis, analysis, kernel operator and regularized ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000016"><span class="toc_ref">2.4</span> <span class="toc_entry">Risks, Gibbs reference measure and free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000017"><span class="toc_ref">2.5</span> <span class="toc_entry">Finite width and finite sample</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000018"><span class="toc_ref">2.6</span> <span class="toc_entry">Samples, empirical features and the risk with labels</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000019"><span class="toc_ref">2.7</span> <span class="toc_entry">Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000020"><span class="toc_ref">2.8</span> <span class="toc_entry">Synthesis of a signed measure</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000021"><span class="toc_ref">2.9</span> <span class="toc_entry">Dynamics: log-Sobolev inequality, proximal Gibbs measure, mean-field Langevin flow</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000022"><span class="toc_ref">2.10</span> <span class="toc_entry">The finite particle system: Gibbs measure and free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000023"><span class="toc_ref">2.11</span> <span class="toc_entry">Convergence rates: the weighted Tikhonov problem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Basic lemmas of the setting</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0003.html#a0000000024"><span class="toc_ref">3.1</span> <span class="toc_entry">Second moments on the domain</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000025"><span class="toc_ref">3.2</span> <span class="toc_entry">Gibbs variational principle</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000026"><span class="toc_ref">3.3</span> <span class="toc_entry">Synthesis operator, adjoint, kernel and regularized ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000027"><span class="toc_ref">3.4</span> <span class="toc_entry">Characterization of the minimizer of the free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000028"><span class="toc_ref">3.5</span> <span class="toc_entry">Existence of the minimizer</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Structure of the minimizers: the null-space effect</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0004.html#a0000000029"><span class="toc_ref">4.1</span> <span class="toc_entry">Gibbs minimizer of the free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000030"><span class="toc_ref">4.2</span> <span class="toc_entry">Stationary points of the gradient flow with weight decay</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000031"><span class="toc_ref">4.3</span> <span class="toc_entry">Without amplitude regularization the null-space component survives</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">Sample-size threshold: from the empirical to the population Gibbs minimizer</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0005.html#a0000000032"><span class="toc_ref">5.1</span> <span class="toc_entry">Empirical Gibbs structure, moment bounds and tails</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000033"><span class="toc_ref">5.2</span> <span class="toc_entry">Uniform deviation over the class of bounded first amplitude moment</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000034"><span class="toc_ref">5.3</span> <span class="toc_entry">Complexity of the class of tanh ridge functions</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000035"><span class="toc_ref">5.4</span> <span class="toc_entry">The main estimate, the sample-size threshold and the convergence of the learned quantities</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000036"><span class="toc_ref">5.5</span> <span class="toc_entry">Improved rate via linearization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">Regularization limits and the geometry of the limit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0006.html#a0000000037"><span class="toc_ref">6.1</span> <span class="toc_entry">Reference measure and representability</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000038"><span class="toc_ref">6.2</span> <span class="toc_entry">Energy comparison</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000039"><span class="toc_ref">6.3</span> <span class="toc_entry">Convergence to the canonical ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000040"><span class="toc_ref">6.4</span> <span class="toc_entry">Order of the limits</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000041"><span class="toc_ref">6.5</span> <span class="toc_entry">The zero-temperature limit: total-variation regularization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">Convergence rates for the regularization limit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0007.html#a0000000042"><span class="toc_ref">7.1</span> <span class="toc_entry">Rewriting as a weighted Tikhonov problem</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000043"><span class="toc_ref">7.2</span> <span class="toc_entry">The rate theorem and its corollaries</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000044"><span class="toc_ref">7.3</span> <span class="toc_entry">Spectral powers of \(T_0\) and the source condition of general order</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000045"><span class="toc_ref">7.4</span> <span class="toc_entry">Joint schedule of the sample size and the regularization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Dynamics: mean-field Langevin, log-Sobolev inequalities</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0008.html#a0000000046"><span class="toc_ref">8.1</span> <span class="toc_entry">Entropy sandwich</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000047"><span class="toc_ref">8.2</span> <span class="toc_entry">Log-Sobolev inequality of the proximal Gibbs measures</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000048"><span class="toc_ref">8.3</span> <span class="toc_entry">Exponential convergence of the mean-field Langevin dynamics</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000049"><span class="toc_ref">8.4</span> <span class="toc_entry">Static chaos of the finite-particle Gibbs measure</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000050"><span class="toc_ref">8.5</span> <span class="toc_entry">The third stage of the order of the limits: \(t\to \infty \) at fixed \(M\) first</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">Material for lean-operator-ridgelet</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Material for FoML</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Material for Mathlib</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000005">4 Structure of the minimizers: the null-space effect</h1>
+<p>Section&#160;3 of the paper: the structure of the Gibbs minimizer of the free energy (<span class="ttfamily">thm:m1</span>: Gaussian conditional amplitudes whose mean is the regularized ridgelet transform with respect to the learned hidden marginal, kernel ridge regression of the learned kernel), the structure of the stationary points of the noiseless finite-width gradient flow with weight decay (<span class="ttfamily">thm:m1prime</span>) and the fixed-feature flow without amplitude regularization, whose endpoint keeps the null-space component of the initialization (<span class="ttfamily">prop:no-regularization</span>, <span class="ttfamily">cor:necessity-amplitude</span>). </p>
+<h1 id="a0000000029">4.1 Gibbs minimizer of the free energy</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-linear-disintegration">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">218</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:gibbs-linear-disintegration">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000127"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:amplitude-kernel">Definition 29</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0011.html#lem:gaussian-tilt-complete-square">Theorem 606</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.gibbs_linear_map_swap" class="lean_decl">LeanTends2Ridgelet.gibbs_linear_map_swap</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(s\) be measurable with \(|s|\le C\), \(W_s(\theta )=a\, s(z)\) and \(\rho _s:=\hat\mu _{W_s}\) relative to \(\mu _U\). Then \(\rho _s(\, \mathrm da\, \mathrm dz)=\nu [s](\, \mathrm dz)\, {\mathcal N}(-s(z)/\lambda ,\beta /\lambda )(\, \mathrm da)\) with \(\nu [s](\, \mathrm dz)=Z_*^{-1}e^{s(z)^2/(2\lambda \beta )}\nu _0(\, \mathrm dz)\), \(Z_*=\int e^{s^2/(2\lambda \beta )}\, \mathrm d\nu _0\). (Completing the square, \(a s+\frac\lambda 2a^2=\frac\lambda 2(a+s/\lambda )^2-\frac{s^2}{2\lambda }\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000127">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-linear-hidden-marginal">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">219</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:gibbs-linear-hidden-marginal">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000128"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-disintegration">Theorem 218</a></li>
+          
+          <li><a href="sect0002.html#def:amplitude-kernel">Definition 29</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.hiddenMarginal_gibbs_linear" class="lean_decl">LeanTends2Ridgelet.hiddenMarginal_gibbs_linear</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of Lemma&#160;<a href="sect0004.html#lem:gibbs-linear-disintegration">218</a>, \(\nu _{\rho _s}=\nu [s]\), i.e. \(\nu _{\rho _s}(\, \mathrm dz)=Z_*^{-1}e^{s(z)^2/(2\lambda \beta )}\nu _0(\, \mathrm dz)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000128">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-linear-conditional-mean">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">220</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:gibbs-linear-conditional-mean">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000129"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0002.html#def:conditional-mean-amplitude">Definition 9</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-disintegration">Theorem 218</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-hidden-marginal">Theorem 219</a></li>
+          
+          <li><a href="sect0002.html#def:amplitude-kernel">Definition 29</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.condMeanAmp_gibbs_linear" class="lean_decl">LeanTends2Ridgelet.condMeanAmp_gibbs_linear</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of Lemma&#160;<a href="sect0004.html#lem:gibbs-linear-disintegration">218</a>, \(m_{\rho _s}(z)=-s(z)/\lambda \) for \(\nu _{\rho _s}\)-a.e. \(z\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000129">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-linear-realization">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">221</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:gibbs-linear-realization">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000130"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:synthesis-fun">Definition 15</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:realization">Definition 7</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-disintegration">Theorem 218</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-hidden-marginal">Theorem 219</a></li>
+          
+          <li><a href="sect0002.html#def:amplitude-kernel">Definition 29</a></li>
+          
+          <li><a href="sect0002.html#lem:integrable-fst-mul-feature">Theorem 12</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.realization_gibbs_linear" class="lean_decl">LeanTends2Ridgelet.realization_gibbs_linear</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of Lemma&#160;<a href="sect0004.html#lem:gibbs-linear-disintegration">218</a>, \(F_{\rho _s}(x)=\int _Z\bigl(-s(z)/\lambda \bigr)\varphi _z(x)\, \nu _{\rho _s}(\, \mathrm dz) =(S_{\nu _{\rho _s}}(-s/\lambda ))(x)\) for every \(x\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000130">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-linear-density-ratio">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">222</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:gibbs-linear-density-ratio">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000131"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-eq-withDensity">Theorem 177</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.hiddenGibbs_eq_withDensity" class="lean_decl">LeanTends2Ridgelet.hiddenGibbs_eq_withDensity</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(s\) be measurable with \(|s|\le C\) and \(c:=C^2/(2\lambda \beta )\). Then \(\nu [s]=w\, \nu _0\) with \(w=Z_*^{-1}e^{s^2/(2\lambda \beta )}\), \(1\le Z_*\le e^c\), hence \(e^{-c}\le w\le e^{c}\) everywhere; in particular \(\nu [s]\) and \(\nu _0\) are mutually absolutely continuous. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000131">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-linear-abs-moment">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">223</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:gibbs-linear-abs-moment">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000132"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-disintegration">Theorem 218</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-hidden-marginal">Theorem 219</a></li>
+          
+          <li><a href="sect0002.html#def:amplitude-kernel">Definition 29</a></li>
+          
+          <li><a href="sect0011.html#lem:gaussian-abs-moment">Theorem 602</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integral_abs_fst_gibbs_linear_le" class="lean_decl">LeanTends2Ridgelet.integral_abs_fst_gibbs_linear_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of Lemma&#160;<a href="sect0004.html#lem:gibbs-linear-disintegration">218</a>, \(\int |a|\, \mathrm d\rho _s\le \int |s/\lambda |\, \mathrm d\nu _{\rho _s}+\sqrt{2\beta /(\pi \lambda )} \le C/\lambda +\sqrt{2\beta /(\pi \lambda )}\) (the Gaussian bound \({\mathbb E}|X|\le |\mu |+\sigma \sqrt{2/\pi }\) for \(X\sim {\mathcal N}(\mu ,\sigma ^2)\)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000132">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: the inner Gaussian moment bound. </p>
+<p>Step 2: integrate against the hidden marginal. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-linear-sq-moment">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">224</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:gibbs-linear-sq-moment">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000133"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-disintegration">Theorem 218</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-hidden-marginal">Theorem 219</a></li>
+          
+          <li><a href="sect0002.html#def:amplitude-kernel">Definition 29</a></li>
+          
+          <li><a href="sect0011.html#lem:gaussian-sq-moment">Theorem 603</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integral_fst_sq_gibbs_linear" class="lean_decl">LeanTends2Ridgelet.integral_fst_sq_gibbs_linear</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of Lemma&#160;<a href="sect0004.html#lem:gibbs-linear-disintegration">218</a>, \(\int a^2\, \mathrm d\rho _s=\int (s/\lambda )^2\, \mathrm d\nu _{\rho _s}+\beta /\lambda \) (the Gaussian identity \({\mathbb E}X^2=\mu ^2+\sigma ^2\)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000133">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1-decomposition">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">225</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1-decomposition">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000134"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:amplitude-kernel">Definition 29</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-disintegration">Theorem 218</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-hidden-marginal">Theorem 219</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-gibbs">Theorem 211</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.map_swap_eq_compProd_of_isMinimizer" class="lean_decl">LeanTends2Ridgelet.map_swap_eq_compProd_of_isMinimizer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\rho ^*\) be the minimizer of \({\mathcal F}\) on \({\mathcal D}\), \(s^*:=S^*r_{\rho ^*}\) and \(\nu ^*:=\nu _{\rho ^*}\). Then \(\rho ^*(\, \mathrm da\, \mathrm dz)=\nu ^*(\, \mathrm dz)\, {\mathcal N}\bigl(-s^*(z)/\lambda ,\beta /\lambda \bigr)(\, \mathrm da)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000134">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1-hidden-marginal">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">226</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1-hidden-marginal">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000135"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-hidden-marginal">Theorem 219</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-gibbs">Theorem 211</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.hiddenMarginal_eq_of_isMinimizer" class="lean_decl">LeanTends2Ridgelet.hiddenMarginal_eq_of_isMinimizer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   With the notation of Theorem&#160;<a href="sect0004.html#thm:m1-decomposition">225</a>, \(\nu ^*(\, \mathrm dz)=Z_*^{-1}\exp \bigl(\frac{s^*(z)^2}{2\lambda \beta }\bigr)\nu _0(\, \mathrm dz)\) with \(Z_*=\int _Z\exp \bigl(\frac{s^*(z)^2}{2\lambda \beta }\bigr)\nu _0(\, \mathrm dz){\lt}\infty \); with \(\nu _0=Z_0^{-1}e^{-V/\beta }\, \mathrm dz\) this is \(\nu ^*(\, \mathrm dz)\propto \exp \bigl(\frac{s^*(z)^2}{2\lambda \beta }-\frac{V(z)}\beta \bigr)\, \mathrm dz\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000135">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1-equivalence">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">227</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1-equivalence">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000136"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-bound">Theorem 189</a></li>
+          
+          <li><a href="sect0004.html#thm:m1-hidden-marginal">Theorem 226</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-absolutelyContinuous">Theorem 179</a></li>
+          
+          <li><a href="sect0003.html#lem:absolutelyContinuous-gibbs">Theorem 180</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.hiddenMarginal_equiv_of_isMinimizer" class="lean_decl">LeanTends2Ridgelet.hiddenMarginal_equiv_of_isMinimizer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   The measures \(\nu ^*\) and \(\nu _0\) are mutually absolutely continuous. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000136">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1-conditional-mean">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">228</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1-conditional-mean">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000137"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:conditional-mean-amplitude">Definition 9</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-conditional-mean">Theorem 220</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-gibbs">Theorem 211</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.condMeanAmp_eq_of_isMinimizer" class="lean_decl">LeanTends2Ridgelet.condMeanAmp_eq_of_isMinimizer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(m_{\rho ^*}(z)=-s^*(z)/\lambda \) for \(\nu ^*\)-a.e. \(z\) (the conditional law of \(a\) given \(z\) is \({\mathcal N}(-s^*(z)/\lambda ,\beta /\lambda )\)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000137">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1-coefficient">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">229</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1-coefficient">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000138"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:coefficient-measure">Definition 10</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-bound">Theorem 189</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-disintegration">Theorem 218</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-hidden-marginal">Theorem 219</a></li>
+          
+          <li><a href="sect0002.html#def:amplitude-kernel">Definition 29</a></li>
+          
+          <li><a href="sect0003.html#lem:moment-integrable">Theorem 172</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-gibbs">Theorem 211</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.coeffMeasure_eq_of_isMinimizer" class="lean_decl">LeanTends2Ridgelet.coeffMeasure_eq_of_isMinimizer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(\Pi \rho ^*=m_{\rho ^*}\, \nu ^*\) with \(m_{\rho ^*}=-s^*/\lambda \), i.e. \(\Pi \rho ^*(A)=\int _A\bigl(-s^*(z)/\lambda \bigr)\nu ^*(\, \mathrm dz)\) for measurable \(A\subseteq Z\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000138">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: transport the set integral through the disintegration. </p>
+<p>Step 2: the inner integral is the Gaussian mean ‘−s(z)/λ‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1-nullspace">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">230</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1-nullspace">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000139"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-memLp">Theorem 190</a></li>
+          
+          <li><a href="sect0002.html#def:conditional-mean-amplitude">Definition 9</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#thm:m1-conditional-mean">Theorem 228</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-fun">Definition 15</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.toLp_condMeanAmp_eq_of_isMinimizer" class="lean_decl">LeanTends2Ridgelet.toLp_condMeanAmp_eq_of_isMinimizer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   In \(L^2(\nu ^*)\), \(m_{\rho ^*}=-\lambda ^{-1}S_{\nu ^*}^*r^*\in \operatorname {ran}S_{\nu ^*}^* \subseteq (\ker S_{\nu ^*})^\perp \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000139">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1-krr">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">231</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1-krr">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000140"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:regularized-ridgelet">Definition 20</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-resolvent">Definition 19</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sect0002.html#def:conditional-mean-amplitude">Definition 9</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:realization-lp">Definition 42</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:realization">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-memLp">Theorem 190</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-realization">Theorem 221</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-gibbs">Theorem 211</a></li>
+          
+          <li><a href="sect0004.html#thm:m1-conditional-mean">Theorem 228</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-kernel-positive">Theorem 193</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-fun">Definition 15</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-resolvent">Theorem 195</a></li>
+          
+          <li><a href="sect0002.html#lem:realization-bound">Theorem 13</a></li>
+          
+          <li><a href="sect0003.html#lem:moment-integrable">Theorem 172</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.krr_of_isMinimizer" class="lean_decl">LeanTends2Ridgelet.krr_of_isMinimizer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   With \(K^*:=K_{\nu ^*}\), </p>
+<div class="displaymath" id="a0000000141">
+  \[  r^*=-\lambda (K^*+\lambda )^{-1}f,\qquad F_{\rho ^*}=K^*(K^*+\lambda )^{-1}f,\qquad m_{\rho ^*}=S^*(K^*+\lambda )^{-1}f=R_{\lambda ,\nu ^*}f\  (\nu ^*\text{-a.e.}),\qquad s^*=-\lambda R_{\lambda ,\nu ^*}f .  \]
+</div>
+<p> (Proof: \(F_{\rho ^*}=S_{\nu ^*}m_{\rho ^*}=-\lambda ^{-1}K^*r^*\) by Lemma&#160;<a href="sect0004.html#lem:gibbs-linear-realization">221</a> and Theorem&#160;<a href="sect0004.html#thm:m1-nullspace">230</a>, so \((K^*+\lambda )r^*=-\lambda f\), and \(K^*+\lambda \) is invertible.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000140">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: ‘F_ρ* = S_ν* (−s*/λ) = −λ⁻¹ K* r*‘. </p>
+<p>Step 2: ‘(K* + λ) r* = −λ f‘, hence ‘r* = −λ (K* + λ)⁻¹ f‘. </p>
+<p>Step 3: ‘F_ρ* = f + r* = K* (K* + λ)⁻¹ f‘. </p>
+<p>Step 4: ‘s* = −λ R f‘ and ‘m* = R f‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1-bounds">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">232</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1-bounds">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000142"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-memLp">Theorem 190</a></li>
+          
+          <li><a href="sect0002.html#def:conditional-mean-amplitude">Definition 9</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#thm:m1-conditional-mean">Theorem 228</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0002.html#def:regularized-ridgelet">Definition 20</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-bound">Theorem 189</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-fun">Definition 15</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-resolvent">Definition 19</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-resolvent">Theorem 195</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-contractions">Theorem 197</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+          <li><a href="sect0002.html#def:realization-lp">Definition 42</a></li>
+          
+          <li><a href="sect0004.html#thm:m1-krr">Theorem 231</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.bounds_of_isMinimizer" class="lean_decl">LeanTends2Ridgelet.bounds_of_isMinimizer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   With \(\| f\| :=\| f\| _{L^2(P_X)}\), \(\| r^*\| \le \| f\| \), \(\sup _z|s^*(z)|\le \| f\| \), \(|m_{\rho ^*}|\le \| f\| /\lambda \) and \(\| m_{\rho ^*}\| _{L^2(\nu ^*)}\le \| f\| /(2\sqrt\lambda )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000142">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> ‘‖r*‖ = ‖λ (K* + λ)⁻¹ f‖ ≤ ‖f‖‘ by ‘lem:operators‘ (5). </p>
+<p>‘‖m*‖_L²(ν*) = ‖S_ν** (K* + λ)⁻¹ f‖ ≤ ‖f‖/(2√λ)‘ by ‘lem:operators‘ (4). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1-moments">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">233</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1-moments">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000143"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-memLp">Theorem 190</a></li>
+          
+          <li><a href="sect0002.html#def:conditional-mean-amplitude">Definition 9</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#thm:m1-conditional-mean">Theorem 228</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0003.html#lem:moment-integrable">Theorem 172</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-sq-moment">Theorem 224</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-gibbs">Theorem 211</a></li>
+          
+          <li><a href="sect0004.html#thm:m1-bounds">Theorem 232</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-abs-moment">Theorem 223</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.moments_of_isMinimizer" class="lean_decl">LeanTends2Ridgelet.moments_of_isMinimizer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(\int |a|\, \mathrm d\rho ^*\le \frac{\| f\| }\lambda +\sqrt{\frac{2\beta }{\pi \lambda }}\) and \(\int a^2\, \mathrm d\rho ^*=\| m_{\rho ^*}\| _{L^2(\nu ^*)}^2+\frac\beta \lambda \le \min \bigl\{ \frac{\| f\| ^2}{\lambda ^2},\frac{\| f\| ^2}{4\lambda }\bigr\} +\frac\beta \lambda \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000143">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> ‘‖m*‖² = ∫ (s*/λ)² dν*‘. </p>
+<p>The two bounds on ‘‖m*‖‘: ‘‖f‖/λ‘ (sup bound) and ‘‖f‖/(2√λ)‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1-density-ratio">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">234</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1-density-ratio">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000144"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0004.html#thm:m1-hidden-marginal">Theorem 226</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-memLp">Theorem 190</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0002.html#def:conditional-mean-amplitude">Definition 9</a></li>
+          
+          <li><a href="sect0004.html#thm:m1-conditional-mean">Theorem 228</a></li>
+          
+          <li><a href="sect0004.html#thm:m1-bounds">Theorem 232</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-density-ratio">Theorem 222</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.density_ratio_of_isMinimizer" class="lean_decl">LeanTends2Ridgelet.density_ratio_of_isMinimizer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   With \(c:=\| f\| ^2/(2\lambda \beta )\), \(\frac{\, \mathrm d\nu ^*}{\, \mathrm d\nu _0}(z)=\frac{Z_0}{Z_*}\exp \bigl(\frac{s^*(z)^2}{2\lambda \beta }\bigr)\) and \(e^{-c}\le \frac{\, \mathrm d\nu ^*}{\, \mathrm d\nu _0}(z)\le e^{c}\) for all \(z\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000144">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1-risk">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">235</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1-risk">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000145"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:kernel-resolvent">Definition 19</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:population-risk">Definition 21</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0002.html#def:regularized-ridgelet">Definition 20</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sect0003.html#lem:moment-integrable">Theorem 172</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-memLp">Theorem 190</a></li>
+          
+          <li><a href="sect0002.html#def:conditional-mean-amplitude">Definition 9</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-risk-eq">Theorem 202</a></li>
+          
+          <li><a href="sect0004.html#thm:m1-conditional-mean">Theorem 228</a></li>
+          
+          <li><a href="sect0004.html#thm:m1-bounds">Theorem 232</a></li>
+          
+          <li><a href="sect0002.html#def:realization-lp">Definition 42</a></li>
+          
+          <li><a href="sect0004.html#thm:m1-krr">Theorem 231</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.populationRisk_of_isMinimizer" class="lean_decl">LeanTends2Ridgelet.populationRisk_of_isMinimizer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(L(\rho ^*)=\frac{\lambda ^2}2\| (K^*+\lambda )^{-1}f\| _{L^2(P_X)}^2 \le \frac12\| f\| ^2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000145">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1-uniqueness">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">236</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1-uniqueness">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000146"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:regularized-ridgelet">Definition 20</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0002.html#lem:gibbs-reference-probability">Theorem 28</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-resolvent">Definition 19</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sect0002.html#def:realization">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-memLp">Theorem 190</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-realization">Theorem 221</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-unique">Theorem 213</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#def:realization-lp">Definition 42</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-fun">Definition 15</a></li>
+          
+          <li><a href="sect0004.html#lem:gibbs-linear-hidden-marginal">Theorem 219</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-resolvent">Theorem 195</a></li>
+          
+          <li><a href="sect0002.html#lem:realization-bound">Theorem 13</a></li>
+          
+          <li><a href="sect0003.html#lem:moment-integrable">Theorem 172</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-partition-finite">Theorem 206</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-gibbs-domain">Theorem 207</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-isProbabilityMeasure">Theorem 178</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-selfconsistent">Theorem 210</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.selfconsistent_unique_of_isMinimizer" class="lean_decl">LeanTends2Ridgelet.selfconsistent_unique_of_isMinimizer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   The self-consistency equation \(s=-\lambda \, S^*(K_{\nu [s]}+\lambda )^{-1}f\), \(\nu [s](\, \mathrm dz)\propto \exp \bigl(\frac{s(z)^2}{2\lambda \beta }\bigr)\nu _0(\, \mathrm dz)\), has exactly one bounded measurable solution, namely \(s^*\): \(s^*\) solves it by Theorems&#160;<a href="sect0004.html#thm:m1-hidden-marginal">226</a> and&#160;<a href="sect0004.html#thm:m1-krr">231</a>, and any bounded measurable solution \(s\) satisfies \(s=s^*\). (Proof: \(\rho _s:=\hat\mu _{W_s}\) with \(W_s=a\, s(z)\) has \(\nu _{\rho _s}=\nu [s]\), \(F_{\rho _s}=K_{\nu [s]}(K_{\nu [s]}+\lambda )^{-1}f\) and \(S^*r_{\rho _s}=s\), so \(\rho _s\) solves the self-consistency equation of Lemma&#160;<a href="sect0003.html#lem:minimizer-selfconsistent">210</a> and is the minimizer.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000146">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: ‘F_ρ_s = S_ν[s] R_λ,ν[s] f = K_ν[s] (K_ν[s] + λ)⁻¹ f‘. </p>
+<p>Step 2: ‘r_ρ_s = −λ (K_ν[s] + λ)⁻¹ f‘ and ‘S* r_ρ_s = s‘. </p>
+<p>Step 3: ‘ρ_s‘ solves the self-consistency equation, hence is the minimizer. </p>
+
+  </div>
+</div>
+<h1 id="a0000000030">4.2 Stationary points of the gradient flow with weight decay</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:tanh-feature-differentiable">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">237</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:tanh-feature-differentiable">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000147"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:tanh-feature">Definition 5</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.differentiable_tanhFeature" class="lean_decl">LeanTends2Ridgelet.differentiable_tanhFeature</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under (A3), for every \(x\in {\mathbb R}^m\) the map \(z=(w,b)\mapsto \varphi _z(x) =\tanh (w^\top x-b)\) is differentiable on \(Z={\mathbb R}^m\times {\mathbb R}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000147">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gradient-differentiable">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">238</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:gradient-differentiable">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000148"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:finite-objective">Definition 31</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:finite-realization">Definition 30</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.differentiable_finiteObjective" class="lean_decl">LeanTends2Ridgelet.differentiable_finiteObjective</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under (A3) and (A6), \(J_N\in C^1(\Theta ^M)\); in Lean: \(J_N\) is (Fréchet) differentiable on \(\Theta ^M=({\mathbb R}\times Z)^M\) whenever \(z\mapsto \varphi _z(x)\) and \(V\) are differentiable. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000148">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gradient">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">239</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:gradient">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000149"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:empirical-analysis">Definition 33</a></li>
+          
+          <li><a href="sect0002.html#def:finite-objective">Definition 31</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:residual">Definition 36</a></li>
+          
+          <li><a href="sect0002.html#def:finite-realization">Definition 30</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.fderiv_finiteObjective_apply'" class="lean_decl">LeanTends2Ridgelet.fderiv_finiteObjective_apply'</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   (Gradient of \(J_N\).) Under (A3) and (A6), \(J_N\in C^1(\Theta ^M)\) and, with \(r_i=F_\theta (x_i)-y_i\), \(\partial _{a_\ell }J_N(\theta )=\frac1M\bigl[(S_N^*r)(z_\ell )+\lambda a_\ell \bigr]\), \(\nabla _{z_\ell }J_N(\theta )=\frac1M\bigl[a_\ell \nabla _z(S_N^*r)(z_\ell )+\nabla V(z_\ell )\bigr]\). In Lean the two partial derivatives are packaged as the Fréchet derivative applied to a direction \(v=(v^a_\ell ,v^z_\ell )_\ell \): \(\partial J_N(\theta )v=\frac1M\sum _\ell \bigl([(S_N^*r)(z_\ell )+\lambda a_\ell ]v^a_\ell +[a_\ell \, \partial (S_N^*r)(z_\ell )+\partial V(z_\ell )]v^z_\ell \bigr)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000149">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1prime-amplitude">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">240</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1prime-amplitude">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000150"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:empirical-analysis">Definition 33</a></li>
+          
+          <li><a href="sect0002.html#def:finite-objective">Definition 31</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:residual">Definition 36</a></li>
+          
+          <li><a href="sect0004.html#lem:gradient">Theorem 239</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.stationary_amplitude" class="lean_decl">LeanTends2Ridgelet.stationary_amplitude</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\theta ^\circ \) be a stationary point of \(J_N\) (\(\nabla J_N(\theta ^\circ )=0\)), \(r^\circ _i:=F_{\theta ^\circ }(x_i)-y_i\) and \(s^\circ :=S_N^*r^\circ \). Then \(a_\ell ^\circ =-s^\circ (z_\ell ^\circ )/\lambda \) for \(\ell =1,\dots ,M\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000150">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1prime-coefficient">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">241</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1prime-coefficient">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000151"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:empirical-analysis">Definition 33</a></li>
+          
+          <li><a href="sect0002.html#def:finite-objective">Definition 31</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:coefficient-measure">Definition 10</a></li>
+          
+          <li><a href="sect0002.html#def:particle-measure">Definition 11</a></li>
+          
+          <li><a href="sect0002.html#def:residual">Definition 36</a></li>
+          
+          <li><a href="sect0004.html#thm:m1prime-amplitude">Theorem 240</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.stationary_coeffMeasure" class="lean_decl">LeanTends2Ridgelet.stationary_coeffMeasure</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   In the setting of <a href="sect0004.html#thm:m1prime-amplitude">240</a>, with \(\rho _M^\circ =\frac1M\sum _\ell \delta _{\theta _\ell ^\circ }\) and \(\nu _M^\circ =\frac1M\sum _\ell \delta _{z_\ell ^\circ }\), \(\Pi \rho _M^\circ =\frac1M\sum _\ell a_\ell ^\circ \delta _{z_\ell ^\circ } =-\lambda ^{-1}s^\circ \, \nu _M^\circ \); in Lean: for every measurable \(A\subset Z\), \(\Pi \rho _M^\circ (A)=-\lambda ^{-1}\frac1M\sum _{\ell :z_\ell ^\circ \in A} s^\circ (z_\ell ^\circ )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000151">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1prime-hidden">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">242</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1prime-hidden">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000152"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:empirical-analysis">Definition 33</a></li>
+          
+          <li><a href="sect0002.html#def:finite-objective">Definition 31</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:residual">Definition 36</a></li>
+          
+          <li><a href="sect0004.html#thm:m1prime-amplitude">Theorem 240</a></li>
+          
+          <li><a href="sect0004.html#lem:gradient">Theorem 239</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.stationary_hidden" class="lean_decl">LeanTends2Ridgelet.stationary_hidden</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   In the setting of <a href="sect0004.html#thm:m1prime-amplitude">240</a>, each \(z_\ell ^\circ \) is a critical point of \(\Psi ^\circ (z):=\frac{s^\circ (z)^2}{2\lambda }-V(z)\): \(\nabla \Psi ^\circ (z_\ell ^\circ )=\frac{s^\circ (z_\ell ^\circ )\nabla s^\circ (z_\ell ^\circ )}\lambda -\nabla V(z_\ell ^\circ )=0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000152">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:m1prime-normal-equation">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">243</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:m1prime-normal-equation">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000153"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:finite-objective">Definition 31</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-kernel">Definition 34</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:particle-measure">Definition 11</a></li>
+          
+          <li><a href="sect0002.html#def:residual">Definition 36</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-analysis">Definition 33</a></li>
+          
+          <li><a href="sect0004.html#thm:m1prime-amplitude">Theorem 240</a></li>
+          
+          <li><a href="sect0002.html#lem:empKernel-particle">Theorem 37</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-inner">Definition 32</a></li>
+          
+          <li><a href="sect0002.html#def:finite-realization">Definition 30</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.stationary_normal_equation" class="lean_decl">LeanTends2Ridgelet.stationary_normal_equation</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   In the setting of <a href="sect0004.html#thm:m1prime-amplitude">240</a>, with \(K^\circ :=K_{N,\nu _M^\circ }\), the residual satisfies \((K^\circ +\lambda )r^\circ =-\lambda y\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000153">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1prime-krr">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">244</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1prime-krr">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000154"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:finite-objective">Definition 31</a></li>
+          
+          <li><a href="sect0002.html#def:particle-resolvent">Definition 39</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:residual">Definition 36</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-kernel">Definition 34</a></li>
+          
+          <li><a href="sect0002.html#lem:empKernel-particle-injective">Theorem 38</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#lem:m1prime-normal-equation">Theorem 243</a></li>
+          
+          <li><a href="sect0002.html#def:particle-measure">Definition 11</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.stationary_residual_eq" class="lean_decl">LeanTends2Ridgelet.stationary_residual_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   In the setting of <a href="sect0004.html#thm:m1prime-amplitude">240</a>, with \(K^\circ :=K_{N,\nu _M^\circ }\), \(r^\circ =-\lambda (K^\circ +\lambda )^{-1}y\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000154">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1prime-krr-realization">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">245</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1prime-krr-realization">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000155"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:finite-objective">Definition 31</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-kernel">Definition 34</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#def:particle-resolvent">Definition 39</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:particle-measure">Definition 11</a></li>
+          
+          <li><a href="sect0002.html#def:finite-realization">Definition 30</a></li>
+          
+          <li><a href="sect0004.html#thm:m1prime-krr">Theorem 244</a></li>
+          
+          <li><a href="sect0002.html#def:residual">Definition 36</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.stationary_realization_eq" class="lean_decl">LeanTends2Ridgelet.stationary_realization_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   In the setting of <a href="sect0004.html#thm:m1prime-krr">244</a>, \((F_{\theta ^\circ }(x_i))_i=y+r^\circ =K^\circ (K^\circ +\lambda )^{-1}y\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000155">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1prime-krr-amplitude">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">246</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1prime-krr-amplitude">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000156"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:empirical-analysis">Definition 33</a></li>
+          
+          <li><a href="sect0002.html#def:finite-objective">Definition 31</a></li>
+          
+          <li><a href="sect0002.html#def:particle-resolvent">Definition 39</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#thm:m1prime-krr">Theorem 244</a></li>
+          
+          <li><a href="sect0004.html#thm:m1prime-amplitude">Theorem 240</a></li>
+          
+          <li><a href="sect0002.html#def:residual">Definition 36</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-inner">Definition 32</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.stationary_amplitude_eq_empAnalysis" class="lean_decl">LeanTends2Ridgelet.stationary_amplitude_eq_empAnalysis</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   In the setting of <a href="sect0004.html#thm:m1prime-krr">244</a>, \(a_\ell ^\circ =\bigl[S_N^*(K^\circ +\lambda )^{-1}y\bigr](z_\ell ^\circ )\), the value at \(z_\ell ^\circ \) of \(R^{(N)}_{\lambda ,\nu _M^\circ }y:=S_N^*(K^\circ +\lambda )^{-1}y\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000156">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1prime-predictor">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">247</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1prime-predictor">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000157"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:finite-objective">Definition 31</a></li>
+          
+          <li><a href="sect0002.html#def:particle-resolvent">Definition 39</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:finite-realization">Definition 30</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-analysis">Definition 33</a></li>
+          
+          <li><a href="sect0004.html#thm:m1prime-krr-amplitude">Theorem 246</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.stationary_predictor" class="lean_decl">LeanTends2Ridgelet.stationary_predictor</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   In the setting of <a href="sect0004.html#thm:m1prime-krr">244</a>, for every \(x\in {\mathcal X}\), \(F_{\theta ^\circ }(x)=\frac1N\sum _{i=1}^Nk_{\nu _M^\circ }(x,x_i)\, \alpha _i^\circ \) with \(\alpha ^\circ :=(K^\circ +\lambda )^{-1}y\) and \(k_{\nu _M^\circ }(x,x'):=\frac1M\sum _\ell \varphi _{z_\ell ^\circ }(x) \varphi _{z_\ell ^\circ }(x')\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000157">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1prime-loss">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">248</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1prime-loss">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000158"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:finite-objective">Definition 31</a></li>
+          
+          <li><a href="sect0002.html#def:particle-resolvent">Definition 39</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-inner">Definition 32</a></li>
+          
+          <li><a href="sect0002.html#def:finite-realization">Definition 30</a></li>
+          
+          <li><a href="sect0004.html#thm:m1prime-krr">Theorem 244</a></li>
+          
+          <li><a href="sect0002.html#def:residual">Definition 36</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.stationary_loss" class="lean_decl">LeanTends2Ridgelet.stationary_loss</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   In the setting of <a href="sect0004.html#thm:m1prime-krr">244</a>, \(L_N(\theta ^\circ )=\frac{\lambda ^2}2\bigl\| (K^\circ +\lambda )^{-1}y\bigr\| _N^2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000158">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1prime-monotone">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">249</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1prime-monotone">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000159"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:finite-objective">Definition 31</a></li>
+          
+          <li><a href="sect0002.html#def:gradient-flow">Definition 41</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-analysis">Definition 33</a></li>
+          
+          <li><a href="sect0004.html#lem:gradient-differentiable">Theorem 238</a></li>
+          
+          <li><a href="sect0002.html#def:gradient-flow-field">Definition 40</a></li>
+          
+          <li><a href="sect0002.html#def:residual">Definition 36</a></li>
+          
+          <li><a href="sect0004.html#lem:gradient">Theorem 239</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.IsGradientFlow.finiteObjective_antitoneOn" class="lean_decl">LeanTends2Ridgelet.IsGradientFlow.finiteObjective_antitoneOn</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Along a solution of the gradient flow ??, \(t\mapsto J_N(\theta _t)\) is nonincreasing on \([0,\infty )\), since \(\frac{\, \mathrm d}{\, \mathrm dt}J_N(\theta _t)=-M\| \nabla J_N(\theta _t)\| ^2\le 0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000159">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1prime-bounded">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">250</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1prime-bounded">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000160"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:finite-objective">Definition 31</a></li>
+          
+          <li><a href="sect0002.html#def:gradient-flow">Definition 41</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#thm:m1prime-monotone">Theorem 249</a></li>
+          
+          <li><a href="sect0002.html#def:finite-realization">Definition 30</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.IsGradientFlow.energy_le" class="lean_decl">LeanTends2Ridgelet.IsGradientFlow.energy_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Along a solution of the gradient flow ??, for all \(t\ge 0\), \(\frac\lambda {2M}\sum _\ell a_\ell (t)^2+\frac1M\sum _\ell V(z_\ell (t))\le J_N(\theta _0)\). (With \(V\ge 0\) and (A6) this bounds the trajectory in a compact set.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000160">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:m1prime-convergence">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">251</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:m1prime-convergence">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:finite-objective">Definition 31</a></li>
+          
+          <li><a href="sect0002.html#def:gradient-flow">Definition 41</a></li>
+          
+          <li><a href="sect0002.html#def:gradient-flow-field">Definition 40</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.gradientFlow_convergence" class="lean_decl">LeanTends2Ridgelet.gradientFlow_convergence</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Assume (A3), (A6) and (A7): \(z\mapsto \varphi _z(x)\) and \(V\) are real analytic, \(V\ge 0\) is coercive and \(Z\) is finite dimensional. For every \(\theta _0\in \Theta ^M\) the gradient flow ?? has a unique solution on \([0,\infty )\), which is bounded, has finite length and converges to a stationary point \(\theta ^\circ \): \(\int _0^\infty \| \dot\theta _t\| \, \mathrm dt{\lt}\infty \), \(\lim _{t\to \infty }\theta _t=\theta ^\circ \), \(\nabla J_N(\theta ^\circ )=0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000161">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+  </div>
+</div>
+<h1 id="a0000000031">4.3 Without amplitude regularization the null-space component survives</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:pseudo-inverse-range-projection">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">252</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:pseudo-inverse-range-projection">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000162"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:pseudo-inverse">Definition 47</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:particle-inner">Definition 44</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-adjoint">Definition 45</a></li>
+          
+          <li><a href="sect0002.html#lem:fixed-feature-adjoint">Theorem 46</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-inner">Definition 32</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.synthE_pseudoInverse" class="lean_decl">LeanTends2Ridgelet.synthE_pseudoInverse</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(S_NS_N^\dagger y=P_{\operatorname {ran}S_N}y\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000162">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:no-regularization-lambda-nullspace">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">253</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:no-regularization-lambda-nullspace">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000163"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-flow">Definition 48</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:particle-inner">Definition 44</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-adjoint">Definition 45</a></li>
+          
+          <li><a href="sect0002.html#lem:fixed-feature-adjoint">Theorem 46</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-inner">Definition 32</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.IsFixedFeatureFlow.ker_projection_eq" class="lean_decl">LeanTends2Ridgelet.IsFixedFeatureFlow.ker_projection_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\lambda \ge 0\) and a solution \(\gamma _t\) of ??, \(P_{\ker S_N}\gamma _t=e^{-\lambda t}P_{\ker S_N}\gamma _0\) for all \(t\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000163">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-regularization-lambda0">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">254</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:no-regularization-lambda0">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000164"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-flow">Definition 48</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#prop:no-regularization-lambda-nullspace">Theorem 253</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.IsFixedFeatureFlow.ker_projection_const" class="lean_decl">LeanTends2Ridgelet.IsFixedFeatureFlow.ker_projection_const</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\lambda =0\) and a solution \(\gamma _t\) of ??, \(P_{\ker S_N}\gamma _t=P_{\ker S_N}\gamma _0\) for all \(t\ge 0\): the null-space component is conserved by the flow. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000164">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:no-regularization-lambda">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">255</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:no-regularization-lambda">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000165"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:fixed-feature-adjoint">Definition 45</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:ridge-solution">Definition 49</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-flow">Definition 48</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:particle-inner">Definition 44</a></li>
+          
+          <li><a href="sect0002.html#lem:fixed-feature-adjoint">Theorem 46</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-inner">Definition 32</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.IsFixedFeatureFlow.closed_form" class="lean_decl">LeanTends2Ridgelet.IsFixedFeatureFlow.closed_form</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\lambda {\gt}0\) and a solution \(\gamma _t\) of ??, \(\gamma _t=\gamma _\lambda +e^{-t(B+\lambda )}(\gamma _0-\gamma _\lambda )\) with \(\gamma _\lambda =(B+\lambda )^{-1}S_N^*y\in (\ker S_N)^\perp \); the endpoint does not depend on \(\gamma _0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000165">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:no-regularization-lambda-rate">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">256</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:no-regularization-lambda-rate">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000166"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:ridge-solution">Definition 49</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-flow">Definition 48</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:particle-inner">Definition 44</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-adjoint">Definition 45</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#lem:fixed-feature-adjoint">Theorem 46</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-inner">Definition 32</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.IsFixedFeatureFlow.norm_sub_ridgeSolution_le" class="lean_decl">LeanTends2Ridgelet.IsFixedFeatureFlow.norm_sub_ridgeSolution_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\lambda {\gt}0\) and a solution \(\gamma _t\) of ??, \(\| \gamma _t-\gamma _\lambda \| _M\le e^{-\lambda t}\| \gamma _0-\gamma _\lambda \| _M\) for \(t\ge 0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000166">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:spectral-gap">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">257</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:spectral-gap">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000167"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:fixed-feature-adjoint">Definition 45</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:particle-inner">Definition 44</a></li>
+          
+          <li><a href="sect0002.html#lem:fixed-feature-adjoint">Theorem 46</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-inner">Definition 32</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.exists_spectral_gap" class="lean_decl">LeanTends2Ridgelet.exists_spectral_gap</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(B=S_N^*S_N\) is invertible on \((\ker S_N)^\perp \): there is \(\sigma {\gt}0\) (the smallest positive eigenvalue \(\sigma _{\min }\) of \(B\) is the largest such) with \(\sigma \| u\| ^2\le \langle u,Bu\rangle \) for all \(u\in (\ker S_N)^\perp \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000167">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:no-regularization-closed-form">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">258</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:no-regularization-closed-form">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000168"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:fixed-feature-adjoint">Definition 45</a></li>
+          
+          <li><a href="sect0002.html#def:pseudo-inverse">Definition 47</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-flow">Definition 48</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:particle-inner">Definition 44</a></li>
+          
+          <li><a href="sect0002.html#lem:fixed-feature-adjoint">Theorem 46</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-inner">Definition 32</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.IsFixedFeatureFlow.closed_form_zero" class="lean_decl">LeanTends2Ridgelet.IsFixedFeatureFlow.closed_form_zero</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\lambda =0\) and a solution \(\gamma _t\) of ??, \(\gamma _t=S_N^\dagger y+P_{\ker S_N}\gamma _0 +e^{-tB}\bigl(P_{(\ker S_N)^\perp }\gamma _0-S_N^\dagger y\bigr)\) ??. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000168">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:no-regularization-rate">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">259</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:no-regularization-rate">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000169"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:fixed-feature-adjoint">Definition 45</a></li>
+          
+          <li><a href="sect0002.html#def:pseudo-inverse">Definition 47</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-flow">Definition 48</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:particle-inner">Definition 44</a></li>
+          
+          <li><a href="sect0004.html#lem:no-regularization-lambda0">Theorem 254</a></li>
+          
+          <li><a href="sect0002.html#lem:fixed-feature-adjoint">Theorem 46</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-inner">Definition 32</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.IsFixedFeatureFlow.norm_sub_endpoint_le" class="lean_decl">LeanTends2Ridgelet.IsFixedFeatureFlow.norm_sub_endpoint_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\lambda =0\), a solution \(\gamma _t\) of ??, \(\gamma _\infty :=S_N^\dagger y+P_{\ker S_N}\gamma _0\) and any \(\sigma {\gt}0\) with \(\sigma \| u\| ^2\le \langle u,Bu\rangle \) on \((\ker S_N)^\perp \) (in particular \(\sigma =\sigma _{\min }\)), \(\| \gamma _t-\gamma _\infty \| _M\le e^{-\sigma t}\| P_{(\ker S_N)^\perp }\gamma _0-S_N^\dagger y\| _M\) for \(t\ge 0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000169">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:no-regularization-endpoint">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">260</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:no-regularization-endpoint">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000170"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:pseudo-inverse">Definition 47</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-flow">Definition 48</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-adjoint">Definition 45</a></li>
+          
+          <li><a href="sect0004.html#prop:no-regularization-rate">Theorem 259</a></li>
+          
+          <li><a href="sect0004.html#lem:spectral-gap">Theorem 257</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.IsFixedFeatureFlow.tendsto_endpoint" class="lean_decl">LeanTends2Ridgelet.IsFixedFeatureFlow.tendsto_endpoint</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\lambda =0\) and a solution \(\gamma _t\) of ??, \(\gamma _\infty :=\lim _{t\to \infty }\gamma _t=S_N^\dagger y+P_{\ker S_N}\gamma _0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000170">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:no-regularization-endpoint-synth">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">261</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:no-regularization-endpoint-synth">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000171"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:pseudo-inverse">Definition 47</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#lem:pseudo-inverse-range-projection">Theorem 252</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.synthE_endpoint" class="lean_decl">LeanTends2Ridgelet.synthE_endpoint</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\gamma _\infty =S_N^\dagger y+P_{\ker S_N}\gamma _0\), \(S_N\gamma _\infty =P_{\operatorname {ran}S_N}y\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000171">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:no-regularization-nullspace">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">262</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:no-regularization-nullspace">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000172"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:pseudo-inverse">Definition 47</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.endpoint_sub_pseudoInverse" class="lean_decl">LeanTends2Ridgelet.endpoint_sub_pseudoInverse</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\gamma _\infty =S_N^\dagger y+P_{\ker S_N}\gamma _0\), \(\| \gamma _\infty -S_N^\dagger y\| _M=\| P_{\ker S_N}\gamma _0\| _M\), and \(\gamma _\infty =S_N^\dagger y\) if and only if \(P_{\ker S_N}\gamma _0=0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000172">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:no-regularization-lambda-limit">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">263</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:no-regularization-lambda-limit">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000173"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:fixed-feature-adjoint">Definition 45</a></li>
+          
+          <li><a href="sect0002.html#def:pseudo-inverse">Definition 47</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:ridge-solution">Definition 49</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:particle-inner">Definition 44</a></li>
+          
+          <li><a href="sect0002.html#lem:fixed-feature-adjoint">Theorem 46</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-inner">Definition 32</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.ridgeSolution_sub_pseudoInverse_le" class="lean_decl">LeanTends2Ridgelet.ridgeSolution_sub_pseudoInverse_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\sigma {\gt}0\) with \(\sigma \| u\| ^2\le \langle u,Bu\rangle \) on \((\ker S_N)^\perp \) and \(\lambda {\gt}0\), \(\| \gamma _\lambda -S_N^\dagger y\| _M\le \lambda \| S_N^\dagger y\| _M/\sigma \); in particular \(\gamma _\lambda \to S_N^\dagger y\) as \(\lambda \downarrow 0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000173">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:no-regularization-lambda-krr">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">264</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:no-regularization-lambda-krr">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000174"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:fixed-feature-adjoint">Definition 45</a></li>
+          
+          <li><a href="sect0002.html#def:ridge-solution">Definition 49</a></li>
+          
+          <li><a href="sect0002.html#def:particle-resolvent">Definition 39</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:particle-inner">Definition 44</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-analysis">Definition 33</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-kernel">Definition 34</a></li>
+          
+          <li><a href="sect0002.html#lem:fixed-feature-adjoint">Theorem 46</a></li>
+          
+          <li><a href="sect0002.html#def:hidden-marginal">Definition 8</a></li>
+          
+          <li><a href="sect0002.html#lem:empKernel-particle">Theorem 37</a></li>
+          
+          <li><a href="sect0002.html#def:particle-measure">Definition 11</a></li>
+          
+          <li><a href="sect0002.html#def:empirical-inner">Definition 32</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.ridgeSolution_eq_adjE_particleResolvent" class="lean_decl">LeanTends2Ridgelet.ridgeSolution_eq_adjE_particleResolvent</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\lambda {\gt}0\), \(\gamma _\lambda =(B+\lambda )^{-1}S_N^*y=S_N^*(K_{N,\nu _M}+\lambda )^{-1}y\), the values at the particle positions of \(R^{(N)}_{\lambda ,\nu _M}y\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000174">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:no-regularization-overparameterized">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">265</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:no-regularization-overparameterized">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000175"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.finrank_ker_synthE_ge" class="lean_decl">LeanTends2Ridgelet.finrank_ker_synthE_ge</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(\operatorname {rank}S_N\le N\), hence \(\dim \ker S_N\ge M-N\); in particular \(\dim \ker S_N\ge 1\) if \(M{\gt}N\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000175">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:no-regularization-random">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">266</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:no-regularization-random">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000176"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integral_norm_sq_ker_projection" class="lean_decl">LeanTends2Ridgelet.integral_norm_sq_ker_projection</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If the components of \(\gamma _0\) are centered, pairwise uncorrelated with variance \(\tau ^2\) (e.g. i.i.d.) and independent of \(z_1,\dots ,z_M\), then \({\mathbb E}\bigl[\| P_{\ker S_N}\gamma _0\| _M^2\, \big|\, z\bigr]=\frac{\tau ^2\dim \ker S_N}{M} \ge \tau ^2\bigl(1-\frac NM\bigr)\) ??. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000176">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:no-regularization-random-weak">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">267</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:no-regularization-random-weak">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000177"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integral_inner_ker_projection_sq" class="lean_decl">LeanTends2Ridgelet.integral_inner_ker_projection_sq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the assumptions of <a href="sect0004.html#prop:no-regularization-random">266</a>, for every fixed test vector \(q\in {\mathcal{H}}_M\), \({\mathbb E}\bigl[\langle q,P_{\ker S_N}\gamma _0\rangle _M^2\, \big|\, z\bigr] =\frac{\tau ^2}M\| P_{\ker S_N}q\| _M^2\le \frac{\tau ^2\| q\| _M^2}M\) ??. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000177">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="cor:necessity-amplitude">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">268</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#cor:necessity-amplitude">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000178"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:pseudo-inverse">Definition 47</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-synthesis">Definition 35</a></li>
+          
+          <li><a href="sect0002.html#def:fixed-feature-flow">Definition 48</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#prop:no-regularization-endpoint">Theorem 260</a></li>
+          
+          <li><a href="sect0004.html#prop:no-regularization-lambda-nullspace">Theorem 253</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.necessity_amplitude" class="lean_decl">LeanTends2Ridgelet.necessity_amplitude</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   (Necessity of amplitude regularization.) For \(\lambda =0\), \(\beta =0\) and frozen hidden parameters, the endpoint of the fixed-feature flow is \(\gamma _\infty =S_N^\dagger y+P_{\ker S_N}\gamma _0\): the canonical empirical ridgelet transform plus the \(\ker S_N\) component of the initialization, which is data independent, invisible to the training loss and conserved by the flow. With amplitude regularization \(\lambda {\gt}0\) the \(\ker S_N\) component decays like \(e^{-\lambda t}\): \(P_{\ker S_N}\gamma _t=e^{-\lambda t}P_{\ker S_N}\gamma _0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000178">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0003.html" title="Basic lemmas of the setting"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Shallow Learning Tends to Ridgelet Transform"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0005.html" title="Sample-size threshold: from the empirical to the population Gibbs minimizer"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

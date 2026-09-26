@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Material for lean-operator-ridgelet</title>
+<link rel="next" href="sect0010.html" title="Material for FoML" />
+<link rel="prev" href="sect0008.html" title="Dynamics: mean-field Langevin, log-Sobolev inequalities" />
+<link rel="up" href="index.html" title="Shallow Learning Tends to Ridgelet Transform" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Shallow Learning Tends to Ridgelet Transform</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Setting</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0002.html#a0000000013"><span class="toc_ref">2.1</span> <span class="toc_entry">Feature maps</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000014"><span class="toc_ref">2.2</span> <span class="toc_entry">Particle measures</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000015"><span class="toc_ref">2.3</span> <span class="toc_entry">Synthesis, analysis, kernel operator and regularized ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000016"><span class="toc_ref">2.4</span> <span class="toc_entry">Risks, Gibbs reference measure and free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000017"><span class="toc_ref">2.5</span> <span class="toc_entry">Finite width and finite sample</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000018"><span class="toc_ref">2.6</span> <span class="toc_entry">Samples, empirical features and the risk with labels</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000019"><span class="toc_ref">2.7</span> <span class="toc_entry">Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000020"><span class="toc_ref">2.8</span> <span class="toc_entry">Synthesis of a signed measure</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000021"><span class="toc_ref">2.9</span> <span class="toc_entry">Dynamics: log-Sobolev inequality, proximal Gibbs measure, mean-field Langevin flow</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000022"><span class="toc_ref">2.10</span> <span class="toc_entry">The finite particle system: Gibbs measure and free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000023"><span class="toc_ref">2.11</span> <span class="toc_entry">Convergence rates: the weighted Tikhonov problem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Basic lemmas of the setting</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0003.html#a0000000024"><span class="toc_ref">3.1</span> <span class="toc_entry">Second moments on the domain</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000025"><span class="toc_ref">3.2</span> <span class="toc_entry">Gibbs variational principle</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000026"><span class="toc_ref">3.3</span> <span class="toc_entry">Synthesis operator, adjoint, kernel and regularized ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000027"><span class="toc_ref">3.4</span> <span class="toc_entry">Characterization of the minimizer of the free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000028"><span class="toc_ref">3.5</span> <span class="toc_entry">Existence of the minimizer</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Structure of the minimizers: the null-space effect</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0004.html#a0000000029"><span class="toc_ref">4.1</span> <span class="toc_entry">Gibbs minimizer of the free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000030"><span class="toc_ref">4.2</span> <span class="toc_entry">Stationary points of the gradient flow with weight decay</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000031"><span class="toc_ref">4.3</span> <span class="toc_entry">Without amplitude regularization the null-space component survives</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">Sample-size threshold: from the empirical to the population Gibbs minimizer</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0005.html#a0000000032"><span class="toc_ref">5.1</span> <span class="toc_entry">Empirical Gibbs structure, moment bounds and tails</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000033"><span class="toc_ref">5.2</span> <span class="toc_entry">Uniform deviation over the class of bounded first amplitude moment</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000034"><span class="toc_ref">5.3</span> <span class="toc_entry">Complexity of the class of tanh ridge functions</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000035"><span class="toc_ref">5.4</span> <span class="toc_entry">The main estimate, the sample-size threshold and the convergence of the learned quantities</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000036"><span class="toc_ref">5.5</span> <span class="toc_entry">Improved rate via linearization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">Regularization limits and the geometry of the limit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0006.html#a0000000037"><span class="toc_ref">6.1</span> <span class="toc_entry">Reference measure and representability</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000038"><span class="toc_ref">6.2</span> <span class="toc_entry">Energy comparison</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000039"><span class="toc_ref">6.3</span> <span class="toc_entry">Convergence to the canonical ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000040"><span class="toc_ref">6.4</span> <span class="toc_entry">Order of the limits</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000041"><span class="toc_ref">6.5</span> <span class="toc_entry">The zero-temperature limit: total-variation regularization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">Convergence rates for the regularization limit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0007.html#a0000000042"><span class="toc_ref">7.1</span> <span class="toc_entry">Rewriting as a weighted Tikhonov problem</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000043"><span class="toc_ref">7.2</span> <span class="toc_entry">The rate theorem and its corollaries</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000044"><span class="toc_ref">7.3</span> <span class="toc_entry">Spectral powers of \(T_0\) and the source condition of general order</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000045"><span class="toc_ref">7.4</span> <span class="toc_entry">Joint schedule of the sample size and the regularization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Dynamics: mean-field Langevin, log-Sobolev inequalities</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0008.html#a0000000046"><span class="toc_ref">8.1</span> <span class="toc_entry">Entropy sandwich</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000047"><span class="toc_ref">8.2</span> <span class="toc_entry">Log-Sobolev inequality of the proximal Gibbs measures</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000048"><span class="toc_ref">8.3</span> <span class="toc_entry">Exponential convergence of the mean-field Langevin dynamics</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000049"><span class="toc_ref">8.4</span> <span class="toc_entry">Static chaos of the finite-particle Gibbs measure</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000050"><span class="toc_ref">8.5</span> <span class="toc_entry">The third stage of the order of the limits: \(t\to \infty \) at fixed \(M\) first</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">Material for lean-operator-ridgelet</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Material for FoML</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Material for Mathlib</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000010">9 Material for lean-operator-ridgelet</h1>
+<p>Spectral powers of a positive operator with an orthonormal eigenbasis on a real Hilbert space (diagonal operators in a Hilbert basis, the resolvent bounds behind Tikhonov rates, the range inclusion into the orthogonal of the kernel, and the half power versus the adjoint). </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:diagonal-operator">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">557</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#def:diagonal-operator">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/HilbertBasis.diagonalOp" class="lean_decl">HilbertBasis.diagonalOp</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  Let \(e=(e_i)_{i\in I}\) be a Hilbert basis of the real Hilbert space \(H\) and \(c\colon I\to {\mathbb R}\) a bounded sequence. The <em>multiplication operator</em> by \(c\) in the coordinates of \(e\) is the bounded operator \(D_c x:=\sum _ic_i\langle e_i,x\rangle e_i\), of norm \(\| D_c\| \le \sup _i|c_i|\); it is the unique bounded operator with \(D_ce_i=c_ie_i\). (In Lean, \(D_c:=0\) when \(c\) is unbounded.) </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:spectral-power">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">558</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#def:spectral-power">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:diagonal-operator">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/HilbertBasis.spectralPower" class="lean_decl">HilbertBasis.spectralPower</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \(T\) be a bounded operator on the real Hilbert space \(H\) that is diagonal in a Hilbert basis \(e=(e_i)_{i\in I}\), \(Te_i=\mu _ie_i\) with \(0\le \mu _i\le M\). For \(a\ge 0\) the <em>spectral power</em> \(T^a\) is the multiplication operator by \((\mu _i^a)_i\) in the coordinates of \(e\): \(T^ax:=\sum _i\mu _i^a\langle e_i,x\rangle e_i\) (Definition <a href="sect0009.html#def:diagonal-operator">557</a>), with the convention \(0^a=0\) for \(a{\gt}0\). It is the operator \(f(T)\) of the continuous functional calculus for \(f(t)=t^a\) on \([0,M]\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:spectral-power-basis">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">559</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:spectral-power-basis">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000526"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:spectral-power">Definition 558</a></li>
+          
+          <li><a href="sect0009.html#def:diagonal-operator">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/HilbertBasis.spectralPower_apply_basis" class="lean_decl">HilbertBasis.spectralPower_apply_basis</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(T^ae_i=\mu _i^ae_i\) for every \(i\); in particular \(T^1=T\), \(T^aT^b=T^{a+b}\) for \(a,b{\gt}0\) and \((T^{1/2})^2=T\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000526">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:spectral-power-positive">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">560</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:spectral-power-positive">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000527"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:spectral-power">Definition 558</a></li>
+          
+          <li><a href="sect0009.html#lem:spectral-power-basis">Theorem 559</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/HilbertBasis.spectralPower_isPositive" class="lean_decl">HilbertBasis.spectralPower_isPositive</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(T^a\) is self-adjoint and positive semidefinite, \(\| T^a\| \le M^a\), and \(\langle T^ax,x\rangle =\sum _i\mu _i^a\langle e_i,x\rangle ^2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000527">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:spectral-power-range">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">561</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:spectral-power-range">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000528"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:spectral-power">Definition 558</a></li>
+          
+          <li><a href="sect0009.html#def:diagonal-operator">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/HilbertBasis.spectralPower_mem_orthogonal_ker" class="lean_decl">HilbertBasis.spectralPower_mem_orthogonal_ker</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(a{\gt}0\), \(\operatorname {ran}T^a\subseteq (\ker T)^\perp =\overline{\operatorname {ran}T}\): if \(Tv=0\) then \(\mu _i\langle e_i,v\rangle =0\) for every \(i\), so each term of \(\langle v,T^ag\rangle =\sum _i\mu _i^a\langle v,e_i\rangle \langle e_i,g\rangle \) vanishes (\(0^a=0\)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000528">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:resolvent-scalar-bound">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">562</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:resolvent-scalar-bound">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000529"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/HilbertBasis.resolvent_scalar_le" class="lean_decl">HilbertBasis.resolvent_scalar_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(\lambda {\gt}0\), \(a{\gt}0\) and \(t\in [0,1]\), \(\frac{\lambda t^a}{t+\lambda }\le \lambda ^{\min (a,1)}\). For \(0{\lt}a\le 1\) the weighted arithmetic–geometric mean inequality \(\lambda ^{1-a}t^a\le (1-a)\lambda +at\le \lambda +t\) gives \(\frac{\lambda t^a}{t+\lambda }=\lambda ^a\frac{\lambda ^{1-a}t^a}{t+\lambda }\le \lambda ^a\); for \(a{\gt}1\), \(t^a\le t\) on \([0,1]\) gives \(\frac{\lambda t^a}{t+\lambda }\le \frac{\lambda t}{t+\lambda }\le \lambda \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000529">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:resolvent-bound">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">563</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:resolvent-bound">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000530"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:spectral-power">Definition 558</a></li>
+          
+          <li><a href="sect0009.html#lem:resolvent-scalar-bound">Theorem 562</a></li>
+          
+          <li><a href="sect0009.html#def:diagonal-operator">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/HilbertBasis.norm_le_of_resolvent_eq" class="lean_decl">HilbertBasis.norm_le_of_resolvent_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(T\) be diagonal in \(e\) with eigenvalues \(0\le \mu _i\le 1\), \(\lambda {\gt}0\), \(a{\gt}0\) and \((T+\lambda )y=\lambda T^ag\), i.e. \(y=\lambda (T+\lambda )^{-1}T^ag\). Then \(\| y\| \le \lambda ^{\min (a,1)}\| g\| \) and \(\langle Ty,y\rangle \le \bigl(\lambda ^{\min (a+1/2,1)}\| g\| \bigr)^2\). (Coefficientwise \(\langle e_i,y\rangle =\frac{\lambda \mu _i^a}{\mu _i+\lambda }\langle e_i,g\rangle \) and \(\mu _i\langle e_i,y\rangle ^2=\bigl(\frac{\lambda \mu _i^{a+1/2}}{\mu _i+\lambda }\bigr)^2 \langle e_i,g\rangle ^2\); apply Lemma&#160;<a href="sect0009.html#lem:resolvent-scalar-bound">562</a> and Parseval.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000530">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:spectral-power-half-range">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">564</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:spectral-power-half-range">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000531"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:spectral-power">Definition 558</a></li>
+          
+          <li><a href="sect0009.html#def:diagonal-operator">Definition 557</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/HilbertBasis.exists_spectralPower_half_eq_adjoint" class="lean_decl">HilbertBasis.exists_spectralPower_half_eq_adjoint</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(T=B^*B\) be diagonal in \(e\) with eigenvalues \(\mu _i\in [0,M]\). Then \(\operatorname {ran}B^*\subseteq \operatorname {ran}T^{1/2}\): for \(g\) in the target space of \(B\), \(g_0:=\sum _{\mu _i\ne 0}\mu _i^{-1/2}\langle Be_i,g\rangle e_i\) satisfies \(T^{1/2}g_0=B^*g\) and \(\| g_0\| \le \| g\| \) (Bessel’s inequality for the orthonormal family \((\mu _i^{-1/2}Be_i)_{\mu _i\ne 0}\); \(Be_i=0\) when \(\mu _i=\| Be_i\| ^2=0\)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000531">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Bessel: ‘∑_i ∈ s c_i² ≤ ‖g‖²‘ for every finite ‘s‘. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0008.html" title="Dynamics: mean-field Langevin, log-Sobolev inequalities"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Shallow Learning Tends to Ridgelet Transform"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0010.html" title="Material for FoML"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

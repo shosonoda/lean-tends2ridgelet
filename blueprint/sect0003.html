@@ -1,0 +1,4660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Basic lemmas of the setting</title>
+<link rel="next" href="sect0004.html" title="Structure of the minimizers: the null-space effect" />
+<link rel="prev" href="sect0002.html" title="Setting" />
+<link rel="up" href="index.html" title="Shallow Learning Tends to Ridgelet Transform" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Shallow Learning Tends to Ridgelet Transform</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Setting</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0002.html#a0000000013"><span class="toc_ref">2.1</span> <span class="toc_entry">Feature maps</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000014"><span class="toc_ref">2.2</span> <span class="toc_entry">Particle measures</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000015"><span class="toc_ref">2.3</span> <span class="toc_entry">Synthesis, analysis, kernel operator and regularized ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000016"><span class="toc_ref">2.4</span> <span class="toc_entry">Risks, Gibbs reference measure and free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000017"><span class="toc_ref">2.5</span> <span class="toc_entry">Finite width and finite sample</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000018"><span class="toc_ref">2.6</span> <span class="toc_entry">Samples, empirical features and the risk with labels</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000019"><span class="toc_ref">2.7</span> <span class="toc_entry">Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000020"><span class="toc_ref">2.8</span> <span class="toc_entry">Synthesis of a signed measure</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000021"><span class="toc_ref">2.9</span> <span class="toc_entry">Dynamics: log-Sobolev inequality, proximal Gibbs measure, mean-field Langevin flow</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000022"><span class="toc_ref">2.10</span> <span class="toc_entry">The finite particle system: Gibbs measure and free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000023"><span class="toc_ref">2.11</span> <span class="toc_entry">Convergence rates: the weighted Tikhonov problem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Basic lemmas of the setting</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0003.html#a0000000024"><span class="toc_ref">3.1</span> <span class="toc_entry">Second moments on the domain</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000025"><span class="toc_ref">3.2</span> <span class="toc_entry">Gibbs variational principle</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000026"><span class="toc_ref">3.3</span> <span class="toc_entry">Synthesis operator, adjoint, kernel and regularized ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000027"><span class="toc_ref">3.4</span> <span class="toc_entry">Characterization of the minimizer of the free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000028"><span class="toc_ref">3.5</span> <span class="toc_entry">Existence of the minimizer</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Structure of the minimizers: the null-space effect</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0004.html#a0000000029"><span class="toc_ref">4.1</span> <span class="toc_entry">Gibbs minimizer of the free energy</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000030"><span class="toc_ref">4.2</span> <span class="toc_entry">Stationary points of the gradient flow with weight decay</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000031"><span class="toc_ref">4.3</span> <span class="toc_entry">Without amplitude regularization the null-space component survives</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">Sample-size threshold: from the empirical to the population Gibbs minimizer</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0005.html#a0000000032"><span class="toc_ref">5.1</span> <span class="toc_entry">Empirical Gibbs structure, moment bounds and tails</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000033"><span class="toc_ref">5.2</span> <span class="toc_entry">Uniform deviation over the class of bounded first amplitude moment</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000034"><span class="toc_ref">5.3</span> <span class="toc_entry">Complexity of the class of tanh ridge functions</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000035"><span class="toc_ref">5.4</span> <span class="toc_entry">The main estimate, the sample-size threshold and the convergence of the learned quantities</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000036"><span class="toc_ref">5.5</span> <span class="toc_entry">Improved rate via linearization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">Regularization limits and the geometry of the limit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0006.html#a0000000037"><span class="toc_ref">6.1</span> <span class="toc_entry">Reference measure and representability</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000038"><span class="toc_ref">6.2</span> <span class="toc_entry">Energy comparison</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000039"><span class="toc_ref">6.3</span> <span class="toc_entry">Convergence to the canonical ridgelet transform</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000040"><span class="toc_ref">6.4</span> <span class="toc_entry">Order of the limits</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000041"><span class="toc_ref">6.5</span> <span class="toc_entry">The zero-temperature limit: total-variation regularization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">Convergence rates for the regularization limit</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0007.html#a0000000042"><span class="toc_ref">7.1</span> <span class="toc_entry">Rewriting as a weighted Tikhonov problem</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000043"><span class="toc_ref">7.2</span> <span class="toc_entry">The rate theorem and its corollaries</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000044"><span class="toc_ref">7.3</span> <span class="toc_entry">Spectral powers of \(T_0\) and the source condition of general order</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000045"><span class="toc_ref">7.4</span> <span class="toc_entry">Joint schedule of the sample size and the regularization</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Dynamics: mean-field Langevin, log-Sobolev inequalities</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0008.html#a0000000046"><span class="toc_ref">8.1</span> <span class="toc_entry">Entropy sandwich</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000047"><span class="toc_ref">8.2</span> <span class="toc_entry">Log-Sobolev inequality of the proximal Gibbs measures</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000048"><span class="toc_ref">8.3</span> <span class="toc_entry">Exponential convergence of the mean-field Langevin dynamics</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000049"><span class="toc_ref">8.4</span> <span class="toc_entry">Static chaos of the finite-particle Gibbs measure</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000050"><span class="toc_ref">8.5</span> <span class="toc_entry">The third stage of the order of the limits: \(t\to \infty \) at fixed \(M\) first</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">Material for lean-operator-ridgelet</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Material for FoML</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Material for Mathlib</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000004">3 Basic lemmas of the setting</h1>
+<p>The lemmas of Section&#160;2 of the paper: finiteness of the amplitude moments on the domain of the free energy (<span class="ttfamily">lem:moment</span>), the Gibbs variational principle relative to a reference measure (<span class="ttfamily">lem:gibbs-variational</span>), and the properties of the synthesis operator, its adjoint, the kernel operator, the resolvent and the regularized ridgelet transform (<span class="ttfamily">lem:operators</span>). </p>
+<h1 id="a0000000024">3.1 Second moments on the domain</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-reference-fst-integral">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">166</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:gibbs-reference-fst-integral">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000070"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integral_fst_gibbsRef" class="lean_decl">LeanTends2Ridgelet.integral_fst_gibbsRef</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\nu _0\in {\mathcal P}(Z)\) and \(f\colon {\mathbb R}\to {\mathbb R}\) measurable, \(\int _\Theta f(a)\, \mu _U(\, \mathrm da\, \mathrm dz)=\int _{{\mathbb R}} f(a)\, {\mathcal N}(0,\beta /\lambda )(\, \mathrm da)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000070">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-reference-exp-moment">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">167</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:gibbs-reference-exp-moment">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000071"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0011.html#lem:gaussian-exp-sq-moment-integrable">Theorem 599</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-reference-fst-integral">Theorem 166</a></li>
+          
+          <li><a href="sect0011.html#lem:gaussian-exp-sq-moment">Theorem 600</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integral_exp_mul_fst_sq_gibbsRef" class="lean_decl">LeanTends2Ridgelet.integral_exp_mul_fst_sq_gibbsRef</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\lambda ,\beta {\gt}0\), \(\nu _0\in {\mathcal P}(Z)\) and \(2s\beta /\lambda {\lt}1\). Then \(a\mapsto e^{sa^2}\) is \(\mu _U\)-integrable and \(\int _\Theta e^{sa^2}\, \mu _U(\, \mathrm d\theta )=(1-2s\beta /\lambda )^{-1/2}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000071">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:moment">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">168</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:moment">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000072"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#lem:gibbs-reference-probability">Theorem 28</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-reference-exp-moment">Theorem 167</a></li>
+          
+          <li><a href="sect0011.html#lem:donsker-varadhan">Theorem 594</a></li>
+          
+          <li><a href="sect0011.html#lem:integrable-of-klDiv-ne-top">Theorem 598</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integral_fst_sq_le_of_klDiv_ne_top" class="lean_decl">LeanTends2Ridgelet.integral_fst_sq_le_of_klDiv_ne_top</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\lambda ,\beta {\gt}0\), \(\nu _0\in {\mathcal P}(Z)\), and let \(\rho \in {\mathcal D}\), i.e. \(\rho \in {\mathcal P}(\Theta )\) with \(\operatorname {KL}(\rho \| \mu _U){\lt}\infty \). For every \(\eta \in (0,1)\), </p>
+<div class="displaymath" id="a0000000073">
+  \[  \int _\Theta a^2\, \rho (\, \mathrm da\, \mathrm dz)\le \frac{2\beta }{\eta \lambda } \Bigl[\operatorname {KL}(\rho \| \mu _U)+\tfrac 12\log \tfrac 1{1-\eta }\Bigr].  \]
+</div>
+<p> Only \(|\varphi _z|\le 1\) of (A3) and \(\nu _0\in {\mathcal P}(Z)\) of (A4), (A5) enter. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000072">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: the test function ‘g(θ) = c a²‘ with ‘c = ηλ/(2β)‘, so that ‘2 c β/λ = η &lt; 1‘. </p>
+<p>Step 2: the Gaussian exponential moment ‘∫ e^g dμ_U = (1-η)^-1/2‘. </p>
+<p>Step 3: ‘g ∈ L¹(ρ)‘ (Lebesgue-integral Donsker–Varadhan), hence ‘a² ∈ L¹(ρ)‘. </p>
+<p>Step 4: the Donsker–Varadhan inequality ‘c ∫ a² dρ ≤ KL + log (1-η)^-1/2‘. </p>
+<p>Step 5: ‘log (1-η)^-1/2 = ½ log (1/(1-η))‘, and divide by ‘c‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:moment-half">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">169</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:moment-half">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000074"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0003.html#lem:moment">Theorem 168</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integral_fst_sq_le_of_klDiv_ne_top_half" class="lean_decl">LeanTends2Ridgelet.integral_fst_sq_le_of_klDiv_ne_top_half</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of Lemma&#160;<a href="sect0003.html#lem:moment">168</a>, taking \(\eta =1/2\), \(\int _\Theta a^2\, \mathrm d\rho \le \frac{4\beta }{\lambda } \bigl[\operatorname {KL}(\rho \| \mu _U)+\tfrac 12\log 2\bigr]\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000074">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:moment-integrable-sq">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">170</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:moment-integrable-sq">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000075"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#lem:gibbs-reference-probability">Theorem 28</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-reference-exp-moment">Theorem 167</a></li>
+          
+          <li><a href="sect0011.html#lem:integrable-of-klDiv-ne-top">Theorem 598</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integrable_fst_sq_of_klDiv_ne_top" class="lean_decl">LeanTends2Ridgelet.integrable_fst_sq_of_klDiv_ne_top</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of Lemma&#160;<a href="sect0003.html#lem:moment">168</a>, \(\int _\Theta a^2\, \mathrm d\rho {\lt}\infty \), i.e. \(a\mapsto a^2\) is \(\rho \)-integrable. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000075">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The test function ‘g(θ) = (λ/(4β)) a²‘ of the case ‘η = 1/2‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:integrable-fst-of-sq">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">171</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:integrable-fst-of-sq">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000076"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integrable_fst_of_integrable_sq" class="lean_decl">LeanTends2Ridgelet.integrable_fst_of_integrable_sq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  If \(\rho \) is a finite measure on \(\Theta \) with \(\int a^2\, \mathrm d\rho {\lt}\infty \), then \(\int |a|\, \mathrm d\rho {\lt}\infty \) (since \(|a|\le a^2+1\)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000076">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:moment-integrable">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">172</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:moment-integrable">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000077"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0003.html#lem:moment-integrable-sq">Theorem 170</a></li>
+          
+          <li><a href="sect0003.html#lem:integrable-fst-of-sq">Theorem 171</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integrable_fst_of_klDiv_ne_top" class="lean_decl">LeanTends2Ridgelet.integrable_fst_of_klDiv_ne_top</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of Lemma&#160;<a href="sect0003.html#lem:moment">168</a>, \(\int |a|\, \mathrm d\rho {\lt}\infty \) and \(\int a^2\, \mathrm d\rho {\lt}\infty \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000077">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:abs-fst-le-sqrt">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">173</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:abs-fst-le-sqrt">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000078"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integral_abs_fst_le_sqrt" class="lean_decl">LeanTends2Ridgelet.integral_abs_fst_le_sqrt</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(\rho \in {\mathcal P}(\Theta )\) with \(\int a^2\, \mathrm d\rho {\lt}\infty \), \(\int |a|\, \mathrm d\rho \le \bigl(\int a^2\, \mathrm d\rho \bigr)^{1/2}\) (Cauchy–Schwarz). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000078">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>‘Var[|a|] = ∫ a² − (∫ |a|)² ≥ 0‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:moment-abs">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">174</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:moment-abs">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000079"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0003.html#lem:moment-integrable-sq">Theorem 170</a></li>
+          
+          <li><a href="sect0003.html#lem:abs-fst-le-sqrt">Theorem 173</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integral_abs_fst_le_sqrt_of_klDiv_ne_top" class="lean_decl">LeanTends2Ridgelet.integral_abs_fst_le_sqrt_of_klDiv_ne_top</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of Lemma&#160;<a href="sect0003.html#lem:moment">168</a>, \(\int |a|\, \mathrm d\rho \le \bigl(\int a^2\, \mathrm d\rho \bigr)^{1/2}{\lt}\infty \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000079">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:realization-bound-domain">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">175</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:realization-bound-domain">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000080"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:realization">Definition 7</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#lem:moment-abs">Theorem 174</a></li>
+          
+          <li><a href="sect0002.html#lem:realization-bound">Theorem 13</a></li>
+          
+          <li><a href="sect0003.html#lem:moment-integrable">Theorem 172</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.abs_realization_le_of_klDiv_ne_top" class="lean_decl">LeanTends2Ridgelet.abs_realization_le_of_klDiv_ne_top</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of Lemma&#160;<a href="sect0003.html#lem:moment">168</a>, for every \(x\in {\mathcal X}\), \(|F_\rho (x)|\le \int |a|\, \mathrm d\rho \le \bigl(\int a^2\, \mathrm d\rho \bigr)^{1/2}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000080">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<h1 id="a0000000025">3.2 Gibbs variational principle</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-eq-tilted">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">176</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:gibbs-eq-tilted">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000081"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.gibbs_eq_tilted" class="lean_decl">LeanTends2Ridgelet.gibbs_eq_tilted</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(\int e^{-W/\beta }\, \mathrm d\mu {\lt}\infty \) then \(\hat\mu _W=Z_W^{-1}e^{-W/\beta }\mu \) is the exponential tilt of \(\mu \) by \(-W/\beta \) (Mathlib’s ‘Measure.tilted‘), i.e. the measure with density \(e^{-W/\beta }/\int e^{-W/\beta }\, \mathrm d\mu \) with respect to \(\mu \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000081">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-eq-withDensity">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">177</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:gibbs-eq-withDensity">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000082"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-eq-tilted">Theorem 176</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.gibbs_eq_withDensity" class="lean_decl">LeanTends2Ridgelet.gibbs_eq_withDensity</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(\int e^{-W/\beta }\, \mathrm d\mu {\lt}\infty \) then \(\hat\mu _W(\, \mathrm d\theta )=\dfrac {e^{-W(\theta )/\beta }}{\int e^{-W/\beta }\, \mathrm d\mu }\,  \mu (\, \mathrm d\theta )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000082">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-isProbabilityMeasure">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">178</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:gibbs-isProbabilityMeasure">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000083"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-eq-tilted">Theorem 176</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.isProbabilityMeasure_gibbs" class="lean_decl">LeanTends2Ridgelet.isProbabilityMeasure_gibbs</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(\mu \ne 0\) and \(Z_W=\int e^{-W/\beta }\, \mathrm d\mu {\lt}\infty \) then \(\hat\mu _W\) is a probability measure. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000083">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-absolutelyContinuous">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">179</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:gibbs-absolutelyContinuous">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000084"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-eq-tilted">Theorem 176</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.gibbs_absolutelyContinuous" class="lean_decl">LeanTends2Ridgelet.gibbs_absolutelyContinuous</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(Z_W{\lt}\infty \) then \(\hat\mu _W\ll \mu \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000084">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:absolutelyContinuous-gibbs">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">180</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:absolutelyContinuous-gibbs">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000085"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-eq-tilted">Theorem 176</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.absolutelyContinuous_gibbs" class="lean_decl">LeanTends2Ridgelet.absolutelyContinuous_gibbs</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(Z_W{\lt}\infty \) then \(\mu \ll \hat\mu _W\), so \(\hat\mu _W\) and \(\mu \) are equivalent. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000085">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-variational-finite">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">181</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:gibbs-variational-finite">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000086"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-eq-tilted">Theorem 176</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.klDiv_gibbs_ne_top_iff" class="lean_decl">LeanTends2Ridgelet.klDiv_gibbs_ne_top_iff</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\mu \) be \(\sigma \)-finite, \(\beta {\gt}0\), \(W\) measurable with \(Z_W{\lt}\infty \), and let \(\rho \in {\mathcal P}(\Theta )\) with \(\rho \ll \mu \) and \(\int |W|\, \mathrm d\rho {\lt}\infty \). Then \(\operatorname {KL}(\rho \| \hat\mu _W){\lt}\infty \) if and only if \(\operatorname {Ent}_\mu (\rho )=\int \log \frac{\, \mathrm d\rho }{\, \mathrm d\mu }\, \mathrm d\rho \) is finite, i.e. \(\log \frac{\, \mathrm d\rho }{\, \mathrm d\mu }\in L^1(\rho )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000086">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-variational-kl">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">182</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:gibbs-variational-kl">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000087"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0003.html#lem:absolutelyContinuous-gibbs">Theorem 180</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-eq-tilted">Theorem 176</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-isProbabilityMeasure">Theorem 178</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.toReal_klDiv_gibbs" class="lean_decl">LeanTends2Ridgelet.toReal_klDiv_gibbs</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of Lemma&#160;<a href="sect0003.html#lem:gibbs-variational-finite">181</a>, if \(\operatorname {Ent}_\mu (\rho )\) is finite then \(\operatorname {KL}(\rho \| \hat\mu _W)=\operatorname {Ent}_\mu (\rho )+\frac1\beta \int W\, \mathrm d\rho +\log Z_W\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000087">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> ‘KL(ρ‖μ̂_W) = ∫ llr ρ μ̂_W dρ‘ for probability measures, and Mathlib’s computation of the log-likelihood ratio with respect to a tilted measure. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-variational">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">183</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:gibbs-variational">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000088"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-variational-kl">Theorem 182</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.gibbs_variational" class="lean_decl">LeanTends2Ridgelet.gibbs_variational</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\mu \) be a \(\sigma \)-finite measure on \(\Theta \), \(\beta {\gt}0\), \(W\colon \Theta \to {\mathbb R}\) measurable with \(Z_W:=\int _\Theta e^{-W/\beta }\, \mathrm d\mu {\lt}\infty \), and \(\hat\mu _W(\, \mathrm d\theta ):=Z_W^{-1}e^{-W(\theta )/\beta }\mu (\, \mathrm d\theta )\). If \(\rho \in {\mathcal P}(\Theta )\), \(\rho \ll \mu \), \(\int |W|\, \mathrm d\rho {\lt}\infty \) and \(\operatorname {Ent}_\mu (\rho )=\int \log \frac{\, \mathrm d\rho }{\, \mathrm d\mu }\, \mathrm d\rho \) is finite, then </p>
+<div class="displaymath" id="a0000000089">
+  \[  \int W\, \mathrm d\rho +\beta \, \operatorname {Ent}_\mu (\rho )=\beta \, \operatorname {KL}(\rho \| \hat\mu _W)-\beta \log Z_W .  \]
+</div>
+<p> (The paper takes \(\mu \) to be Lebesgue measure; the case \(\operatorname {Ent}_\mu (\rho )=+\infty \) is Lemma&#160;<a href="sect0003.html#lem:gibbs-variational-finite">181</a>.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000088">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-variational-min">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">184</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:gibbs-variational-min">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000090"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.neg_mul_log_le_integral_add_mul_integral_llr" class="lean_decl">LeanTends2Ridgelet.neg_mul_log_le_integral_add_mul_integral_llr</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Under the hypotheses of Lemma&#160;<a href="sect0003.html#lem:gibbs-variational">183</a>, \(\int W\, \mathrm d\rho +\beta \, \operatorname {Ent}_\mu (\rho )\ge -\beta \log Z_W\), with equality if and only if \(\rho =\hat\mu _W\) (Lemma&#160;<a href="sect0003.html#lem:gibbs-variational-min-iff">185</a>). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000090">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-variational-min-iff">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">185</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:gibbs-variational-min-iff">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000091"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-variational">Theorem 183</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-variational-finite">Theorem 181</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-isProbabilityMeasure">Theorem 178</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integral_add_mul_integral_llr_eq_iff" class="lean_decl">LeanTends2Ridgelet.integral_add_mul_integral_llr_eq_iff</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of Lemma&#160;<a href="sect0003.html#lem:gibbs-variational">183</a>, \(\int W\, \mathrm d\rho +\beta \, \operatorname {Ent}_\mu (\rho )=-\beta \log Z_W\) if and only if \(\rho =\hat\mu _W\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000091">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-variational-finite-prob">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">186</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:gibbs-variational-finite-prob">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000092"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-variational-finite">Theorem 181</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.klDiv_gibbs_ne_top_iff_klDiv_ne_top" class="lean_decl">LeanTends2Ridgelet.klDiv_gibbs_ne_top_iff_klDiv_ne_top</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\mu \in {\mathcal P}(\Theta )\), \(\beta {\gt}0\), \(W\) measurable with \(Z_W{\lt}\infty \), and \(\rho \in {\mathcal P}(\Theta )\) with \(\rho \ll \mu \) and \(\int |W|\, \mathrm d\rho {\lt}\infty \). Then \(\operatorname {KL}(\rho \| \hat\mu _W){\lt}\infty \) if and only if \(\operatorname {KL}(\rho \| \mu ){\lt}\infty \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000092">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-variational-prob">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">187</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:gibbs-variational-prob">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000093"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-variational-kl">Theorem 182</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.toReal_klDiv_gibbs_of_isProbabilityMeasure" class="lean_decl">LeanTends2Ridgelet.toReal_klDiv_gibbs_of_isProbabilityMeasure</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\mu \in {\mathcal P}(\Theta )\), \(\beta {\gt}0\), \(W\) measurable with \(Z_W{\lt}\infty \), and \(\rho \in {\mathcal P}(\Theta )\) with \(\rho \ll \mu \), \(\int |W|\, \mathrm d\rho {\lt}\infty \) and \(\operatorname {KL}(\rho \| \mu ){\lt}\infty \). Then \(\operatorname {KL}(\rho \| \hat\mu _W)=\operatorname {KL}(\rho \| \mu )+\frac1\beta \int W\, \mathrm d\rho +\log Z_W\), i.e. \(\int W\, \mathrm d\rho +\beta \operatorname {KL}(\rho \| \mu )=\beta \operatorname {KL}(\rho \| \hat\mu _W)-\beta \log Z_W\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000093">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:gibbs-variational-min-prob">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">188</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:gibbs-variational-min-prob">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000094"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-variational-min-iff">Theorem 185</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-variational-min">Theorem 184</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.gibbs_variational_min_of_isProbabilityMeasure" class="lean_decl">LeanTends2Ridgelet.gibbs_variational_min_of_isProbabilityMeasure</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of Lemma&#160;<a href="sect0003.html#lem:gibbs-variational-prob">187</a>, \(\int W\, \mathrm d\rho +\beta \operatorname {KL}(\rho \| \mu )\ge -\beta \log Z_W\), with equality if and only if \(\rho =\hat\mu _W\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000094">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<h1 id="a0000000026">3.3 Synthesis operator, adjoint, kernel and regularized ridgelet transform</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:operators-analysis-bound">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">189</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:operators-analysis-bound">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000095"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.abs_analysis_le" class="lean_decl">LeanTends2Ridgelet.abs_analysis_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(r\in L^2(P_X)\) and every \(z\in Z\), \(|S^*r(z)|\le \| \varphi _z\| _{L^2(P_X)}\| r\| _{L^2(P_X)}\le \| r\| _{L^2(P_X)}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000095">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:operators-analysis-memLp">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">190</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:operators-analysis-memLp">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000096"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-bound">Theorem 189</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.memLp_analysis" class="lean_decl">LeanTends2Ridgelet.memLp_analysis</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(r\in L^2(P_X)\) and every \(\nu \in {\mathcal P}(Z)\), \(S^*r\in L^2(\nu )\): it is measurable (Fubini) and bounded by \(\| r\| _{L^2(P_X)}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000096">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:operators-analysis-lipschitz">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">191</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:operators-analysis-lipschitz">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000097"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.abs_analysis_sub_le" class="lean_decl">LeanTends2Ridgelet.abs_analysis_sub_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(Z\) be a metric space and assume \(|\varphi _z(x)-\varphi _{z'}(x)|\le L\, d(z,z')\) for all \(x,z,z'\). Then for \(r\in L^2(P_X)\), \(|S^*r(z)-S^*r(z')|\le L\, \| r\| _{L^2(P_X)}\, d(z,z')\); under (A1) and (A3) this is ?? with \(L=\sqrt{R_X^2+1}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000097">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1: the difference is the integral of ‘(φ_z − φ_z’) r‘. </p>
+<p>Step 2: ‘L · dist z z’ ≥ 0‘ (the input space is nonempty since ‘P‘ is a probability measure). </p>
+<p>Step 3: bound the integrand by ‘L · dist z z’ · |r|‘ and use ‘‖r‖_L¹ ≤ ‖r‖_L²‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:operators-adjoint">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">192</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:operators-adjoint">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000098"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-fun">Definition 15</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-memLp">Theorem 190</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.coeFn_synthesisAdjoint" class="lean_decl">LeanTends2Ridgelet.coeFn_synthesisAdjoint</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For every \(\nu \in {\mathcal P}(Z)\) and \(r\in L^2(P_X)\) the adjoint of the synthesis operator is the analysis map: \((S_\nu ^*r)(z)=\langle \varphi _z,r\rangle _{L^2(P_X)}=(S^*r)(z)\) for \(\nu \)-a.e. \(z\). In particular \(S_\nu ^*r\) does not depend on \(\nu \) (as a function). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000098">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:operators-kernel-positive">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">193</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:operators-kernel-positive">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000099"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.kernelOp_isPositive" class="lean_decl">LeanTends2Ridgelet.kernelOp_isPositive</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(K_\nu =S_\nu S_\nu ^*\) is a self-adjoint positive semidefinite operator on \(L^2(P_X)\): \(\langle K_\nu r,r\rangle _{L^2(P_X)}=\| S_\nu ^*r\| _{L^2(\nu )}^2\ge 0\) for every \(r\), and \(\| K_\nu \| \le \| S_\nu \| \| S_\nu ^*\| \le 1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000099">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:operators-kernel-formula">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">194</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:operators-kernel-formula">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000100"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-fun">Definition 15</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-adjoint">Theorem 192</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.coeFn_kernelOp" class="lean_decl">LeanTends2Ridgelet.coeFn_kernelOp</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(r\in L^2(P_X)\), \(P_X\)-a.e. in \(x\), \((K_\nu r)(x)=\int _Z\varphi _z(x)\, (S^*r)(z)\, \nu (\, \mathrm dz) =\int _Z\varphi _z(x)\langle \varphi _z,r\rangle _{L^2(P_X)}\, \nu (\, \mathrm dz)\), i.e. \(K_\nu \) is the integral operator with kernel \(k_\nu (x,x')=\int \varphi _z(x)\varphi _z(x')\, \nu (\, \mathrm dz)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000100">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:operators-resolvent">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">195</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:operators-resolvent">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000101"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:kernel-resolvent">Definition 19</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-kernel-positive">Theorem 193</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.kernelOp_add_smul_comp_kernelResolvent" class="lean_decl">LeanTends2Ridgelet.kernelOp_add_smul_comp_kernelResolvent</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\lambda {\gt}0\) the operator \(K_\nu +\lambda \) is a bijection of \(L^2(P_X)\) with bounded inverse: \((K_\nu +\lambda )(K_\nu +\lambda )^{-1}=\mathrm{id}\) and \((K_\nu +\lambda )^{-1}(K_\nu +\lambda )=\mathrm{id}\), where \((K_\nu +\lambda )^{-1}\) is ‘kernelResolvent‘. (Proof: \(K_\nu \ge 0\) gives \(\langle (K_\nu +\lambda )r,r\rangle \ge \lambda \| r\| ^2\), so \(K_\nu +\lambda \) is injective with closed range whose orthogonal complement is trivial.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000101">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:operators-resolvent-norm">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">196</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:operators-resolvent-norm">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000102"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:kernel-resolvent">Definition 19</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-resolvent">Theorem 195</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-kernel-positive">Theorem 193</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.norm_kernelResolvent_le" class="lean_decl">LeanTends2Ridgelet.norm_kernelResolvent_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\lambda {\gt}0\), \(\| (K_\nu +\lambda )^{-1}\| \le 1/\lambda \): for \(g=(K_\nu +\lambda )^{-1}f\), \(\lambda \| g\| ^2\le \langle (K_\nu +\lambda )g,g\rangle =\langle f,g\rangle \le \| f\| \| g\| \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000102">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:operators-contractions">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">197</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:operators-contractions">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000103"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:kernel-resolvent">Definition 19</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-resolvent">Theorem 195</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-kernel-positive">Theorem 193</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.norm_smul_kernelResolvent_le" class="lean_decl">LeanTends2Ridgelet.norm_smul_kernelResolvent_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\lambda {\gt}0\), \(\| \lambda (K_\nu +\lambda )^{-1}\| \le 1\) and \(\| K_\nu (K_\nu +\lambda )^{-1}\| \le 1\). (Proof without spectral calculus: for \(g=(K_\nu +\lambda )^{-1}f\), \(\| f\| ^2=\| (K_\nu +\lambda )g\| ^2 =\| K_\nu g\| ^2+2\lambda \langle K_\nu g,g\rangle +\lambda ^2\| g\| ^2\) dominates both \(\lambda ^2\| g\| ^2\) and \(\| K_\nu g\| ^2\) since \(\langle K_\nu g,g\rangle \ge 0\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000103">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:operators-ridgelet-l2-bound">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">198</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:operators-ridgelet-l2-bound">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000104"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:regularized-ridgelet">Definition 20</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-resolvent">Definition 19</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-memLp">Theorem 190</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-fun">Definition 15</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-resolvent">Theorem 195</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.norm_toLp_regRidgelet_le" class="lean_decl">LeanTends2Ridgelet.norm_toLp_regRidgelet_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\lambda {\gt}0\) and \(f\in L^2(P_X)\), \(\| R_{\lambda ,\nu }f\| _{L^2(\nu )}\le \| f\| _{L^2(P_X)}/(2\sqrt\lambda )\). (Proof without the spectral measure: with \(g=(K_\nu +\lambda )^{-1}f\), \(\| S_\nu ^*g\| ^2=\langle K_\nu g,g\rangle \) and \(\| f\| ^2-4\lambda \langle K_\nu g,g\rangle =\| (K_\nu -\lambda )g\| ^2\ge 0\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000104">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:operators-ridgelet-sup-bound">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">199</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:operators-ridgelet-sup-bound">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000105"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:regularized-ridgelet">Definition 20</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-bound">Theorem 189</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-resolvent">Definition 19</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-resolvent">Theorem 195</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-kernel-positive">Theorem 193</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.abs_regRidgelet_le" class="lean_decl">LeanTends2Ridgelet.abs_regRidgelet_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\lambda {\gt}0\), \(f\in L^2(P_X)\) and every \(z\in Z\), \(|R_{\lambda ,\nu }f(z)|\le \| (K_\nu +\lambda )^{-1}f\| _{L^2(P_X)}\le \| f\| _{L^2(P_X)}/\lambda \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000105">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:operators-push-through">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">200</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:operators-push-through">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000106"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:kernel-resolvent">Definition 19</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-resolvent">Theorem 195</a></li>
+          
+          <li><a href="sect0002.html#def:kernel-operator">Definition 18</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.push_through" class="lean_decl">LeanTends2Ridgelet.push_through</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\lambda {\gt}0\) and \(f\in L^2(P_X)\), \(u=S_\nu ^*(K_\nu +\lambda )^{-1}f\) solves \((S_\nu ^*S_\nu +\lambda )u=S_\nu ^*f\); i.e. the push-through identity \(S_\nu ^*(K_\nu +\lambda )^{-1}f=(S_\nu ^*S_\nu +\lambda )^{-1}S_\nu ^*f\) holds. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000106">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:operators-tikhonov">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">201</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:operators-tikhonov">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000107"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:kernel-resolvent">Definition 19</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis-adjoint">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:synthesis">Definition 16</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-push-through">Theorem 200</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.tikhonov_isMin" class="lean_decl">LeanTends2Ridgelet.tikhonov_isMin</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\lambda {\gt}0\) and \(f\in L^2(P_X)\), \(u_0=S_\nu ^*(K_\nu +\lambda )^{-1}f\) is the unique minimizer over \(L^2(\nu )\) of the Tikhonov functional \(J(u)=\frac12\| S_\nu u-f\| _{L^2(P_X)}^2+\frac\lambda 2\| u\| _{L^2(\nu )}^2\): \(J(u_0)\le J(u)\) for all \(u\), with equality only for \(u=u_0\). (Proof: by the normal equation, \(J(u)-J(u_0)=\frac12\| S_\nu (u-u_0)\| ^2+\frac\lambda 2\| u-u_0\| ^2\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000107">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<h1 id="a0000000027">3.4 Characterization of the minimizer of the free energy</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:minimizer-risk-eq">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">202</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:minimizer-risk-eq">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000108"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:population-risk">Definition 21</a></li>
+          
+          <li><a href="sect0002.html#lem:realization-bound">Theorem 13</a></li>
+          
+          <li><a href="sect0002.html#def:realization">Definition 7</a></li>
+          
+          <li><a href="sect0002.html#def:realization-lp">Definition 42</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.populationRisk_eq" class="lean_decl">LeanTends2Ridgelet.populationRisk_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\rho \) with \(\int |a|\, \mathrm d\rho {\lt}\infty \), \(L(\rho )=\tfrac 12\| r_\rho \| _{L^2(P_X)}^2\) with \(r_\rho =F_\rho -f\in L^2(P_X)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000108">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:minimizer-first-variation">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">203</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:minimizer-first-variation">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000109"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:realization-lp">Definition 42</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#lem:realization-bound">Theorem 13</a></li>
+          
+          <li><a href="sect0002.html#def:realization">Definition 7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integral_fst_mul_analysis" class="lean_decl">LeanTends2Ridgelet.integral_fst_mul_analysis</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\rho \) with \(\int |a|\, \mathrm d\rho {\lt}\infty \) and \(g\in L^2(P_X)\), \(\int _\Theta a\, (S^*g)(z)\, \rho (\, \mathrm d\theta )=\langle F_\rho ,g\rangle _{L^2(P_X)}\) (Fubini, since \(\iint |a||\varphi _z(x)||g(x)|\, \rho (\, \mathrm d\theta )P_X(\, \mathrm dx) \le \int |a|\, \mathrm d\rho \, \| g\| _{L^1(P_X)}{\lt}\infty \)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000109">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: the integrand ‘a φ_z(x) g(x)‘ is integrable on ‘P ⊗ ρ‘, being bounded by ‘|g(x)| |a|‘. </p>
+<p>Step 2: write the inner product as an integral and swap the order of integration. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:minimizer-expansion">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">204</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:minimizer-expansion">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000110"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:realization-lp">Definition 42</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#def:population-risk">Definition 21</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-first-variation">Theorem 203</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-risk-eq">Theorem 202</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.populationRisk_sub_eq" class="lean_decl">LeanTends2Ridgelet.populationRisk_sub_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\rho ,\rho '\in {\mathcal D}\) (indeed for any \(\rho ,\rho '\) with \(\int |a|\, \mathrm d\rho ,\int |a|\, \mathrm d\rho '{\lt}\infty \)), with \(s_\rho :=S^*r_\rho \), </p>
+<div class="displaymath" id="a0000000111">
+  \[  L(\rho ')-L(\rho )=\int _\Theta a\, s_\rho (z)\, \, \mathrm d(\rho '-\rho )(\theta ) +\tfrac 12\| F_{\rho '}-F_\rho \| _{L^2(P_X)}^2 .  \]
+</div>
+<p> (Proof: \(r_{\rho '}=r_\rho +(F_{\rho '}-F_\rho )\), expand the square, and use Lemma&#160;<a href="sect0003.html#lem:minimizer-first-variation">203</a>.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000110">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> ‘r_ρ’ = r_ρ + (F_ρ’ − F_ρ)‘ and ‘‖r + d‖² = ‖r‖² + 2⟪r, d⟫ + ‖d‖²‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:minimizer-convex">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">205</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:minimizer-convex">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000112"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:realization-lp">Definition 42</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#def:population-risk">Definition 21</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-expansion">Theorem 204</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.populationRisk_ge" class="lean_decl">LeanTends2Ridgelet.populationRisk_ge</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of Lemma&#160;<a href="sect0003.html#lem:minimizer-expansion">204</a>, \(L(\rho ')\ge L(\rho )+\int a\, s_\rho (z)\, \, \mathrm d(\rho '-\rho )\), with equality if and only if \(F_{\rho '}=F_\rho \) in \(L^2(P_X)\). In particular \(L\) is convex on \({\mathcal D}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000112">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:minimizer-partition-finite">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">206</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:minimizer-partition-finite">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000113"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.integrable_exp_neg_linear_gibbsRef" class="lean_decl">LeanTends2Ridgelet.integrable_exp_neg_linear_gibbsRef</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(s\colon Z\to {\mathbb R}\) be measurable with \(|s|\le C\) and \(W(\theta ):=a\, s(z)\). Then \(\int _\Theta e^{-W/\beta }\, \mathrm d\mu _U{\lt}\infty \), since \(e^{-as(z)/\beta }\le e^{C|a|/\beta }\) and the \(a\)-marginal of \(\mu _U\) is Gaussian. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000113">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:minimizer-gibbs-domain">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">207</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:minimizer-gibbs-domain">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000114"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0002.html#lem:gibbs-reference-probability">Theorem 28</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-absolutelyContinuous">Theorem 179</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-partition-finite">Theorem 206</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-eq-tilted">Theorem 176</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-variational-finite-prob">Theorem 186</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-isProbabilityMeasure">Theorem 178</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.klDiv_gibbs_linear_ne_top" class="lean_decl">LeanTends2Ridgelet.klDiv_gibbs_linear_ne_top</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(s\) be measurable with \(|s|\le C\) and \(W(\theta )=a\, s(z)\). Then \(\hat\mu _W=Z_W^{-1}e^{-W/\beta }\mu _U\) is a probability measure with \(\operatorname {KL}(\hat\mu _W\| \mu _U){\lt}\infty \), since \(\log \frac{\, \mathrm d\hat\mu _W}{\, \mathrm d\mu _U}=-\frac{as(z)}\beta -\log Z_W\) is \(\hat\mu _W\)-integrable. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000114">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:minimizer-decomposition">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">208</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:minimizer-decomposition">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000115"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:population-risk">Definition 21</a></li>
+          
+          <li><a href="sect0002.html#lem:gibbs-reference-probability">Theorem 28</a></li>
+          
+          <li><a href="sect0003.html#lem:moment-integrable">Theorem 172</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-variational-prob">Theorem 187</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-partition-finite">Theorem 206</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-variational-finite-prob">Theorem 186</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.freeEnergy_eq_sub_add_klDiv_gibbs" class="lean_decl">LeanTends2Ridgelet.freeEnergy_eq_sub_add_klDiv_gibbs</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(s\) be measurable with \(|s|\le C\), \(W(\theta )=a\, s(z)\) and \(\hat\mu :=\hat\mu _W\) (relative to \(\mu _U\)). For every \(\rho \in {\mathcal D}\), \(\operatorname {KL}(\rho \| \hat\mu ){\lt}\infty \) and </p>
+<div class="displaymath" id="a0000000116">
+  \[  {\mathcal F}(\rho )=L(\rho )-\int _\Theta a\, s(z)\, \mathrm d\rho +\beta \, \operatorname {KL}(\rho \| \hat\mu )-\beta \log Z_W .  \]
+</div>
+<p> (Chain rule \(\operatorname {KL}(\rho \| \mu _U)=\operatorname {KL}(\rho \| \hat\mu )+\int \log \frac{\, \mathrm d\hat\mu }{\, \mathrm d\mu _U}\, \mathrm d\rho \), legitimate since \(\int |a||s|\, \mathrm d\rho \le C\int |a|\, \mathrm d\rho {\lt}\infty \) by Lemma&#160;<a href="sect0003.html#lem:moment">168</a>.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000115">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:minimizer-selfconsistent-identity">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">209</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:minimizer-selfconsistent-identity">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000117"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:realization-lp">Definition 42</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-bound">Theorem 189</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-expansion">Theorem 204</a></li>
+          
+          <li><a href="sect0003.html#lem:moment-integrable">Theorem 172</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-decomposition">Theorem 208</a></li>
+          
+          <li><a href="sect0002.html#def:population-risk">Definition 21</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.freeEnergy_sub_eq_of_eq_gibbs" class="lean_decl">LeanTends2Ridgelet.freeEnergy_sub_eq_of_eq_gibbs</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\rho _0\in {\mathcal D}\) satisfy the self-consistency equation \(\rho _0=\hat\mu _{W_{\rho _0}}\), \(W_{\rho _0}(\theta )=a\, (S^*r_{\rho _0})(z)\). Then for every \(\rho \in {\mathcal D}\), \(\operatorname {KL}(\rho \| \rho _0){\lt}\infty \) and \({\mathcal F}(\rho )-{\mathcal F}(\rho _0)=\tfrac 12\| F_\rho -F_{\rho _0}\| _{L^2(P_X)}^2+\beta \operatorname {KL}(\rho \| \rho _0)\). (Lemmas&#160;<a href="sect0003.html#lem:minimizer-decomposition">208</a> and&#160;<a href="sect0003.html#lem:minimizer-expansion">204</a> with \(\hat\mu =\rho _0\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000117">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: the decomposition of ‘ℱ‘ relative to ‘μhat = ρ₀‘ at ‘ρ‘ and at ‘ρ₀‘. </p>
+<p>Step 2: the expansion of ‘L‘ around ‘ρ₀‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:minimizer-selfconsistent">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">210</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:minimizer-selfconsistent">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000118"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-selfconsistent-identity">Theorem 209</a></li>
+          
+          <li><a href="sect0002.html#def:realization-lp">Definition 42</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.isMinimizer_of_eq_gibbs" class="lean_decl">LeanTends2Ridgelet.isMinimizer_of_eq_gibbs</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(\rho _0\in {\mathcal D}\) solves the self-consistency equation \(\rho _0=\hat\mu _{W_{\rho _0}}\) with \(W_{\rho _0}(\theta )=a\, (S^*r_{\rho _0})(z)\), then \({\mathcal F}(\rho )\ge {\mathcal F}(\rho _0)+\beta \operatorname {KL}(\rho \| \rho _0)\ge {\mathcal F}(\rho _0)\) for every \(\rho \in {\mathcal D}\), so \(\rho _0\) is a minimizer of \({\mathcal F}\) on \({\mathcal D}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000118">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:minimizer-gibbs">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">211</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:minimizer-gibbs">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000119"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-measure">Definition 27</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:residual-lp">Definition 43</a></li>
+          
+          <li><a href="sect0002.html#def:analysis">Definition 14</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0011.html#lem:klDiv-mixture">Theorem 671</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-expansion">Theorem 204</a></li>
+          
+          <li><a href="sect0002.html#lem:gibbs-reference-probability">Theorem 28</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-decomposition">Theorem 208</a></li>
+          
+          <li><a href="sect0002.html#def:realization">Definition 7</a></li>
+          
+          <li><a href="sect0002.html#def:realization-lp">Definition 42</a></li>
+          
+          <li><a href="sect0002.html#def:population-risk">Definition 21</a></li>
+          
+          <li><a href="sect0003.html#lem:operators-analysis-bound">Theorem 189</a></li>
+          
+          <li><a href="sect0002.html#lem:realization-bound">Theorem 13</a></li>
+          
+          <li><a href="sect0003.html#lem:moment-integrable">Theorem 172</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-gibbs-domain">Theorem 207</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-partition-finite">Theorem 206</a></li>
+          
+          <li><a href="sect0002.html#lem:integrable-fst-mul-feature">Theorem 12</a></li>
+          
+          <li><a href="sect0003.html#lem:gibbs-isProbabilityMeasure">Theorem 178</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.eq_gibbs_of_isMinimizer" class="lean_decl">LeanTends2Ridgelet.eq_gibbs_of_isMinimizer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\rho ^*\in {\mathcal D}\) be a minimizer of \({\mathcal F}\) on \({\mathcal D}\), \(s^*:=S^*r_{\rho ^*}\) and \(W^*(\theta ):=a\, s^*(z)\). Then \(Z_{W^*}{\lt}\infty \) and \(\rho ^*=\hat\mu _{W^*}\), i.e. \(\rho ^*(\, \mathrm d\theta )=Z_{W^*}^{-1}e^{-a s^*(z)/\beta }\, \mu _U(\, \mathrm d\theta )\); with \(\mu _U\propto e^{-U/\beta }\, \mathrm d\theta \) this is \(\rho ^*(\, \mathrm da\, \mathrm dz)\propto \exp \bigl(-\frac{a s^*(z)+\frac\lambda 2a^2+V(z)}\beta \bigr)\, \mathrm da\, \mathrm dz\). (Proof: with \(\hat\mu :=\hat\mu _{W^*}\in {\mathcal D}\) and \(\rho _{\varepsilon }:=(1-{\varepsilon })\rho ^*+{\varepsilon }\hat\mu \), Lemmas&#160;<a href="sect0003.html#lem:minimizer-decomposition">208</a>, <a href="sect0003.html#lem:minimizer-expansion">204</a> and <a href="sect0011.html#lem:klDiv-mixture">671</a> give \(0\le {\mathcal F}(\rho _{\varepsilon })-{\mathcal F}(\rho ^*)\le \frac{{\varepsilon }^2}2\| F_{\hat\mu }-F_{\rho ^*}\| ^2 -{\varepsilon }\beta \operatorname {KL}(\rho ^*\| \hat\mu )\); let \({\varepsilon }\downarrow 0\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000119">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: ‘μhat = gibbs μ_U β (a s(z))‘ is a probability measure in the domain. </p>
+<p>Step 2: the decomposition at ‘ρ₀‘, with ‘K = KL(ρ₀‖μhat)‘ and ‘D = ‖F_μhat − F_ρ₀‖²‘. </p>
+<p>Step 3: for ‘ε ∈ (0,1)‘ and the mixture ‘ρ_ε = (1−ε) ρ₀ + ε μhat ∈ 𝒟‘, minimality, the decomposition, the expansion and the convexity of ‘KL‘ give ‘β K ≤ ε D / 2‘. </p>
+<p>Step 4: letting ‘ε ↓ 0‘ gives ‘K = 0‘, hence ‘ρ₀ = μhat‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:minimizer-strong-convexity">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">212</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:minimizer-strong-convexity">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000120"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:realization-lp">Definition 42</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-selfconsistent-identity">Theorem 209</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-gibbs">Theorem 211</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.freeEnergy_sub_eq" class="lean_decl">LeanTends2Ridgelet.freeEnergy_sub_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\rho ^*\in {\mathcal D}\) be a minimizer of \({\mathcal F}\) on \({\mathcal D}\). For every \(\rho \in {\mathcal D}\), \(\operatorname {KL}(\rho \| \rho ^*){\lt}\infty \) and </p>
+<div class="displaymath" id="a0000000121">
+  \[  {\mathcal F}(\rho )-{\mathcal F}(\rho ^*)=\tfrac 12\| F_\rho -F_{\rho ^*}\| _{L^2(P_X)}^2+\beta \, \operatorname {KL}(\rho \| \rho ^*) \  \ge \  \beta \, \operatorname {KL}(\rho \| \rho ^*).  \]
+</div>
+<p> (Lemma&#160;<a href="sect0003.html#lem:minimizer-selfconsistent-identity">209</a> with \(\rho _0=\rho ^*\), which is self-consistent by Lemma&#160;<a href="sect0003.html#lem:minimizer-gibbs">211</a>.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000120">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:minimizer-unique">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">213</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:minimizer-unique">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000122"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0003.html#lem:minimizer-strong-convexity">Theorem 212</a></li>
+          
+          <li><a href="sect0002.html#def:realization-lp">Definition 42</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.freeEnergy_minimizer_unique" class="lean_decl">LeanTends2Ridgelet.freeEnergy_minimizer_unique</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   The minimizer of \({\mathcal F}\) on \({\mathcal D}\) is unique: if \(\rho _1,\rho _2\in {\mathcal D}\) both minimize \({\mathcal F}\) then \(\rho _1=\rho _2\). (By Lemma&#160;<a href="sect0003.html#lem:minimizer-strong-convexity">212</a>, \(0\ge {\mathcal F}(\rho _2)-{\mathcal F}(\rho _1)\ge \beta \operatorname {KL}(\rho _2\| \rho _1)\), so \(\operatorname {KL}(\rho _2\| \rho _1)=0\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000122">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<h1 id="a0000000028">3.5 Existence of the minimizer</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:clamp-error">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">214</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:clamp-error">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000123"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.abs_sub_clamp_le_sq_div" class="lean_decl">LeanTends2Ridgelet.abs_sub_clamp_le_sq_div</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For \(T{\gt}0\) and \(a\in {\mathbb R}\), \(|a-\max (-T,\min (T,a))|\le a^2/T\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000123">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:realization-tendsto-weak">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">215</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:realization-tendsto-weak">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000124"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:realization">Definition 7</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#lem:integrable-fst-of-sq">Theorem 171</a></li>
+          
+          <li><a href="sect0003.html#lem:clamp-error">Theorem 214</a></li>
+          
+          <li><a href="sect0002.html#lem:integrable-fst-mul-feature">Theorem 12</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.tendsto_realization_of_tendsto" class="lean_decl">LeanTends2Ridgelet.tendsto_realization_of_tendsto</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(Z\) be a topological space with its Borel \(\sigma \)-algebra, let \(z\mapsto \varphi _z(x)\) be continuous for every \(x\), and let \(\rho _n\to \rho \) weakly in \({\mathcal P}(\Theta )\) with \(\sup _n\int a^2\, \mathrm d\rho _n\le C\) and \(\int a^2\, \mathrm d\rho \le C\). Then \(F_{\rho _n}(x)\to F_\rho (x)\) for every \(x\in {\mathcal X}\). Proof: for \(T{\gt}0\) the function \(\theta \mapsto \max (-T,\min (T,a))\, \varphi _z(x)\) is bounded and continuous, and replacing \(a\) by its clamped value changes \(F_\rho (x)\) by at most \(\int a^2\, \mathrm d\rho /T\le C/T\) (Lemma&#160;<a href="sect0003.html#lem:clamp-error">214</a>). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000124">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: the truncation level ‘T = 4 max(C,1)/ε‘ and the bounded continuous test function ‘h_T(θ) = max (−T) (min T a) φ_z(x)‘. </p>
+<p>Step 2: for every probability measure ‘σ‘ with ‘∫ a² dσ ≤ C‘, ‘|F_σ(x) − ∫ h_T dσ| ≤ ∫ a²/T dσ ≤ C₁/T = ε/4‘. </p>
+<p>Step 3: weak convergence gives ‘|∫ h_T dρₙ − ∫ h_T dρ| &lt; ε/2‘ for ‘n‘ large, and the triangle inequality concludes. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:risk-tendsto-weak">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">216</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:risk-tendsto-weak">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000125"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:population-risk">Definition 21</a></li>
+          
+          <li><a href="sect0002.html#lem:realization-bound">Theorem 13</a></li>
+          
+          <li><a href="sect0002.html#def:realization">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#lem:abs-fst-le-sqrt">Theorem 173</a></li>
+          
+          <li><a href="sect0003.html#lem:integrable-fst-of-sq">Theorem 171</a></li>
+          
+          <li><a href="sect0003.html#lem:realization-tendsto-weak">Theorem 215</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.tendsto_populationRisk_of_tendsto" class="lean_decl">LeanTends2Ridgelet.tendsto_populationRisk_of_tendsto</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of Lemma&#160;<a href="sect0003.html#lem:realization-tendsto-weak">215</a>, for \(P_X\in {\mathcal P}({\mathcal X})\) and \(f\in L^2(P_X)\), \(L(\rho _n)\to L(\rho )\). Proof: \(F_{\rho _n}(x)\to F_\rho (x)\) pointwise and \(|F_{\rho _n}|\le \sqrt C\), so \((F_{\rho _n}-f)^2\le 2C+2f^2\in L^1(P_X)\) and dominated convergence applies. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000125">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: the uniform bound ‘F_σ(x)² ≤ ∫ a² dσ ≤ C‘. </p>
+<p>Step 2: dominated convergence with the bound ‘2C + 2f²‘. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:minimizer-existence">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">217</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:minimizer-existence">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000126"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:free-energy">Definition 25</a></li>
+          
+          <li><a href="sect0002.html#def:feature">Definition 1</a></li>
+          
+          <li><a href="sect0002.html#def:domain">Definition 24</a></li>
+          
+          <li><a href="sect0003.html#lem:moment-integrable-sq">Theorem 170</a></li>
+          
+          <li><a href="sect0002.html#lem:gibbs-reference-probability">Theorem 28</a></li>
+          
+          <li><a href="sect0002.html#def:gibbs-reference">Definition 23</a></li>
+          
+          <li><a href="sect0002.html#def:realization">Definition 7</a></li>
+          
+          <li><a href="sect0011.html#lem:kl-lsc">Theorem 636</a></li>
+          
+          <li><a href="sect0011.html#lem:kl-sublevel-tight-polish">Theorem 627</a></li>
+          
+          <li><a href="sect0003.html#lem:risk-tendsto-weak">Theorem 216</a></li>
+          
+          <li><a href="sect0002.html#def:population-risk">Definition 21</a></li>
+          
+          <li><a href="sect0003.html#lem:moment-half">Theorem 169</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-tends2ridgelet/docs/find/#doc/LeanTends2Ridgelet.exists_freeEnergy_minimizer" class="lean_decl">LeanTends2Ridgelet.exists_freeEnergy_minimizer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(Z\) be a Polish space with its Borel \(\sigma \)-algebra, let \(z\mapsto \varphi _z(x)\) be continuous for every \(x\) (both hold under (A3)–(A5)), and let \(f\in L^2(P_X)\). Then the free energy \({\mathcal F}\) has a minimizer on \({\mathcal D}\): there is \(\rho ^*\in {\mathcal D}\) with \({\mathcal F}(\rho ^*)\le {\mathcal F}(\rho )\) for all \(\rho \in {\mathcal D}\). (Direct method: tightness of the sublevel sets of \(\operatorname {KL}(\cdot \| \mu _U)\), lower semicontinuity of \(\operatorname {KL}\), Prokhorov, and continuity of \(L\) along weakly convergent sequences with uniformly bounded second amplitude moments.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000126">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1: the free energy is nonnegative, the domain contains ‘μ_U‘; let ‘m‘ be the infimum of ‘ℱ‘ on ‘𝒟‘. </p>
+<p>Step 2: a minimizing sequence ‘ρₙ ∈ 𝒟‘ with ‘ℱ(ρₙ) &lt; m + 1/(n+1)‘, so ‘ℱ(ρₙ) → m‘. </p>
+<p>Step 3: the uniform bounds ‘KL(ρₙ‖μ_U) ≤ C := (m + 1)/β‘ (since ‘ℱ ≥ β KL‘) and ‘∫ a² dρₙ ≤ C’ := (4β/λ)(C + ½ log 2)‘ (‘lem:moment‘). </p>
+<p>Step 4: tightness of ‘ρₙ‘ and Prokhorov’s theorem: a subsequence ‘ρ_φ n‘ converges weakly to some ‘ρlim‘. </p>
+<p>Step 5: lower semicontinuity, ‘KL(ρlim‖μ_U) ≤ liminf KL(ρ_φ n‖μ_U) ≤ C‘: ‘ρlim ∈ 𝒟‘. </p>
+<p>Step 6: continuity of the risk along the subsequence, ‘L(ρ_φ n) → L(ρlim)‘. </p>
+<p>Step 7: ‘KL(ρ_φ n‖μ_U) = (ℱ(ρ_φ n) − L(ρ_φ n))/β → k := (m − L(ρlim))/β‘, and by lower semicontinuity ‘KL(ρlim‖μ_U) ≤ k‘. </p>
+<p>Step 8: ‘ℱ(ρlim) = L(ρlim) + β KL(ρlim‖μ_U) ≤ L(ρlim) + β k = m ≤ ℱ(ρ’)‘ for all ‘ρ’ ∈ 𝒟‘. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0002.html" title="Setting"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Shallow Learning Tends to Ridgelet Transform"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0004.html" title="Structure of the minimizers: the null-space effect"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>
